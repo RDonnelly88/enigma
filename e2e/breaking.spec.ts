@@ -3,8 +3,9 @@ import { expect, test, type Locator } from "@playwright/test";
 async function slideTo(slider: Locator, value: number) {
   await slider.focus();
   await slider.press("Home");
-  for (let i = 0; i < value - Number(await slider.getAttribute("min")); i++)
+  for (let i = 0; i < value - Number(await slider.getAttribute("min")); i++) {
     await slider.press("ArrowRight");
+  }
 }
 
 test.describe("cribs and the Bombe", () => {
@@ -39,12 +40,14 @@ test.describe("cribs and the Bombe", () => {
 
     // A guess round the loop: the true plug survives at the right setting, and fails at a wrong one
     await slideTo(page.getByLabel("Guess: E is plugged to"), 0);
-    for (let i = 0; i < 5; i++)
+    for (let i = 0; i < 5; i++) {
       await page.getByRole("button", { name: "Follow the next link" }).click();
+    }
     await expect(page.getByTestId("loop-result")).toContainText("They agree");
     await page.getByRole("radio", { name: "A wrong setting" }).click();
-    for (let i = 0; i < 5; i++)
+    for (let i = 0; i < 5; i++) {
       await page.getByRole("button", { name: "Follow the next link" }).click();
+    }
     await expect(page.getByTestId("loop-result")).toContainText("contradiction");
 
     // The machine: run it, and it tests every stop itself, throwing out the false ones until one holds

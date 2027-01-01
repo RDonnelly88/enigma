@@ -98,7 +98,6 @@ export function AsdicHunt() {
           <svg
             viewBox="-140 -140 280 280"
             className="w-full max-w-xs justify-self-center rounded-full bg-case"
-            // oxlint-disable-next-line jsx-a11y/prefer-tag-over-role -- an inline SVG is the image
             role="img"
             aria-label={`The ASDIC plot, with the beam on ${bearing} degrees.${
               heard?.echo

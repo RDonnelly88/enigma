@@ -124,7 +124,7 @@ export function Received({
         className="mt-3 max-w-[80%] font-type text-2xl leading-snug break-words"
         data-testid="received-text"
       >
-        {text.replace(/X/g, " ").trim()}
+        {text.replaceAll("X", " ").trim()}
       </p>
       <p className="mt-2 font-type text-sm break-all text-paper-muted">
         As it came off the machine: {groups(text)}

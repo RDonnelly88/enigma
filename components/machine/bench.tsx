@@ -204,7 +204,7 @@ export function Bench({ lesson, incoming }: { lesson?: string | null; incoming?:
             onClick={() => {
               setPanel("lessons");
               document
-                .getElementById("bench-panel")
+                .querySelector("#bench-panel")
                 ?.scrollIntoView({ behavior: "smooth", block: "start" });
             }}
             className="flex items-start gap-3 rounded-lg border border-panel-edge bg-panel px-3 py-2.5 text-left text-sm lg:hidden"

@@ -18,6 +18,8 @@ type Props = {
   className?: string;
 };
 
+const NO_MARKS: NonNullable<Props["marks"]> = [];
+
 /** A native range input, so keyboard, touch and screen readers all work, dressed as a brass knob on a rail. */
 export function Slider({
   label,
@@ -27,7 +29,7 @@ export function Slider({
   step = 1,
   onChange,
   format = String,
-  marks = [],
+  marks = NO_MARKS,
   className,
 }: Props) {
   const id = useId();

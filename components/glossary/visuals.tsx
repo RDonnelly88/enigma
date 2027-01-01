@@ -403,7 +403,7 @@ function Morse() {
   const [word, setWord] = useState("SOS");
   const clean = word
     .toUpperCase()
-    .replace(/[^A-Z]/g, "")
+    .replaceAll(/[^A-Z]/g, "")
     .slice(0, 8);
   return (
     <div className="flex flex-col gap-2">

@@ -84,13 +84,7 @@ export function CribTool() {
           )}
         </section>
 
-        {!current ? (
-          <p className="text-sm text-room-muted">
-            {crib.length === 0
-              ? "Enter a crib to start dragging."
-              : "The crib is longer than the intercept."}
-          </p>
-        ) : (
+        {current ? (
           <>
             <section
               aria-labelledby="drag"
@@ -181,6 +175,12 @@ export function CribTool() {
               {current.clashes.length === 0 && <MenuGraph links={menu(ciphertext, crib, at)} />}
             </section>
           </>
+        ) : (
+          <p className="text-sm text-room-muted">
+            {crib.length === 0
+              ? "Enter a crib to start dragging."
+              : "The crib is longer than the intercept."}
+          </p>
         )}
       </div>
     </Gloss>

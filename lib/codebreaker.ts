@@ -31,7 +31,10 @@ import {
 export type Language = "german" | "english";
 
 function toNumbers(text: string) {
-  return Uint8Array.from(text.toUpperCase().replace(/[^A-Z]/g, ""), (ch) => ch.charCodeAt(0) - 65);
+  return Uint8Array.from(
+    text.toUpperCase().replaceAll(/[^A-Z]/g, ""),
+    (ch) => ch.charCodeAt(0) - 65,
+  );
 }
 
 const toText = (numbers: ArrayLike<number>) => Array.from(numbers, (n) => ALPHABET[n]).join("");
@@ -54,11 +57,12 @@ function bigramModel(language: Language) {
     language === "german"
       ? GERMAN.toUpperCase()
           .trim()
-          .replace(/[^A-Z]+/g, "X")
-      : ENGLISH.toUpperCase().replace(/[^A-Z]/g, "");
+          .replaceAll(/[^A-Z]+/g, "X")
+      : ENGLISH.toUpperCase().replaceAll(/[^A-Z]/g, "");
   const counts = new Float64Array(676).fill(0.5);
-  for (let i = 1; i < letters.length; i++)
+  for (let i = 1; i < letters.length; i++) {
     counts[(letters.charCodeAt(i - 1) - 65) * 26 + letters.charCodeAt(i) - 65]++;
+  }
   const total = counts.reduce((a, b) => a + b, 0);
   return Float64Array.from(counts, (c) => Math.log(c / total));
 }
@@ -179,11 +183,13 @@ export const DEFAULT_OPTIONS: Options = {
 
 function orders(rotors: RotorName[]) {
   const out: Key["rotors"][] = [];
-  for (const a of rotors)
-    for (const b of rotors)
+  for (const a of rotors) {
+    for (const b of rotors) {
       for (const c of rotors) {
         if (a !== b && b !== c && a !== c) out.push([a, b, c]);
       }
+    }
+  }
   return out;
 }
 
@@ -216,8 +222,8 @@ function searchRotors(ciphertext: Uint8Array, options: Options, report: (p: Prog
   all.forEach((rotors, done) => {
     const [L, M, R] = rotors.map((r) => WIRING[r]);
     // Everything past the right rotor, for each left and middle offset
-    for (let l = 0; l < 26; l++)
-      for (let m = 0; m < 26; m++)
+    for (let l = 0; l < 26; l++) {
+      for (let m = 0; m < 26; m++) {
         for (let c = 0; c < 26; c++) {
           let x = MOD[M.forward[MOD[c + m + 52]] - m + 52];
           x = MOD[L.forward[MOD[x + l + 52]] - l + 52];
@@ -225,9 +231,11 @@ function searchRotors(ciphertext: Uint8Array, options: Options, report: (p: Prog
           x = MOD[L.inverse[MOD[x + l + 52]] - l + 52];
           inner[(l * 26 + m) * 26 + c] = MOD[M.inverse[MOD[x + m + 52]] - m + 52];
         }
+      }
+    }
 
-    for (let l = 0; l < 26; l++)
-      for (let m = 0; m < 26; m++)
+    for (let l = 0; l < 26; l++) {
+      for (let m = 0; m < 26; m++) {
         for (let r = 0; r < 26; r++) {
           // Letter i sees the middle rotor moved on q or q + 1 times, q = floor(i / 26)
           for (let i = 0; i < n; i++) {
@@ -263,6 +271,8 @@ function searchRotors(ciphertext: Uint8Array, options: Options, report: (p: Prog
             }
           }
         }
+      }
+    }
     report({ stage: "rotors", done: done + 1, total: all.length, best: best.slice(0, 5) });
   });
   return best;
@@ -315,7 +325,7 @@ function climbPlugs(
   for (;;) {
     let bestPlugs: Uint8Array | null = null;
     let bestScore = current;
-    for (let i = 0; i < 26; i++)
+    for (let i = 0; i < 26; i++) {
       for (let j = i + 1; j < 26; j++) {
         const trial = plugs.slice();
         if (trial[i] === j) {
@@ -333,6 +343,7 @@ function climbPlugs(
           bestPlugs = trial;
         }
       }
+    }
     if (!bestPlugs) return { plugs, score: current };
     plugs = bestPlugs;
     current = bestScore;
@@ -361,8 +372,8 @@ function polish(ciphertext: Uint8Array, key: Key, plugs: Uint8Array, language: L
     const start = best;
     // The search may have found the left and middle rotors after a double step
     // moved them on, so try each one place back as well
-    for (const back of [0, 1])
-      for (let middle = 0; middle < 26; middle++)
+    for (const back of [0, 1]) {
+      for (let middle = 0; middle < 26; middle++) {
         for (let right = 0; right < 26; right++) {
           const trial: Key = {
             ...key,
@@ -378,6 +389,8 @@ function polish(ciphertext: Uint8Array, key: Key, plugs: Uint8Array, language: L
           );
           if (s > best.score) best = { key: trial, plugs: start.plugs, score: s };
         }
+      }
+    }
     const climbed = climbPlugs(
       ciphertext,
       scramblers(best.key, ciphertext.length),
@@ -463,8 +476,8 @@ export function looksReadable(score: number, language: Language) {
     language === "german"
       ? GERMAN.toUpperCase()
           .trim()
-          .replace(/[^A-Z]+/g, "X")
-      : ENGLISH.replace(/[^a-z]/gi, "");
+          .replaceAll(/[^A-Z]+/g, "X")
+      : ENGLISH.replaceAll(/[^a-z]/gi, "");
   return score > bigramScore(toNumbers(sample), language) - 0.6;
 }
 

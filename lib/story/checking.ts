@@ -1,5 +1,5 @@
 import { menu } from "../crib";
-import { encipher, plugboardMap, type Settings } from "../enigma";
+import { encipher, type Settings } from "../enigma";
 import {
   PRACTICE_CIPHERTEXT,
   PRACTICE_CRIB,
@@ -32,13 +32,6 @@ export const SCAN = Array.from({ length: 26 }, (_, right) => ({
   right,
   stops: survivors(candidate(right), LOOP),
 }));
-
-/** The pair a true stop hands over: the loop's first letter and its real partner. */
-export const FIRST_PAIR = (() => {
-  const a = LOOP[0].a;
-  const b = String.fromCharCode(65 + plugboardMap(PRACTICE_KEY.plugboard)[a.charCodeAt(0) - 65]);
-  return [a, b].sort().join("");
-})();
 
 /**
  * Testing a stop: each guess that survived the loop is followed along every

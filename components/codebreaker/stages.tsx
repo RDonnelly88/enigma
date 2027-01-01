@@ -141,7 +141,7 @@ export function RotorStage({
 
 /** German as it was sent, with X between words; put the spaces back to read it. */
 export function readable(text: string, german: boolean) {
-  return german ? text.replace(/X/g, " ") : text;
+  return german ? text.replaceAll("X", " ") : text;
 }
 
 export function PlugStage({

@@ -201,7 +201,6 @@ export function Quiz() {
             <button
               key={option}
               type="button"
-              // oxlint-disable-next-line jsx-a11y/prefer-tag-over-role -- answer cards that lock once chosen; native radios can't look like this
               role="radio"
               aria-checked={picked}
               disabled={answered}

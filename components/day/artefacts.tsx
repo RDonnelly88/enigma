@@ -19,7 +19,7 @@ import { settingsFor } from "@/lib/story/keysheet";
 import { TypeOut } from "./type-out";
 
 const groups = (t: string) => t.match(/.{1,5}/g)?.join(" ") ?? "";
-const spaced = (t: string) => t.replace(/X/g, " ");
+const spaced = (t: string) => t.replaceAll("X", " ");
 const two = (n: number) => String(n + 1).padStart(2, "0");
 
 function Paper({ children, className }: { children: React.ReactNode; className?: string }) {

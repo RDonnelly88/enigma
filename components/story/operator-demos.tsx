@@ -156,9 +156,9 @@ function Procedure({ dayKey }: { dayKey: DailyKey }) {
   const mk = letters(messageKey);
   const plaintext = text
     .toUpperCase()
-    .replace(/[^A-Z ]/g, "")
+    .replaceAll(/[^A-Z ]/g, "")
     .trim()
-    .replace(/ +/g, "X");
+    .replaceAll(/ +/g, "X");
   const sent = useMemo(() => sendMessage(dayKey, mk, plaintext), [dayKey, mk, plaintext]);
 
   const steps: { title: string; body: React.ReactNode }[] = [
@@ -375,7 +375,7 @@ function Receiving({
                   className="font-type text-base font-bold text-signal-in"
                   data-testid="received-text"
                 >
-                  {got.text.replace(/X/g, " ") || "…"}
+                  {got.text.replaceAll("X", " ") || "…"}
                 </span>
                 . The same machine, set the same way, runs the cipher backwards, thanks to the
                 reflector.
@@ -443,7 +443,7 @@ function Groups({ text }: { text: string }) {
         .map((g, i) => (
           <span key={i} className="inline-block whitespace-nowrap">
             {g}
-            {"\u00a0"}
+            {"\u00A0"}
           </span>
         ))}
     </span>

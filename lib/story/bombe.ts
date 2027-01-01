@@ -114,7 +114,7 @@ export function checkStop(settings: Settings, links: Link[], letter: string, gue
     }
   }
   const pairs = [
-    ...new Set([...plug].filter(([p, q]) => p !== q).map(([p, q]) => [p, q].sort().join(""))),
-  ].sort();
+    ...new Set([...plug].filter(([p, q]) => p !== q).map(([p, q]) => [p, q].toSorted().join(""))),
+  ].toSorted();
   return clash ? { pairs, clash } : { pairs, clash: null };
 }

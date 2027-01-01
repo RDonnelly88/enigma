@@ -27,7 +27,7 @@ export default defineConfig({
     { name: "mobile", use: { ...devices["Pixel 7"] } },
   ],
   webServer: {
-    command: `next dev --port ${PORT}`,
+    command: process.env.E2E_BUILT ? `next start --port ${PORT}` : `next dev --port ${PORT}`,
     url: BASE_URL,
     reuseExistingServer: false,
     timeout: 120_000,

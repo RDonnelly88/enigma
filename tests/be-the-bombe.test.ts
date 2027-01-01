@@ -6,12 +6,14 @@ const guesses = Array.from({ length: 26 }, (_, g) => g);
 
 describe("the hand-run Bombe", () => {
   it("prints cards that swap letters in pairs and never leave one as itself, like a scrambler", () => {
-    for (const { cards } of POSITIONS)
-      for (const card of cards)
+    for (const { cards } of POSITIONS) {
+      for (const card of cards) {
         card.forEach((partner, x) => {
           expect(partner).not.toBe(x);
           expect(card[partner]).toBe(x);
         });
+      }
+    }
   });
 
   it("contradicts every guess at a wrong position, and keeps only the answer at the right one", () => {

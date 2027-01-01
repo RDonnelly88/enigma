@@ -25,7 +25,7 @@ export function ChapterRail({ chapters }: { chapters: Item[] }) {
       (entries) => {
         entries.forEach((e) => seen.set(e.target.id, e.isIntersecting ? e.intersectionRatio : 0));
         // The chapter taking up most of the screen is the one being read
-        const best = [...seen.entries()].sort((a, b) => b[1] - a[1])[0];
+        const best = [...seen.entries()].toSorted((a, b) => b[1] - a[1])[0];
         if (best && best[1] > 0) setActive(best[0]);
       },
       { threshold: [0, 0.1, 0.25, 0.5, 0.75, 1] },

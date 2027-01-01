@@ -137,7 +137,6 @@ export function Wiring({
           viewBox={`-4 0 ${width + 8} ${HEIGHT}`}
           className="mx-auto block w-full max-w-3xl min-w-[24rem]"
           // An inline SVG is the image; there's no <img> to swap in
-          // oxlint-disable-next-line jsx-a11y/prefer-tag-over-role
           role="img"
           aria-label={
             press

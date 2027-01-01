@@ -10,7 +10,7 @@ import { timeline } from "./morse";
 let context: AudioContext | null = null;
 
 const muted = () =>
-  typeof document !== "undefined" && document.documentElement.getAttribute("data-sound") === "off";
+  typeof document !== "undefined" && document.documentElement.dataset.sound === "off";
 
 function audio() {
   if (typeof window === "undefined" || typeof AudioContext === "undefined" || muted()) return null;
@@ -381,8 +381,9 @@ export function playPing(echo?: { after: number; shift: number }) {
     gain: 0.03,
     attack: 0.2,
   });
-  if (echo)
+  if (echo) {
     tone(ctx, { at: t + echo.after, frequency: 1180 * (1 + echo.shift), length: 0.9, gain: 0.12 });
+  }
 }
 
 /** A depth charge going off below: a deep thump and the rumble of water. */

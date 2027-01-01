@@ -5,13 +5,14 @@ import { TERMS, findTerm, searchTerms } from "@/lib/glossary";
 describe("the glossary", () => {
   it("gives every term its own id, and every cross-reference lands on a term", () => {
     expect(new Set(TERMS.map((t) => t.id)).size).toBe(TERMS.length);
-    for (const t of TERMS)
+    for (const t of TERMS) {
       for (const id of t.related) expect(findTerm(id), `${t.id} → ${id}`).toBeDefined();
+    }
   });
 
   it("is in alphabetical order", () => {
     const names = TERMS.map((t) => t.term.toLowerCase());
-    expect(names).toEqual([...names].sort());
+    expect(names).toEqual([...names].toSorted());
   });
 
   it("finds a term by its other names as well as its own", () => {

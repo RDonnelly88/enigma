@@ -159,9 +159,9 @@ export const CERTIFICATE_KEY: Settings = {
 export function enciphered(name: string) {
   const letters = name
     .toUpperCase()
-    .replace(/[^A-Z ]/g, "")
+    .replaceAll(/[^A-Z ]/g, "")
     .trim()
-    .replace(/\s+/g, "X");
+    .replaceAll(/\s+/g, "X");
   const text = encipher(CERTIFICATE_KEY, letters).text;
   return { text, key: keyCode(CERTIFICATE_KEY), link: machineLink(CERTIFICATE_KEY, text) };
 }

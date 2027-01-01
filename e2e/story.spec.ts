@@ -4,8 +4,9 @@ import { expect, test, type Locator } from "@playwright/test";
 async function slideTo(slider: Locator, value: number) {
   await slider.focus();
   await slider.press("Home");
-  for (let i = 0; i < value - Number(await slider.getAttribute("min")); i++)
+  for (let i = 0; i < value - Number(await slider.getAttribute("min")); i++) {
     await slider.press("ArrowRight");
+  }
 }
 
 test.beforeEach(async ({ page }) => {

@@ -37,8 +37,8 @@ export function readMachineLink(search: string): { settings: Settings; text: str
 /** A name as it may appear on a message: short, and only words. */
 const name = (raw: string | null) =>
   (raw ?? "")
-    .replace(/[^\p{L}\p{N} '-]/gu, "")
-    .replace(/\s+/g, " ")
+    .replaceAll(/[^\p{L}\p{N} '-]/gu, "")
+    .replaceAll(/\s+/g, " ")
     .trim()
     .slice(0, 24);
 
@@ -74,7 +74,7 @@ export function readSecret(search: string) {
   const cipher = new URLSearchParams(search)
     .get("cipher")
     ?.toUpperCase()
-    .replace(/[^A-Z]/g, "");
+    .replaceAll(/[^A-Z]/g, "");
   return cipher || null;
 }
 
@@ -110,7 +110,7 @@ export function readKeyCode(code: string): Settings | null {
     names.find((n) => n.toLowerCase() === text.toLowerCase());
   const reflector = find(
     Object.keys(REFLECTORS) as ReflectorName[],
-    reflectorText.replace(/\s+/g, " "),
+    reflectorText.replaceAll(/\s+/g, " "),
   );
   const names = rotorList
     .split(/\s+/)
@@ -153,13 +153,15 @@ export function randomKey(random: () => number = Math.random): Settings {
   const pick = <T>(from: T[]) => from.splice(Math.floor(random() * from.length), 1)[0];
   const wheels: RotorName[] = ["I", "II", "III", "IV", "V"];
   const letters = [...ALPHABET];
-  const cables = Array.from({ length: 10 }, () => [pick(letters), pick(letters)].sort().join(""));
+  const cables = Array.from({ length: 10 }, () =>
+    [pick(letters), pick(letters)].toSorted().join(""),
+  );
   const any = () => Math.floor(random() * 26);
   return {
     ...DEFAULT_SETTINGS,
     rotors: [pick(wheels), pick(wheels), pick(wheels)],
     rings: [any(), any(), any()],
     positions: [any(), any(), any()],
-    plugboard: cables.sort(),
+    plugboard: cables.toSorted(),
   };
 }

@@ -78,7 +78,7 @@ export function useDaySounds(time: number) {
       if (time < before) setFresh(null);
       return;
     }
-    const reached = DAY_EVENTS.filter((e) => e.time > before && e.time <= time).at(-1);
+    const reached = DAY_EVENTS.findLast((e) => e.time > before && e.time <= time);
     if (!reached) return;
     setFresh(reached.id);
     playing.current();

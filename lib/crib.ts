@@ -6,7 +6,7 @@
  */
 
 export function onlyLetters(text: string) {
-  return text.toUpperCase().replace(/[^A-Z]/g, "");
+  return text.toUpperCase().replaceAll(/[^A-Z]/g, "");
 }
 
 export type Placement = {

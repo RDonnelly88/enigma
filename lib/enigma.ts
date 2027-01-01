@@ -167,8 +167,9 @@ export type Keypress = {
 /** Presses one key: steps the rotors, then follows the current to a lamp. */
 export function press(settings: Settings, letter: string): Keypress {
   const input = letter.toUpperCase();
-  if (input.length !== 1 || toIndex(input) < 0)
+  if (input.length !== 1 || toIndex(input) < 0) {
     throw new Error(`${JSON.stringify(letter)} is not a key`);
+  }
 
   const positions = step(settings);
   const plugs = plugboardMap(settings.plugboard);
@@ -209,11 +210,13 @@ export function press(settings: Settings, letter: string): Keypress {
   };
 
   hop("plugboard", "in", plugs[signal]);
-  for (const w of wheels)
+  for (const w of wheels) {
     hop(w.stage, "in", throughWheel(w.spec, signal, w.position, w.ring, false));
+  }
   hop("reflector", "turn", toIndex(REFLECTORS[settings.reflector][signal]));
-  for (const w of [...wheels].reverse())
+  for (const w of [...wheels].toReversed()) {
     hop(w.stage, "out", throughWheel(w.spec, signal, w.position, w.ring, true));
+  }
   hop("plugboard", "out", plugs[signal]);
 
   return { input, output: toLetter(signal), before: settings.positions, positions, path };
@@ -240,6 +243,6 @@ export function encipher(
 
 /** Reads "B U L" or "BUL" as positions. */
 export function lettersToPositions(letters: string): [number, number, number] {
-  const [a, b, c] = letters.replace(/\s/g, "").toUpperCase().split("").map(toIndex);
+  const [a, b, c] = letters.replaceAll(/\s/g, "").toUpperCase().split("").map(toIndex);
   return [a, b, c];
 }

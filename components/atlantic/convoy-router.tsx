@@ -115,9 +115,9 @@ export function ConvoyRouter() {
     if (!reduced) at(1600, () => playPing());
     if (result === "clear") at(reached, playHorn);
     // Torpedoes in the night for a convoy that is lost; a pattern of depth charges from escorts that fight
-    else if (result === "lost")
+    else if (result === "lost") {
       [0, 700, 1900].forEach((t) => at(reached + t, () => playDepthCharge()));
-    else [0, 350, 700, 1050, 1400].forEach((t) => at(reached / 2 + t, () => playDepthCharge()));
+    } else [0, 350, 700, 1050, 1400].forEach((t) => at(reached / 2 + t, () => playDepthCharge()));
   };
 
   const send = (route: Route) => {
@@ -173,7 +173,6 @@ export function ConvoyRouter() {
         <svg
           viewBox="0 0 600 280"
           className="w-full rounded-lg bg-room"
-          // oxlint-disable-next-line jsx-a11y/prefer-tag-over-role -- an inline SVG is the image
           role="img"
           aria-label={`The North Atlantic, Halifax to Liverpool, with three routes. ${
             ultra || chosen
@@ -307,21 +306,7 @@ export function ConvoyRouter() {
           </text>
         </svg>
 
-        {!chosen ? (
-          <fieldset className="flex flex-wrap gap-2">
-            <legend className="sr-only">Send the convoy by</legend>
-            {ROUTES.map((r) => (
-              <button
-                key={r}
-                type="button"
-                onClick={() => send(r)}
-                className="rounded-full border border-panel-edge px-4 py-2 text-sm font-semibold hover:border-brass"
-              >
-                {PATHS[r].name}
-              </button>
-            ))}
-          </fieldset>
-        ) : (
+        {chosen ? (
           <div
             data-testid="convoy-outcome"
             className={cn(
@@ -342,6 +327,20 @@ export function ConvoyRouter() {
               Next convoy <ArrowRight className="size-4" />
             </button>
           </div>
+        ) : (
+          <fieldset className="flex flex-wrap gap-2">
+            <legend className="sr-only">Send the convoy by</legend>
+            {ROUTES.map((r) => (
+              <button
+                key={r}
+                type="button"
+                onClick={() => send(r)}
+                className="rounded-full border border-panel-edge px-4 py-2 text-sm font-semibold hover:border-brass"
+              >
+                {PATHS[r].name}
+              </button>
+            ))}
+          </fieldset>
         )}
 
         <div className="flex flex-wrap items-center justify-between gap-3 text-sm text-room-muted">

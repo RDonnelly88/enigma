@@ -128,7 +128,6 @@ export function BombeMachine() {
           <svg
             viewBox="0 0 300 300"
             className="mx-auto w-full max-w-xs"
-            // oxlint-disable-next-line jsx-a11y/prefer-tag-over-role -- an inline SVG is the image
             role="img"
             aria-label={`Bombe drums with the right drum at ${ALPHABET[right]}: ${found ? "the setting found" : stopped ? "stopped, testing" : "running on"}`}
           >
@@ -302,7 +301,7 @@ export function BombeMachine() {
               </div>
             )}
             {found && inspect !== null && outcomes[inspect] && (
-              <Why at={inspect} outcome={outcomes[inspect]!} />
+              <Why at={inspect} outcome={outcomes[inspect]} />
             )}
           </div>
         </div>
@@ -447,7 +446,7 @@ export function CheckingMachine() {
             <p className="font-stencil text-2xl font-bold tracking-wide text-signal-in">
               Message read
             </p>
-            <p className="mt-2 font-type text-lg">{PRACTICE_PLAINTEXT.replace(/X/g, " ")}</p>
+            <p className="mt-2 font-type text-lg">{PRACTICE_PLAINTEXT.replaceAll("X", " ")}</p>
             <p className="mt-3 font-serif text-lg italic">{PRACTICE_ENGLISH}</p>
             <p className="mt-3 text-sm text-room-muted">
               And with the key found, every other message on the same network that day could be read

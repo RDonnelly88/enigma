@@ -36,7 +36,6 @@ export function ReflectorDemo() {
         <svg
           viewBox="0 0 300 300"
           className="mx-auto w-full max-w-xs"
-          // oxlint-disable-next-line jsx-a11y/prefer-tag-over-role -- an inline SVG is the image
           role="img"
           aria-label={`Reflector B pairs ${ALPHABET[picked]} with ${ALPHABET[partner]}`}
         >

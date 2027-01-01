@@ -52,7 +52,7 @@ function Output({
 export function M4Twin() {
   const [fourth, setFourth] = useState(3);
   const [text, setText] = useState(WEATHER_REPORT);
-  const letters = text.toUpperCase().replace(/[^A-Z]/g, "");
+  const letters = text.toUpperCase().replaceAll(/[^A-Z]/g, "");
   const { three, four, same, identical } = twin(letters, fourth);
   // A click for each step of the wheel, and a bell as it reaches the one place the machines agree
   const turn = (v: number) => {
