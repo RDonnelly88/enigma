@@ -1,4 +1,26 @@
-# Enigma
+<p align="center">
+  <img src="app/icon.svg" width="112" alt="Enigma's icon: the letter E lit up on a lampboard" />
+</p>
+
+<h1 align="center">Enigma</h1>
+
+<p align="center"><strong>The story of the Enigma machine, with one to try.</strong></p>
+
+<p align="center">
+  <a href="https://enigma-cyan-omega.vercel.app"><img alt="Try it at enigma-cyan-omega.vercel.app" src="https://img.shields.io/badge/try_it-enigma--cyan--omega.vercel.app-b8801f?style=for-the-badge&logo=vercel&logoColor=white" /></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/RDonnelly88/enigma/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/RDonnelly88/enigma/actions/workflows/ci.yml/badge.svg?branch=main" /></a>
+  <img alt="Next.js 16" src="https://img.shields.io/badge/Next.js-16-1c1a17?logo=nextdotjs&logoColor=white" />
+  <img alt="React 19" src="https://img.shields.io/badge/React-19-1c1a17?logo=react&logoColor=61dafb" />
+  <img alt="TypeScript 7" src="https://img.shields.io/badge/TypeScript-7-1c1a17?logo=typescript&logoColor=3178c6" />
+  <img alt="Tailwind CSS 4" src="https://img.shields.io/badge/Tailwind_CSS-4-1c1a17?logo=tailwindcss&logoColor=38bdf8" />
+  <img alt="Node 24" src="https://img.shields.io/badge/Node-24-1c1a17?logo=nodedotjs&logoColor=5fa04e" />
+  <img alt="Tested with Vitest and Playwright" src="https://img.shields.io/badge/tested_with-Vitest_%26_Playwright-b8801f?logo=vitest&logoColor=white" />
+</p>
+
+---
 
 The story of the Enigma machine, told with interactive diagrams: what it was,
 how it works, how it was used, why it was so strong and how it was broken. With
