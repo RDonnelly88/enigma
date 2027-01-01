@@ -300,7 +300,7 @@ function Crib() {
           →
         </button>
         <span
-          className={cn("text-xs font-semibold", clashes ? "text-signal-turn" : "text-signal-in")}
+          className={cn("text-xs font-semibold", clashes ? "text-danger" : "text-signal-in-ink")}
         >
           {clashes ? "A letter lands on itself: it can’t go here" : "No clash: it could go here"}
         </span>

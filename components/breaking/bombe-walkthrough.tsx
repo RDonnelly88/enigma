@@ -339,7 +339,7 @@ function Loop() {
           >
             <p className="flex items-center gap-2 font-semibold">
               {consistent ? (
-                <Check className="size-4 text-signal-in" />
+                <Check className="size-4 text-signal-in-ink" />
               ) : (
                 <X className="size-4 text-danger" />
               )}

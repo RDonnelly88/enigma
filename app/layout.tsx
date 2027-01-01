@@ -1,11 +1,14 @@
+import { Analytics } from "@vercel/analytics/next";
 import type { Metadata, Viewport } from "next";
 import { Barlow_Condensed, Inter, Source_Serif_4, Special_Elite } from "next/font/google";
 
 import { GlossaryProvider } from "@/components/glossary/glossary";
 import { NextPage } from "@/components/next-page";
+import { Providers } from "@/components/providers";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { PREPAINT } from "@/lib/preferences";
+import { SITE } from "@/lib/site";
 
 import "./globals.css";
 
@@ -19,13 +22,8 @@ const sans = Inter({ subsets: ["latin"], variable: "--font-sans-face" });
 // The story is long-form reading, which a serif carries better than the UI face
 const serif = Source_Serif_4({ subsets: ["latin"], variable: "--font-serif-face" });
 
-// Shared links need absolute addresses for their images: the live site's own on Vercel, the local server otherwise
-const origin = process.env.VERCEL_PROJECT_PRODUCTION_URL
-  ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-  : "http://localhost:3000";
-
 export const metadata: Metadata = {
-  metadataBase: new URL(origin),
+  metadataBase: new URL(SITE),
   title: { default: "Enigma", template: "%s · Enigma" },
   openGraph: { siteName: "Enigma", type: "website" },
   twitter: { card: "summary_large_image" },
@@ -52,12 +50,16 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <script dangerouslySetInnerHTML={{ __html: PREPAINT }} />
       </head>
       <body className="min-h-dvh antialiased">
-        <GlossaryProvider>
-          <SiteHeader />
-          {children}
-          <NextPage />
-          <SiteFooter />
-        </GlossaryProvider>
+        <Providers>
+          <GlossaryProvider>
+            <SiteHeader />
+            {children}
+            <NextPage />
+            <SiteFooter />
+          </GlossaryProvider>
+        </Providers>
+        {/* Counts visits, without cookies. Vercel serves its script, so there's nothing to load anywhere else */}
+        {process.env.VERCEL && <Analytics />}
       </body>
     </html>
   );

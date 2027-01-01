@@ -2,7 +2,7 @@ import { cn } from "@/lib/cn";
 
 const INK = {
   red: "border-cable text-cable",
-  green: "border-signal-in text-signal-in",
+  green: "border-signal-in text-signal-in-ink",
   ink: "border-room-ink text-room-ink",
 };
 

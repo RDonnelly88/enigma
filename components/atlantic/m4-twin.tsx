@@ -102,7 +102,7 @@ export function M4Twin() {
           <p
             className={cn(
               "flex items-start gap-2 text-sm font-semibold",
-              identical ? "text-signal-in" : "text-room-ink",
+              identical ? "text-signal-in-ink" : "text-room-ink",
             )}
             data-testid="twin-verdict"
             aria-live="polite"

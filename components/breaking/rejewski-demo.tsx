@@ -66,8 +66,8 @@ export function RejewskiDemo() {
             <ul className="mt-2 grid grid-cols-2 gap-x-4 gap-y-1 font-type text-sm">
               {seen.slice(0, 8).map((ind, i) => (
                 <li key={i}>
-                  <span className="text-signal-in">{ind[0]}</span>
-                  {ind.slice(1, 3)} <span className="text-signal-in">{ind[3]}</span>
+                  <span className="text-signal-in-ink">{ind[0]}</span>
+                  {ind.slice(1, 3)} <span className="text-signal-in-ink">{ind[3]}</span>
                   {ind.slice(4)}
                 </li>
               ))}
@@ -83,7 +83,7 @@ export function RejewskiDemo() {
             return (
               <div key={first} data-testid={`pairing-${first}`}>
                 <div className="flex flex-wrap items-baseline justify-between gap-2">
-                  <h4 className="font-semibold">Letter {NAMES[first]}</h4>
+                  <h3 className="font-semibold">Letter {NAMES[first]}</h3>
                   <span className="text-xs text-room-muted tabular-nums">
                     {known.filter((x) => x >= 0).length} of 26 letters known
                   </span>
@@ -129,7 +129,7 @@ export function RejewskiDemo() {
                       Fingerprint {characteristic(known).join(" ")}
                     </span>
                     {characteristic(known).join() === truth.join() && (
-                      <span className="inline-flex items-center gap-1 text-xs text-signal-in">
+                      <span className="inline-flex items-center gap-1 text-xs text-signal-in-ink">
                         <Check className="size-3.5" /> same with no cables at all
                       </span>
                     )}

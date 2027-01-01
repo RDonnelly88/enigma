@@ -188,7 +188,7 @@ export default function CribsAndTheBombe() {
       >
         <div className="rounded-xl border-2 border-signal-in bg-panel p-6">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <p className="text-xs font-semibold tracking-[0.25em] text-signal-in uppercase">
+            <p className="text-xs font-semibold tracking-[0.25em] text-signal-in-ink uppercase">
               The practice intercept, read
             </p>
             <Listen text={PRACTICE_CIPHERTEXT} />

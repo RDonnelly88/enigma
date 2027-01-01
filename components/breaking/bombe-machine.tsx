@@ -253,7 +253,7 @@ export function BombeMachine() {
                       className={cn(
                         "grid h-7 place-items-center rounded-sm font-stencil text-[11px] font-bold disabled:cursor-default",
                         outcome === "true"
-                          ? "bg-signal-in text-white"
+                          ? "bg-signal-in-deep text-white"
                           : outcome === "false"
                             ? "bg-danger/75 text-white line-through"
                             : outcome === "none"
@@ -287,7 +287,7 @@ export function BombeMachine() {
                         className={cn(
                           "rounded-sm border px-2 py-0.5 font-type text-xs",
                           outcome === "true"
-                            ? "border-signal-in text-signal-in"
+                            ? "border-signal-in text-signal-in-ink"
                             : outcome === "false"
                               ? "border-danger/60 text-danger line-through"
                               : "border-brass text-brass",
@@ -366,7 +366,7 @@ function Why({ at, outcome }: { at: number; outcome: Outcome }) {
               {check.clash ? (
                 <X className="mt-0.5 size-4 shrink-0 text-danger" />
               ) : (
-                <Check className="mt-0.5 size-4 shrink-0 text-signal-in" />
+                <Check className="mt-0.5 size-4 shrink-0 text-signal-in-ink" />
               )}
               <span>
                 {LOOP[0].a}↔{guess}:{" "}
@@ -443,7 +443,7 @@ export function CheckingMachine() {
         </div>
         {done && (
           <div className="rounded-xl border-2 border-signal-in p-5" data-testid="message-read">
-            <p className="font-stencil text-2xl font-bold tracking-wide text-signal-in">
+            <p className="font-stencil text-2xl font-bold tracking-wide text-signal-in-ink">
               Message read
             </p>
             <p className="mt-2 font-type text-lg">{PRACTICE_PLAINTEXT.replaceAll("X", " ")}</p>

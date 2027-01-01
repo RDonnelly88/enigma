@@ -1,6 +1,7 @@
 "use client";
 
 import { ArrowRight } from "lucide-react";
+import type { Route } from "next";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
@@ -15,7 +16,7 @@ export function NextPage() {
   const here = PAGES.findIndex((p) => p.href !== "/" && path.startsWith(p.href));
   if (here < 0) return null;
   const next = PAGES[here + 1];
-  const target = next
+  const target: { href: Route; eyebrow: string; title: string; lead: string } = next
     ? { href: next.href, eyebrow: "Next", title: next.label, lead: next.lead }
     : {
         href: "/machine?lesson=share",

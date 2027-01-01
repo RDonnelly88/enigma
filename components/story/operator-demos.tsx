@@ -92,10 +92,10 @@ function KeySheet({ selected, onSelect }: { selected: number; onSelect: (day: nu
                     <button
                       type="button"
                       aria-pressed={i === selected}
-                      aria-label={`Day ${k.day}`}
                       onClick={() => onSelect(i)}
                       className="w-8 rounded-sm text-left font-bold underline-offset-2 hover:underline"
                     >
+                      <span className="sr-only">Day </span>
                       {two(k.day - 1)}
                     </button>
                   </td>
@@ -262,7 +262,7 @@ function Procedure({ dayKey }: { dayKey: DailyKey }) {
                 <span className="absolute -left-[2.15rem] grid size-7 place-items-center rounded-full border border-brass bg-panel font-stencil text-sm font-bold text-brass">
                   {i + 1}
                 </span>
-                <h4 className="font-semibold">{s.title}</h4>
+                <h3 className="font-semibold">{s.title}</h3>
                 <p className="mt-1 text-sm leading-relaxed break-words text-room-ink/85">
                   {s.body}
                 </p>
@@ -271,7 +271,7 @@ function Procedure({ dayKey }: { dayKey: DailyKey }) {
           </ol>
         </div>
         <div className="mt-8 rounded-lg border border-danger/40 p-4">
-          <h4 className="font-semibold text-danger">The flaw</h4>
+          <h3 className="font-semibold text-danger">The flaw</h3>
           <p className="mt-2 max-w-2xl text-sm leading-relaxed">
             Typing the key twice meant the 1st and 4th letters of every indicator were the same
             letter, enciphered three key presses apart; likewise the 2nd and 5th, and the 3rd and
@@ -343,7 +343,7 @@ function Receiving({
           </span>
           .{" "}
           {agree ? (
-            <strong className="text-signal-in">
+            <strong className="text-signal-in-ink">
               Both halves say {got.messageKey}: that is the message key.
             </strong>
           ) : (
@@ -372,7 +372,7 @@ function Receiving({
               <>
                 <Groups text={body} /> lights{" "}
                 <span
-                  className="font-type text-base font-bold text-signal-in"
+                  className="font-type text-base font-bold text-signal-in-ink"
                   data-testid="received-text"
                 >
                   {got.text.replaceAll("X", " ") || "…"}
@@ -422,7 +422,7 @@ function Receiving({
               <span className="absolute -left-[2.15rem] grid size-7 place-items-center rounded-full border border-brass bg-panel font-stencil text-sm font-bold text-brass">
                 {i + 1}
               </span>
-              <h4 className="font-semibold">{s.title}</h4>
+              <h3 className="font-semibold">{s.title}</h3>
               <p className="mt-1 text-sm leading-relaxed break-words text-room-ink/85">{s.body}</p>
             </li>
           ))}

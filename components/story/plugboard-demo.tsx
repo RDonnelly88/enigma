@@ -51,9 +51,9 @@ export function PlugboardDemo() {
           </div>
         </div>
         <div>
-          <h4 className="mb-3 text-sm font-semibold">
+          <h3 className="mb-3 text-sm font-semibold">
             Ways to plug the board, by number of cables (each line ten times the last)
-          </h4>
+          </h3>
           <ColumnChart
             title="Plugboard arrangements by number of cables, log scale"
             data={CABLES.map((n) => ({ label: String(n), value: Number(WAYS[n]) }))}

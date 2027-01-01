@@ -36,7 +36,7 @@ test("a simple swap keeps the letter counts; Enigma flattens them", async ({ pag
     .getByRole("button")
     .first();
   const count = async (button: typeof plain) =>
-    Number((await button.getAttribute("aria-label"))!.split(": ")[1]);
+    Number((await button.locator("span").first().textContent())!.split(": ")[1]);
   expect(await count(cipher)).toBe(await count(plain));
   await expect(page.getByTestId("swap-e")).toHaveText(/^Every E became [A-Z]\./);
   await page.getByRole("radio", { name: "Enigma" }).click();
@@ -78,7 +78,7 @@ test("the plugboard peaks at eleven cables", async ({ page }) => {
 });
 
 test("a day on the key sheet sets up the procedure and opens on the machine", async ({ page }) => {
-  await page.getByRole("button", { name: "Day 3", exact: true }).click();
+  await page.getByRole("button", { name: "Day 03", exact: true }).click();
   await expect(page.getByText("day 3 from the sheet")).toBeVisible();
   await expect(page.getByTestId("indicator").first()).toHaveText(/^[A-Z]{6}$/);
   await page.getByRole("link", { name: "Set the machine to day 3" }).click();
