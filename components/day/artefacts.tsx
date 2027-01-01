@@ -206,7 +206,7 @@ export function ArtefactView({
         <Gloss>
           <Paper className="border-l-4 border-signal-in">
             <p className="tracking-[0.2em] break-all">{day.weather.body.slice(0, CRIB.length)}</p>
-            <p className="tracking-[0.2em] break-all text-signal-in">{CRIB}</p>
+            <p className="tracking-[0.2em] break-all text-signal-in-deep">{CRIB}</p>
             <p className="mt-2 font-sans text-xs text-paper-muted">
               No letter lands on itself, so the crib can sit at the start. {day.cribSurvivors} of{" "}
               {day.crib.length} positions survive the rule; Hut 6&rsquo;s knowledge of this station

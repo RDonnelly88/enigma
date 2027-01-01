@@ -103,7 +103,6 @@ export function ColumnChart({
               <button
                 key={d.label}
                 type="button"
-                aria-label={`${d.label}: ${format(d.value)}`}
                 aria-pressed={onPick ? highlight === i : undefined}
                 onPointerEnter={() => setHover(i)}
                 onPointerLeave={() => setHover(null)}
@@ -116,6 +115,7 @@ export function ColumnChart({
                   !onPick && "cursor-default",
                 )}
               >
+                <span className="sr-only">{`${d.label}: ${format(d.value)}`}</span>
                 <span
                   className={cn(
                     "block w-full max-w-6 rounded-t-[4px] transition-[height,background-color] duration-300 motion-reduce:transition-none",
@@ -126,6 +126,7 @@ export function ColumnChart({
                 />
                 {labels[i] && (
                   <span
+                    aria-hidden
                     className="pointer-events-none absolute text-[10px] font-semibold whitespace-nowrap text-room-ink"
                     style={{ bottom: `calc(${scale(d.value) * 100}% + 4px)` }}
                   >

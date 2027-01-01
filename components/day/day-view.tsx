@@ -21,8 +21,8 @@ const readingLine = () => window.innerHeight * 0.55;
 const clock = (m: number) =>
   `${String(Math.floor(m / 60)).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`;
 const LANES: Record<Lane, { name: string; dot: string; text: string }> = {
-  german: { name: "German signals", dot: "bg-signal-out", text: "text-signal-out" },
-  allied: { name: "Bletchley Park", dot: "bg-signal-in", text: "text-signal-in" },
+  german: { name: "German signals", dot: "bg-signal-out", text: "text-brass" },
+  allied: { name: "Bletchley Park", dot: "bg-signal-in", text: "text-signal-in-ink" },
 };
 
 /**
@@ -267,9 +267,9 @@ export function DayView() {
                 />
                 <article
                   className={cn(
-                    "rounded-xl border bg-panel p-5 transition-opacity duration-300 motion-reduce:transition-none",
+                    "rounded-xl border bg-panel p-5 transition-[filter] duration-300 motion-reduce:transition-none",
                     isCurrent ? "border-brass shadow-lg" : "border-panel-edge",
-                    !reached && "opacity-45",
+                    !reached && "grayscale",
                   )}
                 >
                   <p className="flex items-center gap-2 text-xs font-semibold tracking-widest uppercase">
@@ -278,7 +278,7 @@ export function DayView() {
                     </span>
                     <span className={LANES[e.lane].text}>{LANES[e.lane].name}</span>
                   </p>
-                  <h3 className="mt-1 font-stencil text-2xl font-bold tracking-wide">{e.title}</h3>
+                  <h2 className="mt-1 font-stencil text-2xl font-bold tracking-wide">{e.title}</h2>
                   {!reached && (
                     <p className="mt-2 text-sm font-semibold text-room-muted">
                       Later today, at {clock(e.time)}.
@@ -382,8 +382,8 @@ function Interlude({
     <li ref={ref} className="relative md:mx-auto md:w-3/4" data-interlude={id}>
       <div
         className={cn(
-          "transition-opacity duration-500 motion-reduce:transition-none",
-          faded && "opacity-40",
+          "transition-[filter] duration-500 motion-reduce:transition-none",
+          faded && "grayscale",
         )}
       >
         <Scene p={p} />

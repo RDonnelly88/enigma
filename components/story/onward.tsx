@@ -1,7 +1,8 @@
 import { ArrowRight } from "lucide-react";
+import type { Route } from "next";
 import Link from "next/link";
 
-const PAGES = [
+const PAGES: { href: Route; [key: string]: string }[] = [
   {
     href: "/crib",
     title: "Breaking Enigma",

@@ -48,7 +48,7 @@ export function BeTheBombe() {
     <Demo title="Be the Bombe" prompt="Guess a cable, follow it round">
       <div className="flex flex-col gap-8">
         <section className="flex flex-col gap-3">
-          <h4 className="text-sm font-semibold">1. The crib gives you a loop</h4>
+          <h3 className="text-sm font-semibold">1. The crib gives you a loop</h3>
           <div className="flex flex-wrap items-center gap-6">
             <LoopDiagram />
             <ul className="flex flex-col gap-1.5 text-sm">
@@ -70,7 +70,7 @@ export function BeTheBombe() {
         </section>
 
         <section className="flex flex-col gap-3">
-          <h4 className="text-sm font-semibold">2. Set the drums, then guess E&rsquo;s cable</h4>
+          <h3 className="text-sm font-semibold">2. Set the drums, then guess E&rsquo;s cable</h3>
           <div className="flex flex-wrap items-center gap-3">
             <span className="text-xs font-semibold tracking-widest text-room-muted uppercase">
               Drums at
@@ -92,7 +92,7 @@ export function BeTheBombe() {
                 aria-pressed={guess === g}
                 className={cn(
                   "grid size-8 place-items-center rounded font-type text-sm font-bold transition-colors",
-                  tried[g] && "bg-signal-in text-white",
+                  tried[g] && "bg-signal-in-deep text-white",
                   tried[g] === false && "bg-signal-turn/25 text-room-ink line-through decoration-2",
                   tried[g] === undefined && "bg-room hover:bg-brass-soft",
                   guess === g && "ring-2 ring-brass",
@@ -179,7 +179,7 @@ function Trace({ cards, guess }: { cards: number[][]; guess: number }) {
         <p
           className={cn(
             "flex items-center gap-1.5 text-sm font-semibold",
-            consistent ? "text-signal-in" : "text-signal-turn",
+            consistent ? "text-signal-in-ink" : "text-danger",
           )}
         >
           {consistent ? <Check className="size-4" /> : <X className="size-4" />}
@@ -277,7 +277,7 @@ function Wires({ cards, right, drums }: { cards: number[][]; right: boolean; dru
   return (
     <Gloss>
       <section className="flex flex-col gap-3">
-        <h4 className="text-sm font-semibold">3. Now do it the machine&rsquo;s way</h4>
+        <h3 className="text-sm font-semibold">3. Now do it the machine&rsquo;s way</h3>
         <p className="max-w-2xl text-sm leading-relaxed text-room-muted">
           The Bombe didn&rsquo;t try guesses one at a time. E had a cable of 26 wires, one for each
           possible plug. Current fed into one wire ran through the drums round the loop and came

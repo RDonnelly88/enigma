@@ -87,7 +87,7 @@ export function AsdicHunt() {
           ping, and listen. Turn your sound on to hear the echo.
         </p>
         <p
-          className="flex items-center gap-2 text-sm font-semibold text-signal-in"
+          className="flex items-center gap-2 text-sm font-semibold text-signal-in-ink"
           data-testid="asdic-hint"
         >
           <Radio className="size-4 shrink-0" /> Ultra: a U-boat to the {sector(hunt(n).bearing)},

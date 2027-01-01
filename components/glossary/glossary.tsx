@@ -15,6 +15,7 @@ import {
 
 import { cn } from "@/lib/cn";
 import { TERMS, findTerm, gloss, searchTerms } from "@/lib/glossary";
+import { FIRM } from "@/lib/motion";
 
 import { GlossaryVisual } from "./visuals";
 
@@ -161,7 +162,7 @@ function Drawer({
             initial={{ x: reduced ? 0 : "100%" }}
             animate={{ x: 0 }}
             exit={{ x: reduced ? 0 : "100%" }}
-            transition={{ type: "spring", stiffness: 380, damping: 38 }}
+            transition={FIRM}
           >
             <header className="flex flex-col gap-3 border-b border-panel-edge p-4">
               <div className="flex items-center justify-between">

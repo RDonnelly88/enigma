@@ -1,0 +1,19 @@
+# The same line endings everywhere, whatever a checkout was made on
+* text=auto eol=lf
+
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.avif binary
+*.ico binary
+*.mp3 binary
+*.xz binary
+*.gz binary
+*.ttf binary
+*.woff binary
+*.woff2 binary
+
+# Generated, so folded away in diffs
+package-lock.json linguist-generated=true -diff

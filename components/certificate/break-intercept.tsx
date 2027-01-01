@@ -367,7 +367,7 @@ export function BreakIntercept({ onCertificate }: { onCertificate: () => void })
           <span
             className={cn(
               "text-sm font-semibold",
-              placement.clashes.length ? "text-signal-turn" : "text-signal-in",
+              placement.clashes.length ? "text-danger" : "text-signal-in-ink",
             )}
           >
             {placement.clashes.length

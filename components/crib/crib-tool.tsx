@@ -95,7 +95,7 @@ export function CribTool() {
                   Position {at + 1}:{" "}
                   <span
                     data-testid="verdict"
-                    className={current.clashes.length ? "text-danger" : "text-signal-in"}
+                    className={current.clashes.length ? "text-danger" : "text-signal-in-ink"}
                   >
                     {current.clashes.length === 0
                       ? "possible"

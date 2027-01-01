@@ -29,6 +29,9 @@
   --paper-muted: #8a7f6a;
   --cable: #b0302a;
   --signal-in: #2fa37f;
+  /* The same green to read: on the page, and on paper or behind white, which stay light and dark in both themes */
+  --signal-in-ink: #1a6b51;
+  --signal-in-deep: #1a6b51;
   --signal-out: #e0a526;
   --signal-turn: #d8443a;
   --danger: #b3261e;
@@ -36,14 +39,14 @@
      the explanations, and brass for anything you can grab and move */
   --panel: #f4efe4;
   --panel-edge: #d6ccb9;
-  --brass: #8a6510;
+  --brass: #785609;
   --brass-soft: #e7d6a8;
   --brass-ink: #fffaf0;
   /* Chart marks: one series in a light step, the highlighted mark in a dark
      one. Checked with the palette validator for both modes; the light step is
      under 3:1 on the panel, so every chart also carries labels and a table. */
   --chart-mark: #c9a65a;
-  --chart-accent: #8a6510;
+  --chart-accent: #785609;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -53,6 +56,7 @@
     --room-muted: #9b917f;
     --paper: #e6dcc3;
     --danger: #ff8a80;
+    --signal-in-ink: #2fa37f;
     --panel: #1b1a18;
     --panel-edge: #302d29;
     --brass: #d9ae45;
@@ -69,6 +73,7 @@
   --room-muted: #9b917f;
   --paper: #e6dcc3;
   --danger: #ff8a80;
+  --signal-in-ink: #2fa37f;
   --panel: #1b1a18;
   --panel-edge: #302d29;
   --brass: #d9ae45;
@@ -104,6 +109,8 @@
   --color-paper-muted: var(--paper-muted);
   --color-cable: var(--cable);
   --color-signal-in: var(--signal-in);
+  --color-signal-in-ink: var(--signal-in-ink);
+  --color-signal-in-deep: var(--signal-in-deep);
   --color-signal-out: var(--signal-out);
   --color-signal-turn: var(--signal-turn);
   --color-danger: var(--danger);

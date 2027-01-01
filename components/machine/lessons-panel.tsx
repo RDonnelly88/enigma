@@ -53,7 +53,7 @@ export function LessonsPanel({ snapshot, completed, active, onActive, onSetup, o
                   className={cn(
                     "grid size-6 shrink-0 place-items-center rounded-full font-stencil text-xs font-bold",
                     finished
-                      ? "bg-signal-in text-white"
+                      ? "bg-signal-in-deep text-white"
                       : open
                         ? "border border-brass text-brass"
                         : "border border-panel-edge text-room-muted",

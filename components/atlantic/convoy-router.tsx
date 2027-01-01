@@ -160,7 +160,7 @@ export function ConvoyRouter() {
           <p
             className={cn(
               "flex items-center gap-1.5 text-sm font-semibold",
-              ultra ? "text-signal-in" : "text-danger",
+              ultra ? "text-signal-in-ink" : "text-danger",
             )}
             data-testid="ultra-state"
           >

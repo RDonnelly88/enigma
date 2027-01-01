@@ -1,3 +1,5 @@
+import type { Route } from "next";
+
 import {
   ALPHABET,
   DEFAULT_SETTINGS,
@@ -29,7 +31,7 @@ export type Lesson = {
   done: (s: Snapshot) => boolean;
   /** Settings to put the machine in first, with an empty tape, for lessons that need a particular start. */
   setup?: Settings;
-  learnMore: { href: string; label: string };
+  learnMore: { href: Route; label: string };
 };
 
 const barbarossa = INTERCEPTS.find((i) => i.id === "barbarossa")!;

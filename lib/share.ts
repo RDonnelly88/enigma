@@ -17,7 +17,7 @@ import {
  */
 export function machineLink(settings: Settings, text: string) {
   const params = new URLSearchParams({ key: JSON.stringify(settings), text });
-  return `/machine?${params}`;
+  return `/machine?${params}` as const;
 }
 
 export function readMachineLink(search: string): { settings: Settings; text: string } | null {
@@ -56,7 +56,7 @@ export function secretLink(
   if (name(from)) params.set("from", name(from));
   if (name(to)) params.set("to", name(to));
   if (key) params.set("k", keyCode(key));
-  return `/machine?${params}`;
+  return `/machine?${params}` as const;
 }
 
 /** Who a secret is from and for, where the link says. */

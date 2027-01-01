@@ -1,3 +1,5 @@
+import type { Route } from "next";
+
 /**
  * The words the site leans on, each with a one-line meaning a younger reader
  * can follow, a little more for anyone who wants it, a picture to play with
@@ -23,7 +25,7 @@ export type Term = {
   says: string;
   more: string;
   visual?: Visual;
-  see: { href: string; label: string };
+  see: { href: Route; label: string };
   related: string[];
 };
 

@@ -4,6 +4,7 @@ import { motion, useReducedMotion } from "motion/react";
 import { useEffect, useRef } from "react";
 
 import { cn } from "@/lib/cn";
+import { FIRM } from "@/lib/motion";
 
 const TILE = 30;
 
@@ -81,7 +82,7 @@ export function Strip({ ciphertext, crib, offset, clashes, onOffset }: Props) {
           className="mt-1.5 flex w-fit cursor-grab touch-none rounded-sm bg-case py-0.5 shadow-md select-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lamp-on active:cursor-grabbing"
           animate={{ x: offset * TILE }}
           initial={false}
-          transition={reduced ? { duration: 0 } : { type: "spring", stiffness: 600, damping: 45 }}
+          transition={reduced ? { duration: 0 } : FIRM}
           onPointerDown={(e) => {
             e.currentTarget.setPointerCapture(e.pointerId);
             drag.current = { x: e.clientX, offset };

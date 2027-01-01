@@ -215,10 +215,10 @@ export function Quiz() {
             >
               {option}
               {answered && right && (
-                <Check className="size-5 shrink-0 text-signal-in" aria-label="right answer" />
+                <Check className="size-5 shrink-0 text-signal-in-ink" aria-label="right answer" />
               )}
               {answered && picked && !right && (
-                <X className="size-5 shrink-0 text-signal-turn" aria-label="your answer, wrong" />
+                <X className="size-5 shrink-0 text-danger" aria-label="your answer, wrong" />
               )}
             </button>
           );

@@ -5,6 +5,7 @@ import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useRef, useState } from "react";
 
 import { toLetter } from "@/lib/enigma";
+import { FIRM } from "@/lib/motion";
 import { playRotor } from "@/lib/sound";
 
 type Props = {
@@ -53,7 +54,7 @@ export function RotorWindow({ label, position, onTurn }: Props) {
                   ? { opacity: 0, transition: { duration: 0 } }
                   : { y: direction >= 0 ? "-33%" : "33%" }
               }
-              transition={{ type: "spring", stiffness: 700, damping: 40 }}
+              transition={FIRM}
             >
               <span className="text-sm leading-6 text-paper-muted sm:text-base sm:leading-7">
                 {toLetter(position - 1)}

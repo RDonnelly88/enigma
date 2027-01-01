@@ -45,12 +45,12 @@ const Step = readable(function Step({
 }) {
   return (
     <section className="flex flex-col gap-3">
-      <h4 className="flex items-center gap-2 text-sm font-semibold">
+      <h3 className="flex items-center gap-2 text-sm font-semibold">
         <span className="grid size-6 place-items-center rounded-full bg-brass font-stencil text-xs text-brass-ink">
           {n}
         </span>
         {title}
-      </h4>
+      </h3>
       {children}
     </section>
   );
@@ -105,7 +105,13 @@ export function SwapDemo() {
                 The oldest kind of cipher: a secret alphabet, where each letter is always swapped
                 for the same other one.
               </p>
-              <div className="rail mt-2 overflow-x-auto" aria-label="The secret alphabet">
+              <section
+                className="rail mt-2 overflow-x-auto"
+                aria-label="The secret alphabet"
+                // So the arrow keys can scroll it
+                // oxlint-disable-next-line jsx-a11y/no-noninteractive-tabindex
+                tabIndex={0}
+              >
                 <div className="inline-grid grid-flow-col grid-rows-2 font-type text-sm">
                   {ALPHABET.split("").map((ch, i) => (
                     <span key={ch} className="contents">
@@ -128,7 +134,7 @@ export function SwapDemo() {
                     </span>
                   ))}
                 </div>
-              </div>
+              </section>
             </div>
           ) : (
             <p className="text-sm text-room-muted">
@@ -136,7 +142,12 @@ export function SwapDemo() {
               letter.
             </p>
           )}
-          <div className="rail overflow-x-auto">
+          <section
+            className="rail overflow-x-auto"
+            aria-label="The weather report, before and after"
+            // oxlint-disable-next-line jsx-a11y/no-noninteractive-tabindex
+            tabIndex={0}
+          >
             <div
               className="inline-grid grid-flow-col grid-rows-2 gap-y-1 font-type text-sm"
               data-testid="swap-strip"
@@ -167,7 +178,7 @@ export function SwapDemo() {
                 ))}
               <span className="row-span-2 self-center pl-1 text-room-muted">…</span>
             </div>
-          </div>
+          </section>
           <p className="text-sm font-semibold" data-testid="swap-e">
             {mode === "swap"
               ? `Every E became ${eBecame}. The same letter, every time.`
@@ -182,7 +193,7 @@ export function SwapDemo() {
           </p>
           <div className="grid gap-8 md:grid-cols-2">
             <div>
-              <h5 className="mb-3 text-sm font-semibold">The German, commonest letter first</h5>
+              <h4 className="mb-3 text-sm font-semibold">The German, commonest letter first</h4>
               <ColumnChart
                 title="Letter counts in the weather report"
                 data={chart(plain)}
@@ -193,9 +204,9 @@ export function SwapDemo() {
               />
             </div>
             <div>
-              <h5 className="mb-3 text-sm font-semibold">
+              <h4 className="mb-3 text-sm font-semibold">
                 The scrambled message, commonest letter first
-              </h5>
+              </h4>
               <ColumnChart
                 title="Letter counts in the scrambled message"
                 data={chart(enciphered)}

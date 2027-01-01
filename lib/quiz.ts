@@ -1,3 +1,5 @@
+import type { Route } from "next";
+
 import { DEFAULT_SETTINGS, encipher, lettersToPositions, type Settings } from "./enigma";
 import { keyCode, machineLink } from "./share";
 
@@ -8,7 +10,7 @@ export type Question = {
   answer: number;
   /** Shown once answered, right or wrong. */
   why: string;
-  learnMore: { href: string; label: string };
+  learnMore: { href: Route; label: string };
 };
 
 /**

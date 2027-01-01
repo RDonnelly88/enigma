@@ -207,7 +207,7 @@ export function CodebreakerTool({ initialCiphertext }: { initialCiphertext?: str
                 <h3
                   className={cn(
                     "font-stencil text-xl font-bold tracking-wider",
-                    broken ? "text-signal-in" : "text-danger",
+                    broken ? "text-signal-in-ink" : "text-danger",
                   )}
                 >
                   {broken ? "Broken" : "Not broken"}
