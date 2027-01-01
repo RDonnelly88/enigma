@@ -1,6 +1,7 @@
 "use client";
 
 import { cn } from "@/lib/cn";
+
 import { ROWS } from "./layout";
 
 type Props = {
@@ -12,7 +13,10 @@ type Props = {
 
 export function Keyboard({ held, disabled, onDown, onUp }: Props) {
   return (
-    <div className="flex touch-none select-none flex-col items-center gap-1.5 sm:gap-2.5" onPointerLeave={onUp}>
+    <div
+      className="flex touch-none flex-col items-center gap-1.5 select-none sm:gap-2.5"
+      onPointerLeave={onUp}
+    >
       {ROWS.map((row) => (
         <div key={row} className="flex gap-1.5 sm:gap-2.5">
           {row.split("").map((letter) => {

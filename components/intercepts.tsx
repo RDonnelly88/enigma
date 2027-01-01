@@ -22,7 +22,11 @@ export function Intercepts({ onLoad, onType }: Props) {
             <button type="button" className="tape-button" onClick={() => onLoad(intercept)}>
               1. Set the machine
             </button>
-            <button type="button" className="tape-button" onClick={() => onType(intercept.ciphertext)}>
+            <button
+              type="button"
+              className="tape-button"
+              onClick={() => onType(intercept.ciphertext)}
+            >
               2. Type the message
             </button>
           </div>

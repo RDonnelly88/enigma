@@ -1,4 +1,15 @@
-import { ALPHABET, DEFAULT_SETTINGS, GREEK_ROTORS, REFLECTORS, ROTORS, validate, type GreekName, type ReflectorName, type RotorName, type Settings } from "./enigma";
+import {
+  ALPHABET,
+  DEFAULT_SETTINGS,
+  GREEK_ROTORS,
+  REFLECTORS,
+  ROTORS,
+  validate,
+  type GreekName,
+  type ReflectorName,
+  type RotorName,
+  type Settings,
+} from "./enigma";
 
 /**
  * A link that opens the machine set to a key with a message ready to type,
@@ -24,7 +35,12 @@ export function readMachineLink(search: string): { settings: Settings; text: str
 }
 
 /** A name as it may appear on a message: short, and only words. */
-const name = (raw: string | null) => (raw ?? "").replace(/[^\p{L}\p{N} '-]/gu, "").replace(/\s+/g, " ").trim().slice(0, 24);
+const name = (raw: string | null) =>
+  (raw ?? "")
+    .replace(/[^\p{L}\p{N} '-]/gu, "")
+    .replace(/\s+/g, " ")
+    .trim()
+    .slice(0, 24);
 
 /**
  * A link carrying the ciphertext, for the key to reach its recipient some
@@ -32,7 +48,10 @@ const name = (raw: string | null) => (raw ?? "").replace(/[^\p{L}\p{N} '-]/gu, "
  * real signal did. The key can ride along too, for convenience, at the price
  * of anyone holding the link being able to read it.
  */
-export function secretLink(ciphertext: string, { from = "", to = "", key }: { from?: string; to?: string; key?: Settings } = {}) {
+export function secretLink(
+  ciphertext: string,
+  { from = "", to = "", key }: { from?: string; to?: string; key?: Settings } = {},
+) {
   const params = new URLSearchParams({ cipher: ciphertext });
   if (name(from)) params.set("from", name(from));
   if (name(to)) params.set("to", name(to));
@@ -44,11 +63,18 @@ export function secretLink(ciphertext: string, { from = "", to = "", key }: { fr
 export function readAddress(search: string) {
   const params = new URLSearchParams(search);
   const key = params.get("k");
-  return { from: name(params.get("from")), to: name(params.get("to")), key: key ? readKeyCode(key) : null };
+  return {
+    from: name(params.get("from")),
+    to: name(params.get("to")),
+    key: key ? readKeyCode(key) : null,
+  };
 }
 
 export function readSecret(search: string) {
-  const cipher = new URLSearchParams(search).get("cipher")?.toUpperCase().replace(/[^A-Z]/g, "");
+  const cipher = new URLSearchParams(search)
+    .get("cipher")
+    ?.toUpperCase()
+    .replace(/[^A-Z]/g, "");
   return cipher || null;
 }
 
@@ -65,7 +91,13 @@ export function keyCode(s: Settings) {
   const rotors = m4 ? [s.greek, ...s.rotors] : s.rotors;
   const rings = m4 ? [s.greekRing, ...s.rings] : s.rings;
   const start = m4 ? [s.greekPosition, ...s.positions] : s.positions;
-  return [s.reflector, rotors.join(" "), letters(rings), letters(start), s.plugboard.join(" ") || "no cables"].join(" · ");
+  return [
+    s.reflector,
+    rotors.join(" "),
+    letters(rings),
+    letters(start),
+    s.plugboard.join(" ") || "no cables",
+  ].join(" · ");
 }
 
 /** Reads a key code back into settings, or null if it isn't one the machine can run. */
@@ -74,14 +106,24 @@ export function readKeyCode(code: string): Settings | null {
   if (parts.length !== 5) return null;
   const [reflectorText, rotorList, rings, start, cables] = parts;
   // Typed by hand, so match names whatever their case
-  const find = <T extends string>(names: readonly T[], text: string) => names.find((n) => n.toLowerCase() === text.toLowerCase());
-  const reflector = find(Object.keys(REFLECTORS) as ReflectorName[], reflectorText.replace(/\s+/g, " "));
-  const names = rotorList.split(/\s+/).map((n, i, all) =>
-    all.length === 4 && i === 0 ? (find(Object.keys(GREEK_ROTORS), n) ?? n) : n.toUpperCase(),
+  const find = <T extends string>(names: readonly T[], text: string) =>
+    names.find((n) => n.toLowerCase() === text.toLowerCase());
+  const reflector = find(
+    Object.keys(REFLECTORS) as ReflectorName[],
+    reflectorText.replace(/\s+/g, " "),
   );
+  const names = rotorList
+    .split(/\s+/)
+    .map((n, i, all) =>
+      all.length === 4 && i === 0 ? (find(Object.keys(GREEK_ROTORS), n) ?? n) : n.toUpperCase(),
+    );
   const m4 = names.length === 4;
   if (!reflector || (names.length !== 3 && !m4)) return null;
-  const nums = (t: string) => t.toUpperCase().split("").map((c) => ALPHABET.indexOf(c));
+  const nums = (t: string) =>
+    t
+      .toUpperCase()
+      .split("")
+      .map((c) => ALPHABET.indexOf(c));
   const ringNums = nums(rings);
   const startNums = nums(start);
   if (ringNums.length !== names.length || startNums.length !== names.length) return null;

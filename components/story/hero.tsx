@@ -1,14 +1,20 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import Link from "next/link";
 import { ArrowDown } from "lucide-react";
+import Link from "next/link";
+import { useEffect, useState } from "react";
+
 import { RotorWindow } from "@/components/machine/rotor-window";
 import { usePrefersReducedMotion } from "@/hooks/use-prefers-reduced-motion";
 import { DEFAULT_SETTINGS, encipher, lettersToPositions, press, type Settings } from "@/lib/enigma";
 
 const MESSAGE = "ANGRIFFXIMXMORGENGRAUEN";
-const START: Settings = { ...DEFAULT_SETTINGS, rotors: ["IV", "II", "V"], positions: lettersToPositions("BLQ"), plugboard: ["AV", "BS", "CG", "DL", "FU"] };
+const START: Settings = {
+  ...DEFAULT_SETTINGS,
+  rotors: ["IV", "II", "V"],
+  positions: lettersToPositions("BLQ"),
+  plugboard: ["AV", "BS", "CG", "DL", "FU"],
+};
 
 /** The opening: a machine typing an order, one letter at a time, rotors stepping and a lamp lighting for each. */
 export function Hero() {
@@ -25,12 +31,24 @@ export function Hero() {
   // Without motion, the finished line
   const count = reduced ? MESSAGE.length : Math.min(typed, MESSAGE.length);
   const sent = encipher(START, MESSAGE.slice(0, count));
-  const last = count > 0 ? press({ ...START, positions: encipher(START, MESSAGE.slice(0, count - 1)).positions }, MESSAGE[count - 1]) : null;
+  const last =
+    count > 0
+      ? press(
+          { ...START, positions: encipher(START, MESSAGE.slice(0, count - 1)).positions },
+          MESSAGE[count - 1],
+        )
+      : null;
 
   return (
-    <section aria-labelledby="hero-title" className="relative flex min-h-[calc(100dvh-3.5rem)] flex-col justify-center py-16">
+    <section
+      aria-labelledby="hero-title"
+      className="relative flex min-h-[calc(100dvh-3.5rem)] flex-col justify-center py-16"
+    >
       <p className="text-xs font-semibold tracking-[0.3em] text-brass uppercase">1918 – 1945</p>
-      <h1 id="hero-title" className="mt-4 font-stencil text-[clamp(4rem,16vw,11rem)] leading-[0.85] font-bold tracking-[0.12em]">
+      <h1
+        id="hero-title"
+        className="mt-4 font-stencil text-[clamp(4rem,16vw,11rem)] leading-[0.85] font-bold tracking-[0.12em]"
+      >
         ENIGMA
       </h1>
       <p className="mt-6 max-w-xl font-serif text-xl leading-relaxed text-room-ink/90 sm:text-2xl">
@@ -38,7 +56,10 @@ export function Hero() {
       </p>
 
       <div className="mt-10 flex flex-col gap-6 sm:flex-row sm:items-center">
-        <div className="crinkle flex w-fit items-end gap-3 rounded-lg border border-case-edge px-4 py-3" aria-hidden>
+        <div
+          className="crinkle flex w-fit items-end gap-3 rounded-lg border border-case-edge px-4 py-3"
+          aria-hidden
+        >
           {[0, 1, 2].map((i) => (
             <RotorWindow key={i} label={START.rotors[i]} position={sent.positions[i]} />
           ))}
@@ -53,24 +74,39 @@ export function Hero() {
             {last?.output ?? "·"}
           </div>
         </div>
-        <dl className="font-type text-base leading-snug break-all sm:text-lg" aria-label="An order being enciphered">
+        <dl
+          className="font-type text-base leading-snug break-all sm:text-lg"
+          aria-label="An order being enciphered"
+        >
           <div className="flex gap-3">
-            <dt className="w-16 shrink-0 font-sans text-[11px] font-semibold tracking-widest text-room-muted uppercase">Typed</dt>
+            <dt className="w-16 shrink-0 font-sans text-[11px] font-semibold tracking-widest text-room-muted uppercase">
+              Typed
+            </dt>
             <dd>{MESSAGE.slice(0, count).replace(/X/g, " ") || " "}</dd>
           </div>
           <div className="flex gap-3">
-            <dt className="w-16 shrink-0 font-sans text-[11px] font-semibold tracking-widest text-room-muted uppercase">Sent</dt>
+            <dt className="w-16 shrink-0 font-sans text-[11px] font-semibold tracking-widest text-room-muted uppercase">
+              Sent
+            </dt>
             <dd className="text-brass">{sent.text || " "}</dd>
           </div>
         </dl>
       </div>
-      <p className="mt-3 text-sm text-room-muted">&ldquo;Attack at dawn&rdquo;, as an operator would have typed it, with X for each space.</p>
+      <p className="mt-3 text-sm text-room-muted">
+        &ldquo;Attack at dawn&rdquo;, as an operator would have typed it, with X for each space.
+      </p>
 
       <div className="mt-12 flex flex-wrap gap-3">
-        <a href="#what" className="inline-flex items-center gap-2 rounded-full bg-room-ink px-5 py-2.5 text-sm font-semibold text-room">
+        <a
+          href="#what"
+          className="inline-flex items-center gap-2 rounded-full bg-room-ink px-5 py-2.5 text-sm font-semibold text-room"
+        >
           Read the story <ArrowDown className="size-4" />
         </a>
-        <Link href="/machine" className="inline-flex items-center rounded-full border border-panel-edge px-5 py-2.5 text-sm font-semibold hover:border-brass">
+        <Link
+          href="/machine"
+          className="inline-flex items-center rounded-full border border-panel-edge px-5 py-2.5 text-sm font-semibold hover:border-brass"
+        >
           Try the machine
         </Link>
       </div>

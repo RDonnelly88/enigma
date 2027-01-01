@@ -1,13 +1,14 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
 import { ArrowDown, RotateCcw } from "lucide-react";
+import { useCallback, useEffect, useMemo, useState } from "react";
+
+import { Gloss } from "@/components/glossary/gloss";
 import { Intercepts } from "@/components/intercepts";
 import { Incoming, Received } from "@/components/machine/incoming";
 import { Keyboard } from "@/components/machine/keyboard";
 import { Lampboard } from "@/components/machine/lampboard";
 import { LessonsPanel } from "@/components/machine/lessons-panel";
-import { Gloss } from "@/components/glossary/gloss";
 import { Lid } from "@/components/machine/lid";
 import { Plugboard } from "@/components/machine/plugboard";
 import { RotorWindow } from "@/components/machine/rotor-window";
@@ -17,6 +18,7 @@ import { Transmitter } from "@/components/machine/transmitter";
 import { Walkthrough } from "@/components/machine/walkthrough";
 import { Wiring } from "@/components/machine/wiring";
 import { Tabs } from "@/components/ui/tabs";
+import { useAutoType } from "@/hooks/use-auto-type";
 import { useHardwareKeys } from "@/hooks/use-hardware-keys";
 import { useMachine } from "@/hooks/use-machine";
 import { DEFAULT_SETTINGS, type Settings } from "@/lib/enigma";
@@ -24,7 +26,6 @@ import { explain } from "@/lib/explain";
 import { LESSONS } from "@/lib/lessons";
 import { randomKey, readMachineLink } from "@/lib/share";
 import { playKey } from "@/lib/sound";
-import { useAutoType } from "@/hooks/use-auto-type";
 
 const SLOT_NAMES = ["Left", "Middle", "Right"] as const;
 const STORE = "enigma.lessons";
@@ -35,7 +36,9 @@ function storedLessons(): string[] {
   try {
     const raw = window.localStorage.getItem(STORE);
     const ids = raw ? (JSON.parse(raw) as unknown) : [];
-    return Array.isArray(ids) ? ids.filter((id): id is string => LESSONS.some((l) => l.id === id)) : [];
+    return Array.isArray(ids)
+      ? ids.filter((id): id is string => LESSONS.some((l) => l.id === id))
+      : [];
   } catch {
     return [];
   }
@@ -54,9 +57,18 @@ export function Bench({ lesson, incoming }: { lesson?: string | null; incoming?:
   const [panel, setPanel] = useState<Panel>("lessons");
   // Until a lesson is picked, show the linked one, else the one just finished so it can say what it
   // showed, else the first unfinished
-  const [picked, setActive] = useState<string | null>(lesson && LESSONS.some((l) => l.id === lesson) ? lesson : null);
-  const active = picked ?? machine.justCompleted ?? LESSONS.find((l) => !machine.completed.includes(l.id))?.id ?? LESSONS[0].id;
-  const activeIndex = Math.max(0, LESSONS.findIndex((l) => l.id === active));
+  const [picked, setActive] = useState<string | null>(
+    lesson && LESSONS.some((l) => l.id === lesson) ? lesson : null,
+  );
+  const active =
+    picked ??
+    machine.justCompleted ??
+    LESSONS.find((l) => !machine.completed.includes(l.id))?.id ??
+    LESSONS[0].id;
+  const activeIndex = Math.max(
+    0,
+    LESSONS.findIndex((l) => l.id === active),
+  );
   const activeLesson = LESSONS[activeIndex];
 
   // Storage only exists in the browser, so earlier progress comes back after the first render
@@ -96,7 +108,10 @@ export function Bench({ lesson, incoming }: { lesson?: string | null; incoming?:
     window.history.replaceState(null, "", window.location.pathname);
   }, [configure, typeIn]);
 
-  const steps = useMemo(() => (machine.last ? explain(settings, machine.last) : []), [settings, machine.last]);
+  const steps = useMemo(
+    () => (machine.last ? explain(settings, machine.last) : []),
+    [settings, machine.last],
+  );
   // A new key press starts its story from the top
   const [selected, setSelected] = useState<{ press: unknown; step: number } | null>(null);
   const selectedStep = selected?.press === machine.last ? selected.step : null;
@@ -120,31 +135,35 @@ export function Bench({ lesson, incoming }: { lesson?: string | null; incoming?:
     <main className="mx-auto flex max-w-6xl flex-col gap-6 px-4 pt-8 pb-16">
       <div className="flex items-start justify-between gap-4">
         <div>
-          <p className="text-xs font-semibold tracking-[0.25em] text-brass uppercase">Enigma I · M3 · M4</p>
-          <h1 className="mt-2 font-stencil text-4xl leading-none font-bold tracking-wide sm:text-5xl">The machine</h1>
-<Gloss>
-          <p className="mt-3 max-w-2xl font-serif text-lg leading-relaxed text-room-ink/90">
-            Press a key, on screen or on your own keyboard. Signals school walks you through what it&rsquo;s doing; the
-            trace shows the current&rsquo;s route through every part, and the same settings turn the ciphertext back
-            into the message.
+          <p className="text-xs font-semibold tracking-[0.25em] text-brass uppercase">
+            Enigma I · M3 · M4
           </p>
-</Gloss>
+          <h1 className="mt-2 font-stencil text-4xl leading-none font-bold tracking-wide sm:text-5xl">
+            The machine
+          </h1>
+          <Gloss>
+            <p className="mt-3 max-w-2xl font-serif text-lg leading-relaxed text-room-ink/90">
+              Press a key, on screen or on your own keyboard. Signals school walks you through what
+              it&rsquo;s doing; the trace shows the current&rsquo;s route through every part, and
+              the same settings turn the ciphertext back into the message.
+            </p>
+          </Gloss>
         </div>
         <div className="flex shrink-0 items-center gap-1">
-        <button
-          type="button"
-          onClick={() => {
-            auto.cancel();
-            setReading(null);
-            machine.reset(false);
-            setActive(null);
-          }}
-          aria-label="Reset the machine"
-          title="Reset the machine: default settings, empty tape"
-          className="rounded-full p-2 text-room-muted hover:text-room-ink"
-        >
-          <RotateCcw className="size-5" />
-        </button>
+          <button
+            type="button"
+            onClick={() => {
+              auto.cancel();
+              setReading(null);
+              machine.reset(false);
+              setActive(null);
+            }}
+            aria-label="Reset the machine"
+            title="Reset the machine: default settings, empty tape"
+            className="rounded-full p-2 text-room-muted hover:text-room-ink"
+          >
+            <RotateCcw className="size-5" />
+          </button>
         </div>
       </div>
 
@@ -184,23 +203,35 @@ export function Bench({ lesson, incoming }: { lesson?: string | null; incoming?:
             type="button"
             onClick={() => {
               setPanel("lessons");
-              document.getElementById("bench-panel")?.scrollIntoView({ behavior: "smooth", block: "start" });
+              document
+                .getElementById("bench-panel")
+                ?.scrollIntoView({ behavior: "smooth", block: "start" });
             }}
             className="flex items-start gap-3 rounded-lg border border-panel-edge bg-panel px-3 py-2.5 text-left text-sm lg:hidden"
             data-testid="lesson-strip"
           >
-            <span className="mt-0.5 shrink-0 font-stencil text-xs font-bold text-brass">{activeIndex + 1}/{LESSONS.length}</span>
+            <span className="mt-0.5 shrink-0 font-stencil text-xs font-bold text-brass">
+              {activeIndex + 1}/{LESSONS.length}
+            </span>
             <span className="min-w-0 flex-1">
               <span className="font-semibold">{activeLesson.title}. </span>
               <span className="text-room-muted">
-                {machine.completed.includes(activeLesson.id) ? "Done: see what it showed below." : activeLesson.task}
+                {machine.completed.includes(activeLesson.id)
+                  ? "Done: see what it showed below."
+                  : activeLesson.task}
               </span>
             </span>
             <ArrowDown className="mt-0.5 size-4 shrink-0 text-brass" aria-hidden />
           </button>
-          <section aria-label="The machine" className="stage wood rounded-xl p-2.5 shadow-2xl sm:p-4">
+          <section
+            aria-label="The machine"
+            className="stage wood rounded-xl p-2.5 shadow-2xl sm:p-4"
+          >
             <div className="crinkle relative flex flex-col items-center gap-6 overflow-hidden rounded-lg border border-case-edge px-2 py-5 sm:gap-7 sm:px-6 sm:py-6">
-              <p className="nameplate rounded-sm px-4 py-0.5 font-stencil text-sm font-bold tracking-[0.5em]" aria-hidden>
+              <p
+                className="nameplate rounded-sm px-4 py-0.5 font-stencil text-sm font-bold tracking-[0.5em]"
+                aria-hidden
+              >
                 ENIGMA
               </p>
               <div className="flex items-end gap-3 rounded-md border border-case-edge bg-black/30 px-4 py-3 sm:gap-5">
@@ -208,18 +239,36 @@ export function Bench({ lesson, incoming }: { lesson?: string | null; incoming?:
                   <RotorWindow
                     label={settings.greek}
                     position={settings.greekPosition}
-                    onTurn={(delta) => configure({ ...settings, greekPosition: (settings.greekPosition + delta + 26) % 26 })}
+                    onTurn={(delta) =>
+                      configure({
+                        ...settings,
+                        greekPosition: (settings.greekPosition + delta + 26) % 26,
+                      })
+                    }
                   />
                 )}
                 {SLOT_NAMES.map((name, i) => (
-                  <RotorWindow key={name} label={settings.rotors[i]} position={settings.positions[i]} onTurn={(d) => turn(i, d)} />
+                  <RotorWindow
+                    key={name}
+                    label={settings.rotors[i]}
+                    position={settings.positions[i]}
+                    onTurn={(d) => turn(i, d)}
+                  />
                 ))}
               </div>
               <Lampboard lit={machine.held?.output ?? null} />
               <div className="h-px w-full bg-case-edge" />
-              <Keyboard held={machine.held?.input ?? null} disabled={blocked} onDown={down} onUp={keyUp} />
+              <Keyboard
+                held={machine.held?.input ?? null}
+                disabled={blocked}
+                onDown={down}
+                onUp={keyUp}
+              />
               {blocked && (
-                <ul role="alert" className="w-full rounded-sm border border-danger/50 px-3 py-2 text-sm text-danger">
+                <ul
+                  role="alert"
+                  className="w-full rounded-sm border border-danger/50 px-3 py-2 text-sm text-danger"
+                >
                   {machine.errors.map((e) => (
                     <li key={e}>{e}</li>
                   ))}
@@ -227,8 +276,13 @@ export function Bench({ lesson, incoming }: { lesson?: string | null; incoming?:
               )}
             </div>
             <div className="crinkle mt-2.5 rounded-lg border border-case-edge px-3 py-4 sm:mt-4">
-              <h2 className="mb-2 text-center font-stencil text-xs font-semibold tracking-[0.3em] text-case-muted uppercase">Steckerbrett</h2>
-              <Plugboard pairs={settings.plugboard} onChange={(plugboard) => configure({ ...settings, plugboard })} />
+              <h2 className="mb-2 text-center font-stencil text-xs font-semibold tracking-[0.3em] text-case-muted uppercase">
+                Steckerbrett
+              </h2>
+              <Plugboard
+                pairs={settings.plugboard}
+                onChange={(plugboard) => configure({ ...settings, plugboard })}
+              />
             </div>
           </section>
           <Tape
@@ -255,7 +309,11 @@ export function Bench({ lesson, incoming }: { lesson?: string | null; incoming?:
             value={panel}
             onChange={setPanel}
             tabs={[
-              { value: "lessons", label: "Lessons", badge: `${machine.completed.length}/${LESSONS.length}` },
+              {
+                value: "lessons",
+                label: "Lessons",
+                badge: `${machine.completed.length}/${LESSONS.length}`,
+              },
               { value: "trace", label: "Trace" },
               { value: "settings", label: "Settings" },
               { value: "messages", label: "Messages" },
@@ -290,7 +348,9 @@ export function Bench({ lesson, incoming }: { lesson?: string | null; incoming?:
                     <Walkthrough
                       steps={steps}
                       selected={selectedStep}
-                      onSelect={(step) => setSelected(step === null ? null : { press: machine.last, step })}
+                      onSelect={(step) =>
+                        setSelected(step === null ? null : { press: machine.last, step })
+                      }
                     />
                   </div>
                 )}
@@ -304,11 +364,15 @@ export function Bench({ lesson, incoming }: { lesson?: string | null; incoming?:
             {panel === "messages" && (
               <div className="flex flex-col gap-8">
                 <section aria-labelledby="transmit">
-                  <h2 id="transmit" className="mb-3 font-stencil text-xl font-bold tracking-wide">Transmit in Morse</h2>
+                  <h2 id="transmit" className="mb-3 font-stencil text-xl font-bold tracking-wide">
+                    Transmit in Morse
+                  </h2>
                   <Transmitter text={machine.output} onTransmit={machine.markTransmitted} />
                 </section>
                 <section aria-labelledby="send">
-                  <h2 id="send" className="mb-3 font-stencil text-xl font-bold tracking-wide">Send a secret</h2>
+                  <h2 id="send" className="mb-3 font-stencil text-xl font-bold tracking-wide">
+                    Send a secret
+                  </h2>
                   <ShareSecret
                     settings={messageKey}
                     ciphertext={machine.output}
@@ -319,10 +383,7 @@ export function Bench({ lesson, incoming }: { lesson?: string | null; incoming?:
                     }}
                   />
                 </section>
-                <Intercepts
-                  onLoad={(intercept) => setUp(intercept.settings)}
-                  onType={typeAloud}
-                />
+                <Intercepts onLoad={(intercept) => setUp(intercept.settings)} onType={typeAloud} />
               </div>
             )}
           </Tabs>

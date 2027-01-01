@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { encipher, DEFAULT_SETTINGS } from "@/lib/enigma";
+
 import { loops, menu, onlyLetters, placements } from "@/lib/crib";
+import { encipher, DEFAULT_SETTINGS } from "@/lib/enigma";
 
 describe("placements", () => {
   it("rules out an offset where a letter meets itself", () => {
@@ -39,9 +40,25 @@ describe("the menu", () => {
 
   it("counts loops", () => {
     // A-B, B-C, C-A is one loop; a chain has none
-    expect(loops([{ a: "A", b: "B", step: 0 }, { a: "B", b: "C", step: 1 }, { a: "C", b: "A", step: 2 }])).toBe(1);
-    expect(loops([{ a: "A", b: "B", step: 0 }, { a: "C", b: "D", step: 1 }])).toBe(0);
+    expect(
+      loops([
+        { a: "A", b: "B", step: 0 },
+        { a: "B", b: "C", step: 1 },
+        { a: "C", b: "A", step: 2 },
+      ]),
+    ).toBe(1);
+    expect(
+      loops([
+        { a: "A", b: "B", step: 0 },
+        { a: "C", b: "D", step: 1 },
+      ]),
+    ).toBe(0);
     // The same pair at two steps is itself a loop: two routes between the same letters
-    expect(loops([{ a: "A", b: "B", step: 0 }, { a: "B", b: "A", step: 5 }])).toBe(1);
+    expect(
+      loops([
+        { a: "A", b: "B", step: 0 },
+        { a: "B", b: "A", step: 5 },
+      ]),
+    ).toBe(1);
   });
 });

@@ -1,5 +1,5 @@
-import { ALPHABET, REFLECTORS, ROTORS, type RotorName } from "../enigma";
 import type { Link } from "../crib";
+import { ALPHABET, REFLECTORS, ROTORS, type RotorName } from "../enigma";
 
 /**
  * A full Bombe run, fast enough to sweep every start position of every wheel
@@ -21,7 +21,9 @@ import type { Link } from "../crib";
 export type Order = [RotorName, RotorName, RotorName];
 
 const index = (wiring: string) => [...wiring].map((c) => c.charCodeAt(0) - 65);
-const FORWARD = Object.fromEntries(Object.entries(ROTORS).map(([name, r]) => [name, index(r.wiring)])) as Record<RotorName, number[]>;
+const FORWARD = Object.fromEntries(
+  Object.entries(ROTORS).map(([name, r]) => [name, index(r.wiring)]),
+) as Record<RotorName, number[]>;
 const BACKWARD = Object.fromEntries(
   Object.entries(FORWARD).map(([name, f]) => {
     const b = Array<number>(26);
@@ -33,7 +35,9 @@ const REFLECT = index(REFLECTORS.B);
 
 const wrap = (n: number) => (n + 26) % 26;
 
-const NOTCH = Object.fromEntries(Object.entries(ROTORS).map(([name, r]) => [name, index(r.notches)])) as Record<RotorName, number[]>;
+const NOTCH = Object.fromEntries(
+  Object.entries(ROTORS).map(([name, r]) => [name, index(r.notches)]),
+) as Record<RotorName, number[]>;
 
 /** Where the rotors stand for each letter of the message, from the start the key gives, double step and all. */
 function positionsFor(order: Order, start: [number, number, number], letters: number) {
@@ -96,13 +100,22 @@ export function testLetter(links: Link[]) {
 }
 
 /** Every guess for the test letter that survives the whole menu at this start, with what each implies. */
-export function testStart(order: Order, start: [number, number, number], links: Link[], test: string) {
+export function testStart(
+  order: Order,
+  start: [number, number, number],
+  links: Link[],
+  test: string,
+) {
   const longest = Math.max(...links.map((l) => l.step)) + 1;
   const positions = positionsFor(order, start, longest);
   const tables = new Map<number, (x: number) => number>();
-  for (const l of links) if (!tables.has(l.step)) tables.set(l.step, scrambler(order, positions[l.step]));
+  for (const l of links)
+    if (!tables.has(l.step)) tables.set(l.step, scrambler(order, positions[l.step]));
 
-  const neighbours: { other: number; table: (x: number) => number }[][] = Array.from({ length: 26 }, () => []);
+  const neighbours: { other: number; table: (x: number) => number }[][] = Array.from(
+    { length: 26 },
+    () => [],
+  );
   for (const l of links) {
     const a = l.a.charCodeAt(0) - 65;
     const b = l.b.charCodeAt(0) - 65;
@@ -149,7 +162,13 @@ export function testStart(order: Order, start: [number, number, number], links: 
 }
 
 /** Runs one rotor order over a slice of its start positions, numbered 0 (AAA) to 17,575 (ZZZ). */
-export function runBombe(order: Order, links: Link[], test: string, from = 0, to = 26 ** 3): Stop[] {
+export function runBombe(
+  order: Order,
+  links: Link[],
+  test: string,
+  from = 0,
+  to = 26 ** 3,
+): Stop[] {
   const stops: Stop[] = [];
   for (let n = from; n < to; n++) {
     const start: [number, number, number] = [Math.floor(n / 676), Math.floor(n / 26) % 26, n % 26];
@@ -160,5 +179,9 @@ export function runBombe(order: Order, links: Link[], test: string, from = 0, to
 
 /** The six ways three rotors can be fitted. */
 export function ordersOf(rotors: RotorName[]): Order[] {
-  return rotors.flatMap((a) => rotors.flatMap((b) => rotors.flatMap((c) => (new Set([a, b, c]).size === 3 ? [[a, b, c] as Order] : []))));
+  return rotors.flatMap((a) =>
+    rotors.flatMap((b) =>
+      rotors.flatMap((c) => (new Set([a, b, c]).size === 3 ? [[a, b, c] as Order] : [])),
+    ),
+  );
 }

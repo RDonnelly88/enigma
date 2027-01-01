@@ -1,13 +1,18 @@
 import { expect, test } from "@playwright/test";
+
 import { testLetter } from "../lib/story/bombe-run";
 import { CHALLENGE, cribPlacements, menuAt } from "../lib/story/challenge";
 
-const free = cribPlacements().filter((p) => p.clashes.length === 0).map((p) => p.offset);
+const free = cribPlacements()
+  .filter((p) => p.clashes.length === 0)
+  .map((p) => p.offset);
 const decoy = free.find((f) => f !== CHALLENGE.cribAt)!;
 
 async function placeCrib(page: import("@playwright/test").Page, at: number) {
   const now = Number((await page.getByTestId("crib-offset").textContent())!.match(/\d+/)![0]) - 1;
-  const button = page.getByRole("button", { name: at > now ? "Move the crib right" : "Move the crib left" });
+  const button = page.getByRole("button", {
+    name: at > now ? "Move the crib right" : "Move the crib left",
+  });
   for (let i = 0; i < Math.abs(at - now); i++) await button.click();
   await page.getByRole("button", { name: "Lock it in" }).click();
 }
@@ -19,7 +24,9 @@ async function runToMenu(page: import("@playwright/test").Page, at: number) {
   await page.getByRole("button", { name: "Start the Bombes" }).click();
 }
 
-test("breaking the intercept: a decoy crib position, the stop, the last cables, the order", async ({ page }) => {
+test("breaking the intercept: a decoy crib position, the stop, the last cables, the order", async ({
+  page,
+}) => {
   test.setTimeout(120_000);
   await page.goto("/certificate");
   await page.waitForLoadState("networkidle");
@@ -38,7 +45,9 @@ test("breaking the intercept: a decoy crib position, the stop, the last cables, 
 
   // The right place stops on the key
   await runToMenu(page, CHALLENGE.cribAt);
-  await expect(page.getByTestId("bombe-stop")).toContainText(CHALLENGE.key.rotors.join(" "), { timeout: 60_000 });
+  await expect(page.getByTestId("bombe-stop")).toContainText(CHALLENGE.key.rotors.join(" "), {
+    timeout: 60_000,
+  });
   await page.getByRole("button", { name: "Take it to the checking machine" }).click();
 
   // A hint, then the three cables the menu couldn't reach
@@ -59,7 +68,9 @@ test("breaking the intercept: a decoy crib position, the stop, the last cables, 
   await expect(page.getByRole("tab", { name: /Broken in/ })).toBeVisible();
 });
 
-test("any menu letter can start the test, and the busiest is explained as the best", async ({ page }) => {
+test("any menu letter can start the test, and the busiest is explained as the best", async ({
+  page,
+}) => {
   await page.goto("/certificate");
   await page.waitForLoadState("networkidle");
   await page.getByRole("tab", { name: /Break an intercept/ }).click();

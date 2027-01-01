@@ -1,4 +1,10 @@
-import { ALPHABET, DEFAULT_SETTINGS, lettersToPositions, type Keypress, type Settings } from "./enigma";
+import {
+  ALPHABET,
+  DEFAULT_SETTINGS,
+  lettersToPositions,
+  type Keypress,
+  type Settings,
+} from "./enigma";
 import { INTERCEPTS } from "./messages";
 
 /** What a lesson can see of the machine. */
@@ -71,7 +77,10 @@ export const LESSONS: Lesson[] = [
     lesson: (s) =>
       `${s.previous && s.input ? `${s.input} turned back into ${s.output}. ` : ""}The same settings that encipher also decipher, so the receiving operator just typed the ciphertext into an identically set machine.`,
     done: (s) =>
-      !!s.previous && s.input.length >= 4 && s.previous.output.startsWith(s.input) && s.previous.input.startsWith(s.output),
+      !!s.previous &&
+      s.input.length >= 4 &&
+      s.previous.output.startsWith(s.input) &&
+      s.previous.input.startsWith(s.output),
     learnMore: { href: "/#how", label: "Why the reflector makes it reversible" },
   },
   {
@@ -100,7 +109,10 @@ export const LESSONS: Lesson[] = [
     lesson: (s) => {
       const swaps = s.last?.path.filter((h) => h.stage === "plugboard" && h.from !== h.to) ?? [];
       const said = swaps
-        .map((h) => `${ALPHABET[h.from]} became ${ALPHABET[h.to]} ${h.direction === "in" ? "on the way into the rotors" : "on the way back out"}`)
+        .map(
+          (h) =>
+            `${ALPHABET[h.from]} became ${ALPHABET[h.to]} ${h.direction === "in" ? "on the way into the rotors" : "on the way back out"}`,
+        )
         .join(", and ");
       return `${said ? `${said[0].toUpperCase()}${said.slice(1)}. ` : ""}Each cable swaps a pair of letters on the way in and again on the way out. Ten cables multiply the number of keys by 150 trillion.`;
     },

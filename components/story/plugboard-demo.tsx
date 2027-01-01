@@ -1,8 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import { ColumnChart } from "@/components/ui/column-chart";
+
 import { TryIt } from "@/components/story/try-it";
+import { ColumnChart } from "@/components/ui/column-chart";
 import { Demo } from "@/components/ui/demo";
 import { Slider } from "@/components/ui/slider";
 import { plugboardWays, roughly } from "@/lib/keyspace";
@@ -35,22 +36,31 @@ export function PlugboardDemo() {
             marks={[{ value: 10, label: "army" }]}
           />
           <div>
-            <p className="text-[11px] font-semibold tracking-widest text-room-muted uppercase">Ways to plug them</p>
-            <p className="mt-1 font-sans text-2xl font-semibold break-all text-room-ink tabular-nums sm:text-3xl" data-testid="plug-ways">
+            <p className="text-[11px] font-semibold tracking-widest text-room-muted uppercase">
+              Ways to plug them
+            </p>
+            <p
+              className="mt-1 font-sans text-2xl font-semibold break-all text-room-ink tabular-nums sm:text-3xl"
+              data-testid="plug-ways"
+            >
               {ways.toLocaleString("en-GB")}
             </p>
-            <p className="mt-1 text-sm text-room-muted">{cables === 0 ? "Nothing plugged, nothing swapped." : roughly(ways)}</p>
+            <p className="mt-1 text-sm text-room-muted">
+              {cables === 0 ? "Nothing plugged, nothing swapped." : roughly(ways)}
+            </p>
           </div>
         </div>
         <div>
-          <h4 className="mb-3 text-sm font-semibold">Ways to plug the board, by number of cables (each line ten times the last)</h4>
+          <h4 className="mb-3 text-sm font-semibold">
+            Ways to plug the board, by number of cables (each line ten times the last)
+          </h4>
           <ColumnChart
             title="Plugboard arrangements by number of cables, log scale"
             data={CABLES.map((n) => ({ label: String(n), value: Number(WAYS[n]) }))}
             highlight={cables}
             log
             // Chart values are floats; show the exact count for whichever column it is
-            format={(v) => (EXACT.get(v) ?? roughly(BigInt(Math.round(v))))}
+            format={(v) => EXACT.get(v) ?? roughly(BigInt(Math.round(v)))}
             labels={{ [MOST]: "most", 10: "army" }}
             onPick={setCables}
             valueHeading="Ways to plug"
@@ -59,13 +69,14 @@ export function PlugboardDemo() {
       </div>
       <div className="mt-6 max-w-2xl space-y-3 font-serif text-[1.05rem] leading-relaxed text-room-ink/90">
         <p>
-          The plugboard on the front of the machine swaps pairs of letters with short cables, once on the way into the rotors
-          and again on the way out. It added nothing a codebreaker could reconstruct from a captured machine, because it
-          was rewired every day.
+          The plugboard on the front of the machine swaps pairs of letters with short cables, once
+          on the way into the rotors and again on the way out. It added nothing a codebreaker could
+          reconstruct from a captured machine, because it was rewired every day.
         </p>
         <p>
-          The numbers grow fast, but not forever. Eleven cables give the most arrangements; with more, there are fewer
-          spare letters left to choose between, and thirteen cables give fewer arrangements than nine. The army settled on ten.
+          The numbers grow fast, but not forever. Eleven cables give the most arrangements; with
+          more, there are fewer spare letters left to choose between, and thirteen cables give fewer
+          arrangements than nine. The army settled on ten.
         </p>
       </div>
       <TryIt lesson="plug">Plug a cable on the machine</TryIt>

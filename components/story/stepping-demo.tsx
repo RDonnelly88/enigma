@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+
 import { RotorWindow } from "@/components/machine/rotor-window";
 import { TryIt } from "@/components/story/try-it";
 import { Demo } from "@/components/ui/demo";
@@ -53,7 +54,11 @@ export function SteppingDemo() {
             format={(v) => v.toLocaleString("en-GB")}
             marks={leftTurns.slice(0, 1).map((m) => ({ value: m.press, label: "double step" }))}
           />
-          <p className="mt-4 min-h-12 font-serif text-[1.05rem] leading-relaxed" aria-live="polite" data-testid="stepping-now">
+          <p
+            className="mt-4 min-h-12 font-serif text-[1.05rem] leading-relaxed"
+            aria-live="polite"
+            data-testid="stepping-now"
+          >
             {happened}
           </p>
         </div>
@@ -64,11 +69,18 @@ export function SteppingDemo() {
           {middleTurns.map((m) => (
             <span
               key={m.press}
-              className={m.left ? "absolute bottom-0 h-full w-0.5 bg-chart-accent" : "absolute bottom-0 h-1/2 w-px bg-chart-mark"}
+              className={
+                m.left
+                  ? "absolute bottom-0 h-full w-0.5 bg-chart-accent"
+                  : "absolute bottom-0 h-1/2 w-px bg-chart-mark"
+              }
               style={{ left: x(m.press) }}
             />
           ))}
-          <span className="absolute top-0 bottom-0 w-0.5 bg-room-ink" style={{ left: x(presses) }} />
+          <span
+            className="absolute top-0 bottom-0 w-0.5 bg-room-ink"
+            style={{ left: x(presses) }}
+          />
         </div>
         <div className="mt-2 flex flex-wrap gap-x-5 gap-y-1 text-xs text-room-muted">
           <span>
@@ -83,9 +95,10 @@ export function SteppingDemo() {
       </div>
 
       <p className="mt-6 max-w-2xl text-sm leading-relaxed text-room-muted">
-        Three rotors at 26 positions each could make 17,576 combinations, but the double step skips some, so the machine
-        comes back to where it started after 16,900 key presses. Until then the rotors never stand the same way twice. Army
-        rules kept a message to 250 letters, sending anything longer in parts.
+        Three rotors at 26 positions each could make 17,576 combinations, but the double step skips
+        some, so the machine comes back to where it started after 16,900 key presses. Until then the
+        rotors never stand the same way twice. Army rules kept a message to 250 letters, sending
+        anything longer in parts.
       </p>
       <TryIt lesson="double-step">Catch the double step on the machine</TryIt>
     </Demo>

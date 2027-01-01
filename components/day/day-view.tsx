@@ -1,22 +1,25 @@
 "use client";
 
-import { useDaySounds } from "./day-sounds";
-import { Glossed } from "@/components/glossary/glossary";
-import { Fragment, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Pause, Play, SkipForward } from "lucide-react";
+import { Fragment, useCallback, useEffect, useMemo, useRef, useState } from "react";
+
+import { Glossed } from "@/components/glossary/glossary";
 import { Slider } from "@/components/ui/slider";
 import { usePrefersReducedMotion } from "@/hooks/use-prefers-reduced-motion";
+import { useScrollProgress } from "@/hooks/use-scroll-progress";
+import { cn } from "@/lib/cn";
 import { buildDay } from "@/lib/story/day";
 import { DAY_EVENTS, type Lane } from "@/lib/story/day-events";
-import { cn } from "@/lib/cn";
+
 import { ArtefactView } from "./artefacts";
+import { useDaySounds } from "./day-sounds";
 import { INTERLUDES } from "./interludes";
-import { useScrollProgress } from "@/hooks/use-scroll-progress";
 
 const END = 24 * 60 - 1;
 /** How far down the window the day is read: an event's card reaching this line is the clock reaching its time. */
 const readingLine = () => window.innerHeight * 0.55;
-const clock = (m: number) => `${String(Math.floor(m / 60)).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`;
+const clock = (m: number) =>
+  `${String(Math.floor(m / 60)).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`;
 const LANES: Record<Lane, { name: string; dot: string; text: string }> = {
   german: { name: "German signals", dot: "bg-signal-out", text: "text-signal-out" },
   allied: { name: "Bletchley Park", dot: "bg-signal-in", text: "text-signal-in" },
@@ -111,7 +114,10 @@ export function DayView() {
   const scrollToTime = (t: number, smooth: boolean) => {
     const m = marks();
     if (!m.length) return;
-    const i = Math.max(0, m.findLastIndex((k) => k.t <= t));
+    const i = Math.max(
+      0,
+      m.findLastIndex((k) => k.t <= t),
+    );
     const j = Math.min(m.length - 1, i + 1);
     const span = m[j].t - m[i].t;
     const y = span > 0 ? m[i].y + ((t - m[i].t) / span) * (m[j].y - m[i].y) : m[i].y;
@@ -125,7 +131,11 @@ export function DayView() {
           <div className="flex items-center gap-3">
             <StationClock minutes={time} />
             <div>
-              <output className="block font-type text-3xl leading-none tabular-nums" aria-label={`The time is ${clock(time)}`} data-testid="day-clock">
+              <output
+                className="block font-type text-3xl leading-none tabular-nums"
+                aria-label={`The time is ${clock(time)}`}
+                data-testid="day-clock"
+              >
                 {clock(time)}
               </output>
               <span className="mt-1 block font-type text-xs text-room-muted" aria-hidden>
@@ -139,18 +149,23 @@ export function DayView() {
               onClick={() => {
                 if (playing) return setPlaying(false);
                 // From the top of the page, or the end of the day, start the glide at midnight
-                if (time >= END || window.scrollY + readingLine() < (marks()[0]?.y ?? 0)) scrollToTime(0, false);
+                if (time >= END || window.scrollY + readingLine() < (marks()[0]?.y ?? 0))
+                  scrollToTime(0, false);
                 setPlaying(true);
               }}
               className="inline-flex items-center gap-1.5 rounded-full bg-room-ink px-4 py-1.5 text-sm font-semibold text-room"
             >
-              {playing ? <Pause className="size-4" /> : <Play className="size-4" />} {playing ? "Pause" : "Play the day"}
+              {playing ? <Pause className="size-4" /> : <Play className="size-4" />}{" "}
+              {playing ? "Pause" : "Play the day"}
             </button>
             <button
               type="button"
               disabled={!next}
               onClick={() => {
-                const from = performance.now() < heading.current.until ? Math.max(heading.current.time, timeOnPage()) : timeOnPage();
+                const from =
+                  performance.now() < heading.current.until
+                    ? Math.max(heading.current.time, timeOnPage())
+                    : timeOnPage();
                 const target = DAY_EVENTS.find((e) => e.time > from);
                 if (!target) return;
                 setPlaying(false);
@@ -162,7 +177,9 @@ export function DayView() {
               <SkipForward className="size-4" /> Next event
             </button>
           </div>
-          <p className="min-w-0 flex-1 truncate text-sm text-room-muted">{current ? current.title : ""}</p>
+          <p className="min-w-0 flex-1 truncate text-sm text-room-muted">
+            {current ? current.title : ""}
+          </p>
         </div>
         <div className="mt-2">
           <Slider
@@ -183,7 +200,11 @@ export function DayView() {
         {/* The whole day at a glance: every event a dot on its side's row */}
         <div className="relative mt-1 h-10" aria-hidden>
           {(["german", "allied"] as const).map((lane, row) => (
-            <div key={lane} className="absolute inset-x-0 h-px bg-panel-edge" style={{ top: row ? "70%" : "30%" }}>
+            <div
+              key={lane}
+              className="absolute inset-x-0 h-px bg-panel-edge"
+              style={{ top: row ? "70%" : "30%" }}
+            >
               {DAY_EVENTS.filter((e) => e.lane === lane).map((e) => (
                 <button
                   key={e.id}
@@ -195,7 +216,11 @@ export function DayView() {
                   }}
                   title={`${clock(e.time)} ${e.title}`}
                   aria-label={`${clock(e.time)} ${e.title}`}
-                  className={cn("absolute size-3 -translate-x-1/2 -translate-y-1/2 rounded-full", LANES[lane].dot, e.time > time && "opacity-30")}
+                  className={cn(
+                    "absolute size-3 -translate-x-1/2 -translate-y-1/2 rounded-full",
+                    LANES[lane].dot,
+                    e.time > time && "opacity-30",
+                  )}
                   style={{ left: `calc(12px + (100% - 24px) * ${e.time / END})` }}
                 />
               ))}
@@ -218,59 +243,73 @@ export function DayView() {
           const interlude = INTERLUDES[e.id];
           return (
             <Fragment key={e.id}>
-            <li
-              key={e.id}
-              ref={(el) => {
-                if (el) cards.current.set(e.id, el);
-              }}
-              data-event={e.id}
-              data-reached={reached || undefined}
-              className={cn("relative md:w-1/2", e.lane === "german" ? "md:pr-10" : "md:ml-auto md:pl-10")}
-            >
-              <span
-                aria-hidden
+              <li
+                key={e.id}
+                ref={(el) => {
+                  if (el) cards.current.set(e.id, el);
+                }}
+                data-event={e.id}
+                data-reached={reached || undefined}
                 className={cn(
-                  "absolute top-6 hidden size-3 rounded-full ring-4 ring-room md:block",
-                  LANES[e.lane].dot,
-                  e.lane === "german" ? "-right-1.5" : "-left-1.5",
-                  !reached && "opacity-30",
-                )}
-              />
-              <article
-                className={cn(
-                  "rounded-xl border bg-panel p-5 transition-opacity duration-300 motion-reduce:transition-none",
-                  isCurrent ? "border-brass shadow-lg" : "border-panel-edge",
-                  !reached && "opacity-45",
+                  "relative md:w-1/2",
+                  e.lane === "german" ? "md:pr-10" : "md:ml-auto md:pl-10",
                 )}
               >
-                <p className="flex items-center gap-2 text-xs font-semibold tracking-widest uppercase">
-                  <span className="font-stencil text-base text-room-ink tabular-nums">{clock(e.time)}</span>
-                  <span className={LANES[e.lane].text}>{LANES[e.lane].name}</span>
-                </p>
-                <h3 className="mt-1 font-stencil text-2xl font-bold tracking-wide">{e.title}</h3>
-                {!reached && <p className="mt-2 text-sm font-semibold text-room-muted">Later today, at {clock(e.time)}.</p>}
-                {/* Every event takes its full space from the start, so the page doesn't shift under the reader as the
-                    clock runs; one not yet reached is blurred and can't be used */}
-                <div
-                  inert={!reached}
-                  aria-hidden={!reached || undefined}
+                <span
+                  aria-hidden
                   className={cn(
-                    "transition-[opacity,filter] duration-500 motion-reduce:transition-none",
-                    !reached && "pointer-events-none opacity-25 blur-[3px] select-none",
+                    "absolute top-6 hidden size-3 rounded-full ring-4 ring-room md:block",
+                    LANES[e.lane].dot,
+                    e.lane === "german" ? "-right-1.5" : "-left-1.5",
+                    !reached && "opacity-30",
+                  )}
+                />
+                <article
+                  className={cn(
+                    "rounded-xl border bg-panel p-5 transition-opacity duration-300 motion-reduce:transition-none",
+                    isCurrent ? "border-brass shadow-lg" : "border-panel-edge",
+                    !reached && "opacity-45",
                   )}
                 >
-                  <p className="mt-2 font-serif text-[1.02rem] leading-relaxed text-room-ink/90">
-                    <Glossed text={e.text} />
+                  <p className="flex items-center gap-2 text-xs font-semibold tracking-widest uppercase">
+                    <span className="font-stencil text-base text-room-ink tabular-nums">
+                      {clock(e.time)}
+                    </span>
+                    <span className={LANES[e.lane].text}>{LANES[e.lane].name}</span>
                   </p>
-                  {e.artefact && (
-                    <div className="mt-4">
-                      <ArtefactView id={e.artefact} day={day} time={time} typing={fresh === e.id} />
-                    </div>
+                  <h3 className="mt-1 font-stencil text-2xl font-bold tracking-wide">{e.title}</h3>
+                  {!reached && (
+                    <p className="mt-2 text-sm font-semibold text-room-muted">
+                      Later today, at {clock(e.time)}.
+                    </p>
                   )}
-                </div>
-              </article>
-            </li>
-            {interlude && <Interlude id={e.id} Scene={interlude.Scene} faded={time < e.time} />}
+                  {/* Every event takes its full space from the start, so the page doesn't shift under the reader as the
+                    clock runs; one not yet reached is blurred and can't be used */}
+                  <div
+                    inert={!reached}
+                    aria-hidden={!reached || undefined}
+                    className={cn(
+                      "transition-[opacity,filter] duration-500 motion-reduce:transition-none",
+                      !reached && "pointer-events-none opacity-25 blur-[3px] select-none",
+                    )}
+                  >
+                    <p className="mt-2 font-serif text-[1.02rem] leading-relaxed text-room-ink/90">
+                      <Glossed text={e.text} />
+                    </p>
+                    {e.artefact && (
+                      <div className="mt-4">
+                        <ArtefactView
+                          id={e.artefact}
+                          day={day}
+                          time={time}
+                          typing={fresh === e.id}
+                        />
+                      </div>
+                    )}
+                  </div>
+                </article>
+              </li>
+              {interlude && <Interlude id={e.id} Scene={interlude.Scene} faded={time < e.time} />}
             </Fragment>
           );
         })}
@@ -289,7 +328,17 @@ function StationClock({ minutes }: { minutes: number }) {
     // Rounded so the server's markup matches the browser's to the last digit
     const r = (n: number) => Math.round(n * 100) / 100;
     const rad = ((angle - 90) * Math.PI) / 180;
-    return <line x1={32} y1={32} x2={r(32 + length * Math.cos(rad))} y2={r(32 + length * Math.sin(rad))} stroke="var(--paper-ink)" strokeWidth={width} strokeLinecap="round" />;
+    return (
+      <line
+        x1={32}
+        y1={32}
+        x2={r(32 + length * Math.cos(rad))}
+        y2={r(32 + length * Math.sin(rad))}
+        stroke="var(--paper-ink)"
+        strokeWidth={width}
+        strokeLinecap="round"
+      />
+    );
   };
   return (
     <svg viewBox="0 0 64 64" className="size-14 shrink-0 drop-shadow" aria-hidden>
@@ -318,11 +367,24 @@ function StationClock({ minutes }: { minutes: number }) {
 }
 
 /** A picture of what happened between two moments, moving as the reader scrolls through it. */
-function Interlude({ id, Scene, faded }: { id: string; Scene: (props: { p: number }) => React.ReactNode; faded: boolean }) {
+function Interlude({
+  id,
+  Scene,
+  faded,
+}: {
+  id: string;
+  Scene: (props: { p: number }) => React.ReactNode;
+  faded: boolean;
+}) {
   const [ref, p] = useScrollProgress<HTMLLIElement>();
   return (
     <li ref={ref} className="relative md:mx-auto md:w-3/4" data-interlude={id}>
-      <div className={cn("transition-opacity duration-500 motion-reduce:transition-none", faded && "opacity-40")}>
+      <div
+        className={cn(
+          "transition-opacity duration-500 motion-reduce:transition-none",
+          faded && "opacity-40",
+        )}
+      >
         <Scene p={p} />
       </div>
     </li>

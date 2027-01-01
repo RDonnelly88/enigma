@@ -1,7 +1,7 @@
 "use client";
 
-import { useState } from "react";
 import { Check, Copy, FastForward, RotateCcw, Trash2 } from "lucide-react";
+import { useState } from "react";
 
 /** Groups of five, as operators wrote messages down. */
 function groups(text: string) {
@@ -20,7 +20,16 @@ type Props = {
   onFinish: () => void;
 };
 
-export function Tape({ input, output, onRewind, onClear, onMessage, disabled, typing, onFinish }: Props) {
+export function Tape({
+  input,
+  output,
+  onRewind,
+  onClear,
+  onMessage,
+  disabled,
+  typing,
+  onFinish,
+}: Props) {
   const [copied, setCopied] = useState(false);
   const [draft, setDraft] = useState("");
 
@@ -31,15 +40,26 @@ export function Tape({ input, output, onRewind, onClear, onMessage, disabled, ty
   };
 
   return (
-    <section aria-label="Message tape" className="rounded-sm bg-paper p-4 text-paper-ink shadow-[0_2px_0_rgb(0_0_0/0.1),0_8px_24px_rgb(0_0_0/0.25)]">
+    <section
+      aria-label="Message tape"
+      className="rounded-sm bg-paper p-4 text-paper-ink shadow-[0_2px_0_rgb(0_0_0/0.1),0_8px_24px_rgb(0_0_0/0.25)]"
+    >
       <dl className="grid gap-3 font-type text-lg leading-snug break-all sm:text-xl">
         <div>
-          <dt className="font-sans text-[11px] font-semibold tracking-widest text-paper-muted uppercase">Typed</dt>
-          <dd data-testid="tape-input" className="min-h-7">{groups(input) || <span className="text-paper-muted">Press a key…</span>}</dd>
+          <dt className="font-sans text-[11px] font-semibold tracking-widest text-paper-muted uppercase">
+            Typed
+          </dt>
+          <dd data-testid="tape-input" className="min-h-7">
+            {groups(input) || <span className="text-paper-muted">Press a key…</span>}
+          </dd>
         </div>
         <div>
-          <dt className="font-sans text-[11px] font-semibold tracking-widest text-paper-muted uppercase">Lit</dt>
-          <dd data-testid="tape-output" className="min-h-7">{groups(output)}</dd>
+          <dt className="font-sans text-[11px] font-semibold tracking-widest text-paper-muted uppercase">
+            Lit
+          </dt>
+          <dd data-testid="tape-output" className="min-h-7">
+            {groups(output)}
+          </dd>
         </div>
       </dl>
       <div className="mt-3 flex flex-wrap gap-2 border-t border-dashed border-paper-muted/50 pt-3 text-sm">
@@ -50,7 +70,8 @@ export function Tape({ input, output, onRewind, onClear, onMessage, disabled, ty
           <Trash2 className="size-4" /> New message
         </button>
         <button type="button" onClick={copy} disabled={!output} className="tape-button">
-          {copied ? <Check className="size-4" /> : <Copy className="size-4" />} {copied ? "Copied" : "Copy"}
+          {copied ? <Check className="size-4" /> : <Copy className="size-4" />}{" "}
+          {copied ? "Copied" : "Copy"}
         </button>
       </div>
       {typing > 0 ? (
@@ -72,7 +93,9 @@ export function Tape({ input, output, onRewind, onClear, onMessage, disabled, ty
             setDraft("");
           }}
         >
-          <label className="sr-only" htmlFor="message">Type or paste a message</label>
+          <label className="sr-only" htmlFor="message">
+            Type or paste a message
+          </label>
           <input
             id="message"
             value={draft}
@@ -80,9 +103,13 @@ export function Tape({ input, output, onRewind, onClear, onMessage, disabled, ty
             placeholder="Type or paste a whole message…"
             autoComplete="off"
             spellCheck={false}
-            className="min-w-0 flex-1 rounded-sm border border-paper-muted/60 bg-transparent px-2 py-1.5 font-type text-base uppercase placeholder:normal-case placeholder:text-paper-muted focus:outline-2 focus:outline-paper-ink"
+            className="min-w-0 flex-1 rounded-sm border border-paper-muted/60 bg-transparent px-2 py-1.5 font-type text-base uppercase placeholder:text-paper-muted placeholder:normal-case focus:outline-2 focus:outline-paper-ink"
           />
-          <button type="submit" disabled={disabled || !/[a-z]/i.test(draft)} className="tape-button">
+          <button
+            type="submit"
+            disabled={disabled || !/[a-z]/i.test(draft)}
+            className="tape-button"
+          >
             Type it
           </button>
         </form>

@@ -1,14 +1,15 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
 import { Radio, RotateCcw, Waves } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+
+import { UBoat } from "@/components/art/silhouettes";
 import { Demo } from "@/components/ui/demo";
 import { Slider } from "@/components/ui/slider";
-import { UBoat } from "@/components/art/silhouettes";
 import { usePrefersReducedMotion } from "@/hooks/use-prefers-reduced-motion";
-import { BEAM, hunt, move, ping, sector, type Echo, type Hunt } from "@/lib/story/asdic";
-import { playDepthCharge, playPing } from "@/lib/sound";
 import { cn } from "@/lib/cn";
+import { playDepthCharge, playPing } from "@/lib/sound";
+import { BEAM, hunt, move, ping, sector, type Echo, type Hunt } from "@/lib/story/asdic";
 
 /** The plot's outer ring, in yards. */
 const REACH = 2500;
@@ -81,11 +82,16 @@ export function AsdicHunt() {
     <Demo title="Hunt the U-boat" prompt="Train the beam, then ping">
       <div className="flex flex-col gap-5">
         <p className="max-w-2xl text-sm leading-relaxed">
-          Ultra has put your escort near the pack, and a U-boat has dived ahead of the convoy. Ultra can&rsquo;t say exactly
-          where it is: that is ASDIC&rsquo;s job. Train the beam, send a ping, and listen. Turn your sound on to hear the echo.
+          Ultra has put your escort near the pack, and a U-boat has dived ahead of the convoy. Ultra
+          can&rsquo;t say exactly where it is: that is ASDIC&rsquo;s job. Train the beam, send a
+          ping, and listen. Turn your sound on to hear the echo.
         </p>
-        <p className="flex items-center gap-2 text-sm font-semibold text-signal-in" data-testid="asdic-hint">
-          <Radio className="size-4 shrink-0" /> Ultra: a U-boat to the {sector(hunt(n).bearing)}, within 2,500 yards.
+        <p
+          className="flex items-center gap-2 text-sm font-semibold text-signal-in"
+          data-testid="asdic-hint"
+        >
+          <Radio className="size-4 shrink-0" /> Ultra: a U-boat to the {sector(hunt(n).bearing)},
+          within 2,500 yards.
         </p>
 
         <div className="grid items-center gap-5 md:grid-cols-[minmax(0,20rem)_1fr]">
@@ -95,16 +101,29 @@ export function AsdicHunt() {
             // oxlint-disable-next-line jsx-a11y/prefer-tag-over-role -- an inline SVG is the image
             role="img"
             aria-label={`The ASDIC plot, with the beam on ${bearing} degrees.${
-              heard?.echo ? ` A contact at ${heard.echo.range} yards on ${heard.bearing} degrees.` : ""
+              heard?.echo
+                ? ` A contact at ${heard.echo.range} yards on ${heard.bearing} degrees.`
+                : ""
             }`}
           >
             {[1000, 2000, REACH].map((r) => (
-              <circle key={r} r={(r / REACH) * R} className="fill-none stroke-case-ink/25" strokeDasharray={r === REACH ? undefined : "3 4"} />
+              <circle
+                key={r}
+                r={(r / REACH) * R}
+                className="fill-none stroke-case-ink/25"
+                strokeDasharray={r === REACH ? undefined : "3 4"}
+              />
             ))}
             {[0, 90, 180, 270].map((b) => {
               const [x, y] = at(b, REACH + 260);
               return (
-                <text key={b} x={x} y={y + 4} textAnchor="middle" className="fill-case-ink/60 font-stencil text-[11px] font-bold">
+                <text
+                  key={b}
+                  x={x}
+                  y={y + 4}
+                  textAnchor="middle"
+                  className="fill-case-ink/60 font-stencil text-[11px] font-bold"
+                >
                   {"NESW"[b / 90]}
                 </text>
               );
@@ -113,17 +132,25 @@ export function AsdicHunt() {
               <path d={beam(0)} className={cn("fill-signal-in/25", listening && "art-pulse")} />
             </g>
             {heard && !heard.echo && (
-              <path d={beam(heard.bearing)} className="fill-none stroke-case-ink/30" strokeDasharray="2 3" />
+              <path
+                d={beam(heard.bearing)}
+                className="fill-none stroke-case-ink/30"
+                strokeDasharray="2 3"
+              />
             )}
             {contact && (
               <g transform={`translate(${contact[0]} ${contact[1]})`} data-testid="asdic-contact">
-                <circle r={9} className="fill-none stroke-lamp-on art-pulse" strokeWidth={2} />
+                <circle r={9} className="art-pulse fill-none stroke-lamp-on" strokeWidth={2} />
                 <circle r={3.5} className="fill-lamp-on" />
               </g>
             )}
             {ending === "sunk" && contact && (
               <g transform={`translate(${contact[0] - 12} ${contact[1] + 16})`}>
-                <UBoat className="text-cable" transform="rotate(20) scale(0.13)" periscope={false} />
+                <UBoat
+                  className="text-cable"
+                  transform="rotate(20) scale(0.13)"
+                  periscope={false}
+                />
               </g>
             )}
             {/* Your escort at the centre of the plot */}
@@ -131,7 +158,15 @@ export function AsdicHunt() {
           </svg>
 
           <div className="flex flex-col gap-4">
-            <Slider label="Beam bearing" value={bearing} min={0} max={355} step={5} onChange={setBearing} format={(v) => `${String(v).padStart(3, "0")}°`} />
+            <Slider
+              label="Beam bearing"
+              value={bearing}
+              min={0}
+              max={355}
+              step={5}
+              onChange={setBearing}
+              format={(v) => `${String(v).padStart(3, "0")}°`}
+            />
             <div className="flex flex-wrap gap-2">
               <button
                 type="button"
@@ -150,7 +185,11 @@ export function AsdicHunt() {
                 Drop depth charges
               </button>
             </div>
-            <p className="min-h-12 text-sm leading-relaxed" data-testid="asdic-says" aria-live="polite">
+            <p
+              className="min-h-12 text-sm leading-relaxed"
+              data-testid="asdic-says"
+              aria-live="polite"
+            >
               {ending === "sunk"
                 ? `A pattern of depth charges goes down on the contact. Oil and wreckage come to the surface: the U-boat is sunk, found in ${pings} ${pings === 1 ? "ping" : "pings"}.`
                 : ending === "missed"
@@ -159,7 +198,9 @@ export function AsdicHunt() {
                     ? "Listening…"
                     : heard?.echo
                       ? `Echo! ${heard.echo.range.toLocaleString("en-GB")} yards on ${heard.bearing}°, back after ${heard.echo.after.toFixed(1)} seconds. The note is ${
-                          heard.echo.shift > 0 ? "higher: it is closing" : "lower: it is opening the range"
+                          heard.echo.shift > 0
+                            ? "higher: it is closing"
+                            : "lower: it is opening the range"
                         }. Drop depth charges while you hold it, or ping again.`
                       : heard
                         ? `No echo on ${heard.bearing}°. Nothing there; try another bearing.`
@@ -177,9 +218,9 @@ export function AsdicHunt() {
           </div>
         </div>
         <p className="text-xs text-room-muted">
-          Simplified: a real ASDIC operator swept the beam a few degrees at a time, listening after every ping, and lost contact
-          in the final run in as the escort passed over the U-boat. Ultra found the packs; ASDIC, radar and aircraft found the
-          boats.
+          Simplified: a real ASDIC operator swept the beam a few degrees at a time, listening after
+          every ping, and lost contact in the final run in as the escort passed over the U-boat.
+          Ultra found the packs; ASDIC, radar and aircraft found the boats.
         </p>
       </div>
     </Demo>

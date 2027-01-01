@@ -34,7 +34,11 @@ export type Link = { a: string; b: string; step: number };
 
 export function menu(ciphertext: string, crib: string, offset: number): Link[] {
   const c = onlyLetters(ciphertext);
-  return [...onlyLetters(crib)].map((letter, i) => ({ a: letter, b: c[offset + i], step: offset + i }));
+  return [...onlyLetters(crib)].map((letter, i) => ({
+    a: letter,
+    b: c[offset + i],
+    step: offset + i,
+  }));
 }
 
 /**

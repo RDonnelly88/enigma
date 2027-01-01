@@ -1,11 +1,21 @@
 "use client";
 
-import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
-import Link from "next/link";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { ArrowRight, BookOpen, Search, X } from "lucide-react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import Link from "next/link";
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
+
 import { cn } from "@/lib/cn";
 import { TERMS, findTerm, gloss, searchTerms } from "@/lib/glossary";
+
 import { GlossaryVisual } from "./visuals";
 
 type Glossary = { open: (id?: string) => void };
@@ -92,7 +102,17 @@ export function GlossaryButton() {
   );
 }
 
-function Drawer({ shown, term, onTerm, onClose }: { shown: boolean; term: string | null; onTerm: (id: string | null) => void; onClose: () => void }) {
+function Drawer({
+  shown,
+  term,
+  onTerm,
+  onClose,
+}: {
+  shown: boolean;
+  term: string | null;
+  onTerm: (id: string | null) => void;
+  onClose: () => void;
+}) {
   const reduced = useReducedMotion();
   const [query, setQuery] = useState("");
   const list = useRef<HTMLDivElement>(null);
@@ -146,10 +166,19 @@ function Drawer({ shown, term, onTerm, onClose }: { shown: boolean; term: string
           >
             <header className="flex flex-col gap-3 border-b border-panel-edge p-4">
               <div className="flex items-center justify-between">
-                <h2 id="glossary-title" className="flex items-center gap-2 font-stencil text-2xl font-bold tracking-wide">
+                <h2
+                  id="glossary-title"
+                  className="flex items-center gap-2 font-stencil text-2xl font-bold tracking-wide"
+                >
                   <BookOpen className="size-5 text-brass" aria-hidden /> Glossary
                 </h2>
-                <button ref={closeButton} type="button" onClick={onClose} aria-label="Close the glossary" className="rounded-full p-1.5 hover:bg-room">
+                <button
+                  ref={closeButton}
+                  type="button"
+                  onClick={onClose}
+                  aria-label="Close the glossary"
+                  className="rounded-full p-1.5 hover:bg-room"
+                >
                   <X className="size-5" />
                 </button>
               </div>
@@ -169,7 +198,12 @@ function Drawer({ shown, term, onTerm, onClose }: { shown: boolean; term: string
                     <button
                       key={l}
                       type="button"
-                      onClick={() => list.current?.querySelector(`[data-initial="${l}"]`)?.scrollIntoView({ block: "start", behavior: reduced ? "auto" : "smooth" })}
+                      onClick={() =>
+                        list.current?.querySelector(`[data-initial="${l}"]`)?.scrollIntoView({
+                          block: "start",
+                          behavior: reduced ? "auto" : "smooth",
+                        })
+                      }
                       className="grid size-7 place-items-center rounded font-stencil text-sm font-bold text-room-muted hover:bg-room hover:text-brass"
                     >
                       {l}
@@ -178,29 +212,56 @@ function Drawer({ shown, term, onTerm, onClose }: { shown: boolean; term: string
                 </nav>
               )}
             </header>
-            <div ref={list} className="flex-1 overflow-y-auto overscroll-contain p-4" data-testid="glossary-list">
-              {found.length === 0 && <p className="text-sm text-room-muted">Nothing matches &ldquo;{query}&rdquo;.</p>}
+            <div
+              ref={list}
+              className="flex-1 overflow-y-auto overscroll-contain p-4"
+              data-testid="glossary-list"
+            >
+              {found.length === 0 && (
+                <p className="text-sm text-room-muted">Nothing matches &ldquo;{query}&rdquo;.</p>
+              )}
               <ul className="flex flex-col gap-2">
                 {found.map((t, i) => {
                   const open = t.id === term;
                   const firstOfLetter = i === 0 || found[i - 1].term[0] !== t.term[0];
                   return (
-                    <li key={t.id} data-term={t.id} data-initial={firstOfLetter ? t.term[0].toUpperCase() : undefined} className="scroll-mt-2">
-                      <div className={cn("rounded-xl border transition-colors", open ? "border-brass bg-room" : "border-panel-edge hover:border-brass/60")}>
+                    <li
+                      key={t.id}
+                      data-term={t.id}
+                      data-initial={firstOfLetter ? t.term[0].toUpperCase() : undefined}
+                      className="scroll-mt-2"
+                    >
+                      <div
+                        className={cn(
+                          "rounded-xl border transition-colors",
+                          open ? "border-brass bg-room" : "border-panel-edge hover:border-brass/60",
+                        )}
+                      >
                         <button
                           type="button"
                           aria-expanded={open}
                           onClick={() => onTerm(open ? null : t.id)}
                           className="flex w-full flex-col items-start gap-1 p-3 text-left"
                         >
-                          <span className="font-stencil text-xl font-bold tracking-wide">{t.term}</span>
-                          {t.aka && <span className="text-xs text-room-muted">Also: {t.aka.join(", ")}</span>}
+                          <span className="font-stencil text-xl font-bold tracking-wide">
+                            {t.term}
+                          </span>
+                          {t.aka && (
+                            <span className="text-xs text-room-muted">
+                              Also: {t.aka.join(", ")}
+                            </span>
+                          )}
                           <span className="text-sm leading-relaxed">{t.says}</span>
                         </button>
                         {open && (
-                          <div className="flex flex-col gap-3 px-3 pb-3" data-testid="glossary-open">
+                          <div
+                            className="flex flex-col gap-3 px-3 pb-3"
+                            data-testid="glossary-open"
+                          >
                             {t.visual && <GlossaryVisual kind={t.visual} />}
-                            <p className="font-serif text-[0.95rem] leading-relaxed text-room-ink/90">{t.more}</p>
+                            <p className="font-serif text-[0.95rem] leading-relaxed text-room-ink/90">
+                              {t.more}
+                            </p>
                             <Link
                               href={t.see.href}
                               onClick={onClose}

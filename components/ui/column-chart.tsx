@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+
 import { cn } from "@/lib/cn";
 
 type Datum = { label: string; value: number };
@@ -35,7 +36,9 @@ const tickValues = (max: number, log: boolean) => {
 };
 
 const compact = (n: number) =>
-  n >= 1e3 ? new Intl.NumberFormat("en-GB", { notation: "compact", maximumFractionDigits: 0 }).format(n) : String(n);
+  n >= 1e3
+    ? new Intl.NumberFormat("en-GB", { notation: "compact", maximumFractionDigits: 0 }).format(n)
+    : String(n);
 
 /**
  * A single-series column chart. Columns are thin with a rounded top and a
@@ -64,16 +67,33 @@ export function ColumnChart({
     <div>
       <div className="flex gap-2">
         {/* Axis labels carry the values that aren't labelled directly */}
-        <div className="relative w-10 shrink-0 text-right text-[10px] text-room-muted tabular-nums" style={{ height }} aria-hidden>
+        <div
+          className="relative w-10 shrink-0 text-right text-[10px] text-room-muted tabular-nums"
+          style={{ height }}
+          aria-hidden
+        >
           {ticks.map((t) => (
-            <span key={t} className="absolute right-0 -translate-y-1/2" style={{ bottom: `${scale(t) * 100}%` }}>
-              {log ? `10^${Math.round(Math.log10(t))}`.replace("10^0", "1").replace(/\^(\d+)/, (_, e) => toSuperscript(e)) : compact(t)}
+            <span
+              key={t}
+              className="absolute right-0 -translate-y-1/2"
+              style={{ bottom: `${scale(t) * 100}%` }}
+            >
+              {log
+                ? `10^${Math.round(Math.log10(t))}`
+                    .replace("10^0", "1")
+                    .replace(/\^(\d+)/, (_, e) => toSuperscript(e))
+                : compact(t)}
             </span>
           ))}
         </div>
         <div className="relative min-w-0 flex-1" style={{ height }}>
           {ticks.map((t) => (
-            <div key={t} aria-hidden className="absolute inset-x-0 h-px bg-panel-edge" style={{ bottom: `${scale(t) * 100}%` }} />
+            <div
+              key={t}
+              aria-hidden
+              className="absolute inset-x-0 h-px bg-panel-edge"
+              style={{ bottom: `${scale(t) * 100}%` }}
+            />
           ))}
           <fieldset className="absolute inset-0 m-0 flex min-w-0 items-end justify-around gap-[2px] border-0 p-0">
             <legend className="sr-only">{title}</legend>
@@ -89,7 +109,10 @@ export function ColumnChart({
                 onBlur={() => setHover(null)}
                 onClick={() => onPick?.(i)}
                 // The hit area is the whole column slot, not just the painted bar
-                className={cn("group relative flex h-full max-w-8 flex-1 items-end justify-center outline-none", !onPick && "cursor-default")}
+                className={cn(
+                  "group relative flex h-full max-w-8 flex-1 items-end justify-center outline-none",
+                  !onPick && "cursor-default",
+                )}
               >
                 <span
                   className={cn(
@@ -125,15 +148,26 @@ export function ColumnChart({
           )}
         </div>
       </div>
-      <div className="mt-1 ml-12 flex justify-around gap-[2px] text-[10px] text-room-muted" aria-hidden>
+      <div
+        className="mt-1 ml-12 flex justify-around gap-[2px] text-[10px] text-room-muted"
+        aria-hidden
+      >
         {data.map((d, i) => (
-          <span key={d.label} className={cn("max-w-8 flex-1 text-center", i === highlight && "font-bold text-room-ink")}>
+          <span
+            key={d.label}
+            className={cn(
+              "max-w-8 flex-1 text-center",
+              i === highlight && "font-bold text-room-ink",
+            )}
+          >
             {d.label}
           </span>
         ))}
       </div>
       <details className="mt-3 text-sm">
-        <summary className="cursor-pointer text-xs text-room-muted hover:text-room-ink">Show as a table</summary>
+        <summary className="cursor-pointer text-xs text-room-muted hover:text-room-ink">
+          Show as a table
+        </summary>
         <table className="mt-2 w-full text-left text-xs tabular-nums">
           <caption className="sr-only">{title}</caption>
           <thead className="text-room-muted">
@@ -144,7 +178,10 @@ export function ColumnChart({
           </thead>
           <tbody>
             {data.map((d, i) => (
-              <tr key={d.label} className={cn("border-t border-panel-edge", i === highlight && "font-bold")}>
+              <tr
+                key={d.label}
+                className={cn("border-t border-panel-edge", i === highlight && "font-bold")}
+              >
                 <td className="py-1">{d.label}</td>
                 <td className="py-1 text-right">{format(d.value)}</td>
               </tr>

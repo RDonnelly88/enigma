@@ -19,12 +19,21 @@ export function Plate({
   className?: string;
 }) {
   return (
-    <figure className={cn("overflow-hidden rounded-sm border border-panel-edge bg-panel shadow-sm", className)}>
+    <figure
+      className={cn(
+        "overflow-hidden rounded-sm border border-panel-edge bg-panel shadow-sm",
+        className,
+      )}
+    >
       <svg viewBox={viewBox} className="block w-full" aria-hidden>
         {children}
       </svg>
       <figcaption className="flex items-baseline gap-3 border-t border-panel-edge px-4 py-2 text-sm text-room-muted">
-        {figure && <span className="shrink-0 font-stencil text-xs font-bold tracking-[0.2em] text-brass uppercase">{figure}</span>}
+        {figure && (
+          <span className="shrink-0 font-stencil text-xs font-bold tracking-[0.2em] text-brass uppercase">
+            {figure}
+          </span>
+        )}
         <span>{caption}</span>
       </figcaption>
     </figure>
@@ -32,7 +41,17 @@ export function Plate({
 }
 
 /** Rows of little wave strokes, drifting, for any sea. */
-export function Waves({ rows, from = -40, to = 1280, className = "stroke-room-ink/25" }: { rows: number[]; from?: number; to?: number; className?: string }) {
+export function Waves({
+  rows,
+  from = -40,
+  to = 1280,
+  className = "stroke-room-ink/25",
+}: {
+  rows: number[];
+  from?: number;
+  to?: number;
+  className?: string;
+}) {
   const xs = Array.from({ length: Math.ceil((to - from) / 40) + 1 }, (_, i) => from + i * 40);
   return (
     <g className="art-waves">
@@ -61,7 +80,12 @@ export function Stars({ count, width, height }: { count: number; width: number; 
   return (
     <g className="fill-case-ink/70">
       {Array.from({ length: count }, (_, i) => (
-        <circle key={i} cx={Math.round(scatter(i, 1) * width)} cy={Math.round(scatter(i, 2) * height) + 4} r={scatter(i, 3) > 0.7 ? 1.4 : 0.9} />
+        <circle
+          key={i}
+          cx={Math.round(scatter(i, 1) * width)}
+          cy={Math.round(scatter(i, 2) * height) + 4}
+          r={scatter(i, 3) > 0.7 ? 1.4 : 0.9}
+        />
       ))}
     </g>
   );

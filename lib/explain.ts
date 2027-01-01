@@ -5,7 +5,15 @@
  * it can't drift from what the machine actually did.
  */
 
-import { GREEK_ROTORS, REFLECTORS, ROTORS, toLetter, type Hop, type Keypress, type Settings } from "./enigma";
+import {
+  GREEK_ROTORS,
+  REFLECTORS,
+  ROTORS,
+  toLetter,
+  type Hop,
+  type Keypress,
+  type Settings,
+} from "./enigma";
 
 export type Step = {
   title: string;
@@ -28,7 +36,9 @@ function stepping(settings: Settings, press: Keypress): Step {
   const [left1, middle1] = press.positions;
   const rightNotch = ROTORS[rightRotor].notches;
   const middleNotch = ROTORS[middleRotor].notches;
-  const lines = [`Pressing a key turns the rotors before any current flows. The right rotor (${rightRotor}) always moves on one: ${toLetter(right0)} to ${toLetter(right0 + 1)}.`];
+  const lines = [
+    `Pressing a key turns the rotors before any current flows. The right rotor (${rightRotor}) always moves on one: ${toLetter(right0)} to ${toLetter(right0 + 1)}.`,
+  ];
 
   const middleMoved = middle1 !== middle0;
   const leftMoved = left1 !== left0;
@@ -46,7 +56,10 @@ function stepping(settings: Settings, press: Keypress): Step {
     );
   }
   if (!middleMoved && !leftMoved) {
-    const next = rightNotch.split("").map((n) => `${n}`).join(" or ");
+    const next = rightNotch
+      .split("")
+      .map((n) => `${n}`)
+      .join(" or ");
     lines.push(`The middle rotor stays put until rotor ${rightRotor} shows ${next}.`);
   }
   return { title: "The rotors step", body: lines.join(" ") };

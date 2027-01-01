@@ -1,9 +1,11 @@
 "use client";
 
-import { useState } from "react";
 import { motion } from "motion/react";
+import { useState } from "react";
+
 import { usePrefersReducedMotion } from "@/hooks/use-prefers-reduced-motion";
 import { cn } from "@/lib/cn";
+
 import { ROWS } from "./layout";
 
 /** Socket centres in a 900 × 300 box, so cables and sockets share one geometry. */
@@ -27,7 +29,8 @@ type Props = {
 export function Plugboard({ pairs, onChange }: Props) {
   const [holding, setHolding] = useState<string | null>(null);
   const reduced = usePrefersReducedMotion();
-  const partner = (letter: string) => pairs.find((p) => p.includes(letter))?.replace(letter, "") ?? null;
+  const partner = (letter: string) =>
+    pairs.find((p) => p.includes(letter))?.replace(letter, "") ?? null;
 
   const choose = (letter: string) => {
     const plugged = pairs.find((p) => p.includes(letter));
@@ -47,7 +50,11 @@ export function Plugboard({ pairs, onChange }: Props) {
   return (
     <div className="mx-auto w-full max-w-xl">
       <div className="relative aspect-[3/1] w-full">
-        <svg viewBox="0 0 900 300" className="pointer-events-none absolute inset-0 z-10 size-full overflow-visible" aria-hidden>
+        <svg
+          viewBox="0 0 900 300"
+          className="pointer-events-none absolute inset-0 z-10 size-full overflow-visible"
+          aria-hidden
+        >
           {pairs.map((pair) => {
             // Cables plug into the holes, which sit below each socket's letter
             const a = { x: SOCKETS[pair[0]].x, y: SOCKETS[pair[0]].y + HOLES };
@@ -56,7 +63,14 @@ export function Plugboard({ pairs, onChange }: Props) {
             const d = `M ${a.x} ${a.y} Q ${(a.x + b.x) / 2} ${droop} ${b.x} ${b.y}`;
             return (
               <g key={pair}>
-                <path d={d} fill="none" stroke="rgb(0 0 0 / 0.45)" strokeWidth={11} strokeLinecap="round" transform="translate(0 4)" />
+                <path
+                  d={d}
+                  fill="none"
+                  stroke="rgb(0 0 0 / 0.45)"
+                  strokeWidth={11}
+                  strokeLinecap="round"
+                  transform="translate(0 4)"
+                />
                 <motion.path
                   d={d}
                   fill="none"
@@ -67,11 +81,27 @@ export function Plugboard({ pairs, onChange }: Props) {
                   animate={{ pathLength: 1 }}
                   transition={{ duration: 0.45, ease: "easeOut" }}
                 />
-                <path d={d} fill="none" stroke="rgb(255 255 255 / 0.18)" strokeWidth={2} strokeLinecap="round" transform="translate(-1 -2)" />
+                <path
+                  d={d}
+                  fill="none"
+                  stroke="rgb(255 255 255 / 0.18)"
+                  strokeWidth={2}
+                  strokeLinecap="round"
+                  transform="translate(-1 -2)"
+                />
                 {/* A plug at each end: a bakelite head with two brass pins */}
                 {[a, b].map((p, i) => (
                   <g key={i} transform={`translate(${p.x} ${p.y})`}>
-                    <rect x={-13} y={-9} width={26} height={18} rx={4} fill="#1a1918" stroke="var(--metal-dark)" strokeWidth={1.5} />
+                    <rect
+                      x={-13}
+                      y={-9}
+                      width={26}
+                      height={18}
+                      rx={4}
+                      fill="#1a1918"
+                      stroke="var(--metal-dark)"
+                      strokeWidth={1.5}
+                    />
                     <circle cx={-5} cy={0} r={2.2} fill="var(--metal)" />
                     <circle cx={5} cy={0} r={2.2} fill="var(--metal)" />
                   </g>
@@ -87,7 +117,13 @@ export function Plugboard({ pairs, onChange }: Props) {
               key={letter}
               type="button"
               onClick={() => choose(letter)}
-              aria-label={to ? `${letter}, plugged to ${to}. Unplug` : holding === letter ? `${letter}, holding cable` : `Plug ${letter}`}
+              aria-label={
+                to
+                  ? `${letter}, plugged to ${to}. Unplug`
+                  : holding === letter
+                    ? `${letter}, holding cable`
+                    : `Plug ${letter}`
+              }
               aria-pressed={!!to || holding === letter}
               className={cn(
                 "absolute flex -translate-x-1/2 -translate-y-1/2 flex-col items-center gap-0.5 rounded-md px-1 py-0.5",
@@ -96,7 +132,9 @@ export function Plugboard({ pairs, onChange }: Props) {
               )}
               style={{ left: `${x / 9}%`, top: `${y / 3}%` }}
             >
-              <span className="font-stencil text-xs font-bold text-case-ink sm:text-sm">{letter}</span>
+              <span className="font-stencil text-xs font-bold text-case-ink sm:text-sm">
+                {letter}
+              </span>
               <span className="flex gap-1">
                 {[0, 1].map((hole) => (
                   <span

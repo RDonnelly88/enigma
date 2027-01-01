@@ -1,20 +1,28 @@
 import type { Metadata, Viewport } from "next";
 import { Barlow_Condensed, Inter, Source_Serif_4, Special_Elite } from "next/font/google";
+
 import { GlossaryProvider } from "@/components/glossary/glossary";
 import { NextPage } from "@/components/next-page";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { PREPAINT } from "@/lib/preferences";
+
 import "./globals.css";
 
-const stencil = Barlow_Condensed({ subsets: ["latin"], weight: ["600", "700"], variable: "--font-stencil-face" });
+const stencil = Barlow_Condensed({
+  subsets: ["latin"],
+  weight: ["600", "700"],
+  variable: "--font-stencil-face",
+});
 const type = Special_Elite({ subsets: ["latin"], weight: "400", variable: "--font-type-face" });
 const sans = Inter({ subsets: ["latin"], variable: "--font-sans-face" });
 // The story is long-form reading, which a serif carries better than the UI face
 const serif = Source_Serif_4({ subsets: ["latin"], variable: "--font-serif-face" });
 
 // Shared links need absolute addresses for their images: the live site's own on Vercel, the local server otherwise
-const origin = process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "http://localhost:3000";
+const origin = process.env.VERCEL_PROJECT_PRODUCTION_URL
+  ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+  : "http://localhost:3000";
 
 export const metadata: Metadata = {
   metadataBase: new URL(origin),
@@ -34,7 +42,9 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en-GB" className={`${stencil.variable} ${type.variable} ${sans.variable} ${serif.variable}`}
+    <html
+      lang="en-GB"
+      className={`${stencil.variable} ${type.variable} ${sans.variable} ${serif.variable}`}
       // The inline script sets the reader's theme and reading mode before React arrives
       suppressHydrationWarning
     >

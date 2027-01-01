@@ -1,31 +1,46 @@
 "use client";
 
-import { TypeOut } from "./type-out";
-import { Listen } from "@/components/ui/listen";
-import { Gloss } from "@/components/glossary/gloss";
-import { Stamp } from "@/components/ui/stamp";
-import { useState } from "react";
 import Link from "next/link";
+import { useState } from "react";
+
 import { MenuGraph } from "@/components/crib/menu-graph";
+import { Gloss } from "@/components/glossary/gloss";
 import { Transmitter } from "@/components/machine/transmitter";
+import { Listen } from "@/components/ui/listen";
 import { Slider } from "@/components/ui/slider";
+import { Stamp } from "@/components/ui/stamp";
+import { cn } from "@/lib/cn";
 import { ALPHABET, lettersToPositions } from "@/lib/enigma";
 import { machineLink } from "@/lib/share";
 import { CRIB, DAY_KEY, ORDER, WEATHER, type DayData } from "@/lib/story/day";
 import type { Artefact } from "@/lib/story/day-events";
 import { settingsFor } from "@/lib/story/keysheet";
-import { cn } from "@/lib/cn";
+
+import { TypeOut } from "./type-out";
 
 const groups = (t: string) => t.match(/.{1,5}/g)?.join(" ") ?? "";
 const spaced = (t: string) => t.replace(/X/g, " ");
 const two = (n: number) => String(n + 1).padStart(2, "0");
 
 function Paper({ children, className }: { children: React.ReactNode; className?: string }) {
-  return <div className={cn("rounded-sm bg-paper p-4 font-type text-sm leading-relaxed text-paper-ink shadow-md", className)}>{children}</div>;
+  return (
+    <div
+      className={cn(
+        "rounded-sm bg-paper p-4 font-type text-sm leading-relaxed text-paper-ink shadow-md",
+        className,
+      )}
+    >
+      {children}
+    </div>
+  );
 }
 
 function Label({ children }: { children: React.ReactNode }) {
-  return <p className="font-sans text-[10px] font-semibold tracking-widest text-paper-muted uppercase">{children}</p>;
+  return (
+    <p className="font-sans text-[10px] font-semibold tracking-widest text-paper-muted uppercase">
+      {children}
+    </p>
+  );
 }
 
 /** The Bombe's run on the right rotor: drag through its positions and see where the loop test stops. */
@@ -43,14 +58,23 @@ function BombeScan({ day, solved }: { day: DayData; solved: boolean }) {
                 "grid h-7 place-items-center rounded-sm font-stencil text-[11px] font-bold",
                 s.stops.length ? "bg-chart-accent text-white" : "bg-room text-room-muted",
                 s.position === at && "outline-2 outline-room-ink",
-                solved && s.position === day.truePosition && "ring-2 ring-signal-in ring-offset-1 ring-offset-panel",
+                solved &&
+                  s.position === day.truePosition &&
+                  "ring-2 ring-signal-in ring-offset-1 ring-offset-panel",
               )}
             >
               {ALPHABET[s.position]}
             </span>
           ))}
         </div>
-        <Slider label="Right drum at" value={at} min={0} max={25} onChange={setAt} format={(v) => ALPHABET[v]} />
+        <Slider
+          label="Right drum at"
+          value={at}
+          min={0}
+          max={25}
+          onChange={setAt}
+          format={(v) => ALPHABET[v]}
+        />
         <p className="text-sm" data-testid="bombe-at" aria-live="polite">
           {here.stops.length
             ? `Stop. The loop holds if ${day.loop![0].a} is plugged to ${here.stops.join(" or ")}.`
@@ -58,7 +82,9 @@ function BombeScan({ day, solved }: { day: DayData; solved: boolean }) {
           {solved && here.position === day.truePosition && " This is the stop that reads."}
         </p>
         <p className="text-xs text-room-muted">
-          Shown here for the right rotor alone. A real run covered all 17,576 positions of a rotor order in about twenty minutes, on menus with several loops, so far fewer false stops came out.
+          Shown here for the right rotor alone. A real run covered all 17,576 positions of a rotor
+          order in about twenty minutes, on menus with several loops, so far fewer false stops came
+          out.
         </p>
       </div>
     </Gloss>
@@ -66,7 +92,17 @@ function BombeScan({ day, solved }: { day: DayData; solved: boolean }) {
 }
 
 /** `typing` is set while the clock has just reached this event, for its paperwork to be typed out in front of the reader. */
-export function ArtefactView({ id, day, time, typing = false }: { id: Artefact; day: DayData; time: number; typing?: boolean }) {
+export function ArtefactView({
+  id,
+  day,
+  time,
+  typing = false,
+}: {
+  id: Artefact;
+  day: DayData;
+  time: number;
+  typing?: boolean;
+}) {
   switch (id) {
     case "key-sheet":
       return (
@@ -91,7 +127,9 @@ export function ArtefactView({ id, day, time, typing = false }: { id: Artefact; 
             <p>
               <TypeOut text={spaced(WEATHER.plain)} typing={typing} />
             </p>
-            <p className="mt-2 font-serif text-[0.95rem] text-paper-muted italic">{WEATHER.english}</p>
+            <p className="mt-2 font-serif text-[0.95rem] text-paper-muted italic">
+              {WEATHER.english}
+            </p>
           </Paper>
         </Gloss>
       );
@@ -101,15 +139,18 @@ export function ArtefactView({ id, day, time, typing = false }: { id: Artefact; 
           <Paper>
             <Label>Indicator</Label>
             <p>
-              Start <strong>{WEATHER.start}</strong>, sent in the clear · message key {WEATHER.messageKey} enciphers as{" "}
-              <strong>{day.weather.enciphered}</strong>
+              Start <strong>{WEATHER.start}</strong>, sent in the clear · message key{" "}
+              {WEATHER.messageKey} enciphers as <strong>{day.weather.enciphered}</strong>
             </p>
             <Label>Message</Label>
             <p className="break-all" data-testid="day-cipher">
               <TypeOut text={groups(day.weather.body)} typing={typing} />
             </p>
             <Link
-              href={machineLink(settingsFor(DAY_KEY, lettersToPositions(WEATHER.messageKey)), WEATHER.plain)}
+              href={machineLink(
+                settingsFor(DAY_KEY, lettersToPositions(WEATHER.messageKey)),
+                WEATHER.plain,
+              )}
               className="mt-3 inline-block font-sans text-xs font-semibold text-brass underline underline-offset-2"
             >
               Encipher it yourself on the machine
@@ -167,7 +208,9 @@ export function ArtefactView({ id, day, time, typing = false }: { id: Artefact; 
             <p className="tracking-[0.2em] break-all">{day.weather.body.slice(0, CRIB.length)}</p>
             <p className="tracking-[0.2em] break-all text-signal-in">{CRIB}</p>
             <p className="mt-2 font-sans text-xs text-paper-muted">
-              No letter lands on itself, so the crib can sit at the start. {day.cribSurvivors} of {day.crib.length} positions survive the rule; Hut 6&rsquo;s knowledge of this station picks the first.
+              No letter lands on itself, so the crib can sit at the start. {day.cribSurvivors} of{" "}
+              {day.crib.length} positions survive the rule; Hut 6&rsquo;s knowledge of this station
+              picks the first.
             </p>
           </Paper>
         </Gloss>
@@ -188,7 +231,8 @@ export function ArtefactView({ id, day, time, typing = false }: { id: Artefact; 
           <Paper className="border-l-4 border-signal-in">
             <Label>Checking machine</Label>
             <p>
-              {WEATHER.start} {day.weather.enciphered} → message key <strong>{day.readWeather.messageKey}</strong>
+              {WEATHER.start} {day.weather.enciphered} → message key{" "}
+              <strong>{day.readWeather.messageKey}</strong>
             </p>
             <p className="mt-1" data-testid="day-decrypt">
               <TypeOut text={spaced(day.readWeather.text)} typing={typing} />
@@ -228,7 +272,9 @@ export function ArtefactView({ id, day, time, typing = false }: { id: Artefact; 
             <p>
               <TypeOut text={spaced(day.readOrder.text)} typing={typing} />
             </p>
-            <p className="mt-2 font-serif text-[0.95rem] text-paper-muted italic">{ORDER.english}</p>
+            <p className="mt-2 font-serif text-[0.95rem] text-paper-muted italic">
+              {ORDER.english}
+            </p>
           </Paper>
         </Gloss>
       );
@@ -236,9 +282,14 @@ export function ArtefactView({ id, day, time, typing = false }: { id: Artefact; 
       return (
         <Gloss>
           <Paper className="relative border-l-4 border-signal-in uppercase">
-            <Stamp tilt={-7} className="absolute top-2 right-3 text-sm">Most secret</Stamp>
+            <Stamp tilt={-7} className="absolute top-2 right-3 text-sm">
+              Most secret
+            </Stamp>
             <Label>Ultra</Label>
-            <p>To Fighter Command. Bomber wing ordered to attack convoy, grid square 74, at 1600 hours. Source to be protected.</p>
+            <p>
+              To Fighter Command. Bomber wing ordered to attack convoy, grid square 74, at 1600
+              hours. Source to be protected.
+            </p>
           </Paper>
         </Gloss>
       );

@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useReducer } from "react";
+
 import { DEFAULT_SETTINGS, validate, type Settings } from "@/lib/enigma";
 import { initialState, reducer } from "@/lib/machine-state";
 
@@ -24,6 +25,9 @@ export function useMachine(initial: Settings = DEFAULT_SETTINGS) {
     /** Back to a fresh machine on the default settings; with `lessons`, signals school starts over too. */
     reset: useCallback((lessons: boolean) => dispatch({ type: "reset", lessons }), []),
     /** Brings back lessons finished on an earlier visit. */
-    restoreLessons: useCallback((completed: string[]) => dispatch({ type: "restore", completed }), []),
+    restoreLessons: useCallback(
+      (completed: string[]) => dispatch({ type: "restore", completed }),
+      [],
+    ),
   };
 }

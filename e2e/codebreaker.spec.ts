@@ -11,7 +11,10 @@ test.beforeEach(async ({ page }) => {
 
 test("is reachable from the header", async ({ page }) => {
   await page.goto("/");
-  await page.getByRole("navigation", { name: "Main" }).getByRole("link", { name: "By computer" }).click();
+  await page
+    .getByRole("navigation", { name: "Main" })
+    .getByRole("link", { name: "By computer" })
+    .click();
   await expect(page.getByRole("heading", { level: 1, name: "By computer" })).toBeVisible();
 });
 
@@ -59,6 +62,8 @@ test("a long result never widens the page", async ({ page }) => {
   await page.getByRole("button", { name: /English/ }).click();
   await page.getByRole("button", { name: "Break it" }).click();
   await page.getByTestId("verdict").waitFor({ timeout: BREAK_TIMEOUT });
-  const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+  const overflow = await page.evaluate(
+    () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+  );
   expect(overflow).toBe(0);
 });

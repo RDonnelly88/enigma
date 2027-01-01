@@ -1,12 +1,13 @@
 "use client";
 
-import { useBombeSound } from "@/hooks/use-bombe-sound";
-import { Gloss } from "@/components/glossary/gloss";
-import { useEffect, useRef, useState } from "react";
 import { Check, Power, X, Zap } from "lucide-react";
 import { useReducedMotion } from "motion/react";
+import { useEffect, useRef, useState } from "react";
+
+import { Gloss } from "@/components/glossary/gloss";
 import { Demo } from "@/components/ui/demo";
 import { Segmented } from "@/components/ui/segmented";
+import { useBombeSound } from "@/hooks/use-bombe-sound";
 import { cn } from "@/lib/cn";
 import { ALPHABET } from "@/lib/enigma";
 import { ANSWER, LOOP, POSITIONS, follow, letter, spread } from "@/lib/story/be-the-bombe";
@@ -35,7 +36,8 @@ export function BeTheBombe() {
     setGuess(g);
     setTried((t) => ({ ...t, [g]: follow(position.cards, g).consistent }));
   };
-  const tryAll = () => setTried(Object.fromEntries(GUESSES.map((g) => [g, follow(position.cards, g).consistent])));
+  const tryAll = () =>
+    setTried(Object.fromEntries(GUESSES.map((g) => [g, follow(position.cards, g).consistent])));
 
   const count = Object.keys(tried).length;
   const survivor = GUESSES.find((g) => tried[g]);
@@ -58,16 +60,20 @@ export function BeTheBombe() {
             </ul>
           </div>
           <p className="max-w-2xl text-sm leading-relaxed text-room-muted">
-            Each card below shows what the rotors do at one of those letters, with the plugboard left out: every letter swapped
-            with a partner, never with itself. If you know which letter E is plugged to, the cards tell you Q&rsquo;s plug,
-            then T&rsquo;s, then E&rsquo;s again. These cards are simplified, but they work exactly the way the rotors do.
+            Each card below shows what the rotors do at one of those letters, with the plugboard
+            left out: every letter swapped with a partner, never with itself. If you know which
+            letter E is plugged to, the cards tell you Q&rsquo;s plug, then T&rsquo;s, then
+            E&rsquo;s again. These cards are simplified, but they work exactly the way the rotors
+            do.
           </p>
         </section>
 
         <section className="flex flex-col gap-3">
           <h4 className="text-sm font-semibold">2. Set the drums, then guess E&rsquo;s cable</h4>
           <div className="flex flex-wrap items-center gap-3">
-            <span className="text-xs font-semibold tracking-widest text-room-muted uppercase">Drums at</span>
+            <span className="text-xs font-semibold tracking-widest text-room-muted uppercase">
+              Drums at
+            </span>
             <Segmented
               label="Drum position"
               value={String(at)}
@@ -98,23 +104,40 @@ export function BeTheBombe() {
           </div>
           {guess !== null && <Trace cards={position.cards} guess={guess} />}
           <div className="flex flex-wrap items-center gap-3">
-            <button type="button" onClick={tryAll} className="rounded-full border border-panel-edge px-4 py-1.5 text-sm font-semibold hover:border-brass">
+            <button
+              type="button"
+              onClick={tryAll}
+              className="rounded-full border border-panel-edge px-4 py-1.5 text-sm font-semibold hover:border-brass"
+            >
               Try every guess
             </button>
             <span className="text-sm text-room-muted" data-testid="bombe-tally">
-              {count} of 26 guesses tried{survivor !== undefined ? `, and ${letter(survivor)} survives` : count ? ", all contradicted" : ""}
+              {count} of 26 guesses tried
+              {survivor !== undefined
+                ? `, and ${letter(survivor)} survives`
+                : count
+                  ? ", all contradicted"
+                  : ""}
             </span>
           </div>
           {allWrong && (
-            <p className="rounded-lg bg-signal-turn/15 px-4 py-3 text-sm leading-relaxed" data-testid="bombe-verdict">
-              <strong>Every guess contradicts itself.</strong> So the drums can&rsquo;t be at {position.drums}, whatever the plugboard is.
-              You&rsquo;ve ruled out a rotor position without knowing a single cable. Move the drums on.
+            <p
+              className="rounded-lg bg-signal-turn/15 px-4 py-3 text-sm leading-relaxed"
+              data-testid="bombe-verdict"
+            >
+              <strong>Every guess contradicts itself.</strong> So the drums can&rsquo;t be at{" "}
+              {position.drums}, whatever the plugboard is. You&rsquo;ve ruled out a rotor position
+              without knowing a single cable. Move the drums on.
             </p>
           )}
           {survivor !== undefined && (
-            <p className="rounded-lg bg-signal-in/15 px-4 py-3 text-sm leading-relaxed" data-testid="bombe-verdict">
-              <strong>Stop!</strong> At {position.drums}, the guess E&nbsp;=&nbsp;{letter(survivor)} goes all the way round and comes back
-              to itself. This position might be the key, and you already know one cable: E is plugged to {letter(survivor)}.
+            <p
+              className="rounded-lg bg-signal-in/15 px-4 py-3 text-sm leading-relaxed"
+              data-testid="bombe-verdict"
+            >
+              <strong>Stop!</strong> At {position.drums}, the guess E&nbsp;=&nbsp;{letter(survivor)}{" "}
+              goes all the way round and comes back to itself. This position might be the key, and
+              you already know one cable: E is plugged to {letter(survivor)}.
             </p>
           )}
         </section>
@@ -130,24 +153,35 @@ function Trace({ cards, guess }: { cards: number[][]; guess: number }) {
   const { hops, consistent } = follow(cards, guess);
   return (
     <Gloss>
-      <div className="flex flex-col gap-2 rounded-lg border border-panel-edge bg-room p-3" data-testid="bombe-trace">
+      <div
+        className="flex flex-col gap-2 rounded-lg border border-panel-edge bg-room p-3"
+        data-testid="bombe-trace"
+      >
         <p className="text-sm">
-          Guess: <strong className="font-type">E</strong> is plugged to <strong className="font-type">{letter(guess)}</strong>.
+          Guess: <strong className="font-type">E</strong> is plugged to{" "}
+          <strong className="font-type">{letter(guess)}</strong>.
         </p>
         {hops.slice(1).map((hop, i) => {
           const into = hops[i].plug;
           return (
             <div key={i} className="flex flex-col gap-1">
               <p className="text-sm">
-                Card for letter {LOOP[i].at}: <span className="font-type font-bold">{letter(into)}</span> swaps with{" "}
-                <span className="font-type font-bold">{letter(hop.plug)}</span>, so <strong className="font-type">{hop.letter}</strong> is
-                plugged to <strong className="font-type">{letter(hop.plug)}</strong>.
+                Card for letter {LOOP[i].at}:{" "}
+                <span className="font-type font-bold">{letter(into)}</span> swaps with{" "}
+                <span className="font-type font-bold">{letter(hop.plug)}</span>, so{" "}
+                <strong className="font-type">{hop.letter}</strong> is plugged to{" "}
+                <strong className="font-type">{letter(hop.plug)}</strong>.
               </p>
               <Card card={cards[i]} highlight={into} />
             </div>
           );
         })}
-        <p className={cn("flex items-center gap-1.5 text-sm font-semibold", consistent ? "text-signal-in" : "text-signal-turn")}>
+        <p
+          className={cn(
+            "flex items-center gap-1.5 text-sm font-semibold",
+            consistent ? "text-signal-in" : "text-signal-turn",
+          )}
+        >
           {consistent ? <Check className="size-4" /> : <X className="size-4" />}
           {consistent
             ? `It comes back to ${letter(guess)}. The guess holds up.`
@@ -172,10 +206,21 @@ function Card({ card, highlight }: { card: number[]; highlight: number }) {
       <div className="inline-grid grid-flow-col grid-rows-2 rounded bg-paper px-1 py-0.5 font-type text-xs text-paper-ink">
         {ALPHABET.split("").map((ch, i) => (
           <span key={ch} className="contents">
-            <span data-read={i === highlight || undefined} className={cn("w-5 text-center", i === highlight && "rounded-t bg-brass font-bold text-brass-ink")}>
+            <span
+              data-read={i === highlight || undefined}
+              className={cn(
+                "w-5 text-center",
+                i === highlight && "rounded-t bg-brass font-bold text-brass-ink",
+              )}
+            >
               {ch}
             </span>
-            <span className={cn("w-5 text-center text-paper-muted", i === highlight && "rounded-b bg-brass font-bold text-brass-ink")}>
+            <span
+              className={cn(
+                "w-5 text-center text-paper-muted",
+                i === highlight && "rounded-b bg-brass font-bold text-brass-ink",
+              )}
+            >
               {letter(card[i])}
             </span>
           </span>
@@ -197,9 +242,12 @@ function Wires({ cards, right, drums }: { cards: number[][]; right: boolean; dru
   const [running, setRunning] = useState(false);
   useBombeSound(running);
   const timer = useRef<ReturnType<typeof setInterval> | null>(null);
-  useEffect(() => () => {
-    if (timer.current) clearInterval(timer.current);
-  }, []);
+  useEffect(
+    () => () => {
+      if (timer.current) clearInterval(timer.current);
+    },
+    [],
+  );
 
   const run = (from: number) => {
     if (timer.current) clearInterval(timer.current);
@@ -231,12 +279,15 @@ function Wires({ cards, right, drums }: { cards: number[][]; right: boolean; dru
       <section className="flex flex-col gap-3">
         <h4 className="text-sm font-semibold">3. Now do it the machine&rsquo;s way</h4>
         <p className="max-w-2xl text-sm leading-relaxed text-room-muted">
-          The Bombe didn&rsquo;t try guesses one at a time. E had a cable of 26 wires, one for each possible plug. Current fed into one
-          wire ran through the drums round the loop and came back on the wire that guess leads to, then on again, lighting every
-          guess the first one implies, all in an instant.
+          The Bombe didn&rsquo;t try guesses one at a time. E had a cable of 26 wires, one for each
+          possible plug. Current fed into one wire ran through the drums round the loop and came
+          back on the wire that guess leads to, then on again, lighting every guess the first one
+          implies, all in an instant.
         </p>
         <div className="crinkle rounded-lg border border-case-edge p-3">
-          <p className="mb-2 text-[11px] font-semibold tracking-[0.2em] text-case-muted uppercase">E&rsquo;s 26 wires · drums at {drums}</p>
+          <p className="mb-2 text-[11px] font-semibold tracking-[0.2em] text-case-muted uppercase">
+            E&rsquo;s 26 wires · drums at {drums}
+          </p>
           <div className="flex flex-wrap gap-1" data-testid="bombe-wires">
             {ALPHABET.split("").map((ch, i) => {
               const on = lit?.has(i);
@@ -249,7 +300,9 @@ function Wires({ cards, right, drums }: { cards: number[][]; right: boolean; dru
                   aria-label={`Feed current into wire ${ch}`}
                   className={cn(
                     "grid size-7 place-items-center rounded-full border-2 font-stencil text-xs font-bold transition-colors duration-150 motion-reduce:transition-none",
-                    on ? "border-lamp-glow bg-lamp-on text-lamp-ink-on shadow-[0_0_10px_2px_var(--lamp-glow)]" : "border-metal-dark bg-lamp-off text-lamp-ink-off",
+                    on
+                      ? "border-lamp-glow bg-lamp-on text-lamp-ink-on shadow-[0_0_10px_2px_var(--lamp-glow)]"
+                      : "border-metal-dark bg-lamp-off text-lamp-ink-off",
                     i === start && lit && "ring-2 ring-case-ink",
                   )}
                 >
@@ -271,23 +324,35 @@ function Wires({ cards, right, drums }: { cards: number[][]; right: boolean; dru
           <span className="text-xs text-room-muted">Or tap any wire to feed it.</span>
         </div>
         {done && (
-          <p className={cn("rounded-lg px-4 py-3 text-sm leading-relaxed", all ? "bg-signal-turn/15" : "bg-signal-in/15")} data-testid="wires-verdict">
+          <p
+            className={cn(
+              "rounded-lg px-4 py-3 text-sm leading-relaxed",
+              all ? "bg-signal-turn/15" : "bg-signal-in/15",
+            )}
+            data-testid="wires-verdict"
+          >
             {all ? (
               <>
-                <strong>All 26 lit.</strong> Every guess leads to every other, so none of them can be E&rsquo;s cable: the position is
-                impossible. The drums click on to the next one, about twenty times a second on a real Bombe.
+                <strong>All 26 lit.</strong> Every guess leads to every other, so none of them can
+                be E&rsquo;s cable: the position is impossible. The drums click on to the next one,
+                about twenty times a second on a real Bombe.
               </>
             ) : lit.size === 1 ? (
               <>
-                <strong>Only {letter(start)} lights.</strong> The current goes round and comes straight back to the wire it started
-                on: that guess agrees with itself. E is plugged to {letter(start)}.
+                <strong>Only {letter(start)} lights.</strong> The current goes round and comes
+                straight back to the wire it started on: that guess agrees with itself. E is plugged
+                to {letter(start)}.
               </>
             ) : (
               <>
-                <strong>Only {lit.size} of 26 lit.</strong> Not everything, so the position can&rsquo;t be thrown out and the Bombe stops.
-                The answer is among the dark wires.{" "}
+                <strong>Only {lit.size} of 26 lit.</strong> Not everything, so the position
+                can&rsquo;t be thrown out and the Bombe stops. The answer is among the dark wires.{" "}
                 {right && (
-                  <button type="button" onClick={() => run(ANSWER)} className="inline-flex items-center gap-1 font-semibold text-brass underline">
+                  <button
+                    type="button"
+                    onClick={() => run(ANSWER)}
+                    className="inline-flex items-center gap-1 font-semibold text-brass underline"
+                  >
                     <Zap className="size-3.5" /> Feed wire {letter(ANSWER)}
                   </button>
                 )}
@@ -296,8 +361,9 @@ function Wires({ cards, right, drums }: { cards: number[][]; right: boolean; dru
           </p>
         )}
         <p className="max-w-2xl text-xs leading-relaxed text-room-muted">
-          A real menu had several loops, joined through Gordon Welchman&rsquo;s diagonal board, which uses the fact that a cable works
-          both ways. With that, a wrong position lit every wire and a right one left exactly one dark: the answer.
+          A real menu had several loops, joined through Gordon Welchman&rsquo;s diagonal board,
+          which uses the fact that a cable works both ways. With that, a wrong position lit every
+          wire and a right one left exactly one dark: the answer.
         </p>
       </section>
     </Gloss>
@@ -310,13 +376,25 @@ const NODE = { E: { x: 60, y: 18 }, Q: { x: 108, y: 100 }, T: { x: 12, y: 100 } 
 function LoopDiagram() {
   return (
     // oxlint-disable-next-line jsx-a11y/prefer-tag-over-role -- an inline diagram, read out as one picture
-    <svg viewBox="0 0 120 120" className="w-28 shrink-0" role="img" aria-label="E to Q at letter 5, Q to T at letter 9, T to E at letter 12">
+    <svg
+      viewBox="0 0 120 120"
+      className="w-28 shrink-0"
+      role="img"
+      aria-label="E to Q at letter 5, Q to T at letter 9, T to E at letter 12"
+    >
       {LOOP.map((l) => {
         const a = NODE[l.from as keyof typeof NODE];
         const b = NODE[l.to as keyof typeof NODE];
         return (
           <g key={l.at}>
-            <line x1={a.x} y1={a.y} x2={b.x} y2={b.y} stroke="var(--signal-turn)" strokeWidth={2.5} />
+            <line
+              x1={a.x}
+              y1={a.y}
+              x2={b.x}
+              y2={b.y}
+              stroke="var(--signal-turn)"
+              strokeWidth={2.5}
+            />
             <text
               x={(a.x + b.x) / 2}
               y={(a.y + b.y) / 2}
@@ -335,7 +413,12 @@ function LoopDiagram() {
       {Object.entries(NODE).map(([name, p]) => (
         <g key={name}>
           <circle cx={p.x} cy={p.y} r={13} fill="var(--case)" />
-          <text x={p.x} y={p.y + 5} textAnchor="middle" className="fill-case-ink font-stencil text-[14px] font-bold">
+          <text
+            x={p.x}
+            y={p.y + 5}
+            textAnchor="middle"
+            className="fill-case-ink font-stencil text-[14px] font-bold"
+          >
             {name}
           </text>
         </g>

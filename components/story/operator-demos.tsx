@@ -1,22 +1,47 @@
 "use client";
 
-import { Listen } from "@/components/ui/listen";
-import { useMemo, useState } from "react";
 import Link from "next/link";
+import { useMemo, useState } from "react";
+
 import { TryIt } from "@/components/story/try-it";
 import { Demo } from "@/components/ui/demo";
+import { Listen } from "@/components/ui/listen";
+import { Segmented } from "@/components/ui/segmented";
 import { Slider } from "@/components/ui/slider";
+import { cn } from "@/lib/cn";
 import { ALPHABET } from "@/lib/enigma";
+import { machineLink } from "@/lib/share";
 import { keySheet, settingsFor, type DailyKey } from "@/lib/story/keysheet";
 import { receiveMessage, sendMessage } from "@/lib/story/procedure";
-import { Segmented } from "@/components/ui/segmented";
-import { machineLink } from "@/lib/share";
-import { cn } from "@/lib/cn";
 
 const SHEET = keySheet();
 const MORSE: Record<string, string> = {
-  A: "·–", B: "–···", C: "–·–·", D: "–··", E: "·", F: "··–·", G: "––·", H: "····", I: "··", J: "·–––", K: "–·–", L: "·–··", M: "––",
-  N: "–·", O: "–––", P: "·––·", Q: "––·–", R: "·–·", S: "···", T: "–", U: "··–", V: "···–", W: "·––", X: "–··–", Y: "–·––", Z: "––··",
+  A: "·–",
+  B: "–···",
+  C: "–·–·",
+  D: "–··",
+  E: "·",
+  F: "··–·",
+  G: "––·",
+  H: "····",
+  I: "··",
+  J: "·–––",
+  K: "–·–",
+  L: "·–··",
+  M: "––",
+  N: "–·",
+  O: "–––",
+  P: "·––·",
+  Q: "––·–",
+  R: "·–·",
+  S: "···",
+  T: "–",
+  U: "··–",
+  V: "···–",
+  W: "·––",
+  X: "–··–",
+  Y: "–·––",
+  Z: "––··",
 };
 
 const two = (n: number) => String(n + 1).padStart(2, "0");
@@ -40,8 +65,12 @@ function KeySheet({ selected, onSelect }: { selected: number; onSelect: (day: nu
   return (
     <Demo title="A month of keys" prompt="Pick a day">
       <div className="rounded-sm bg-paper p-4 text-paper-ink shadow-md sm:p-5">
-        <p className="text-center font-type text-sm tracking-[0.3em] uppercase">Geheime Kommandosache</p>
-        <p className="mt-1 text-center text-xs text-paper-muted">A practice sheet laid out like a 1930s army key sheet</p>
+        <p className="text-center font-type text-sm tracking-[0.3em] uppercase">
+          Geheime Kommandosache
+        </p>
+        <p className="mt-1 text-center text-xs text-paper-muted">
+          A practice sheet laid out like a 1930s army key sheet
+        </p>
         <div className="mt-4 max-h-80 overflow-auto">
           <table className="w-full min-w-[34rem] text-left font-type text-sm">
             <thead className="sticky top-0 bg-paper text-[11px] tracking-wider text-paper-muted">
@@ -55,7 +84,10 @@ function KeySheet({ selected, onSelect }: { selected: number; onSelect: (day: nu
             </thead>
             <tbody>
               {SHEET.map((k, i) => (
-                <tr key={k.day} className={cn("border-t border-paper-ink/10", i === selected && "bg-brass/20")}>
+                <tr
+                  key={k.day}
+                  className={cn("border-t border-paper-ink/10", i === selected && "bg-brass/20")}
+                >
                   <td className="py-1 pr-3">
                     <button
                       type="button"
@@ -93,13 +125,14 @@ function KeySheet({ selected, onSelect }: { selected: number; onSelect: (day: nu
       </div>
       <div className="mt-6 max-w-2xl space-y-3 font-serif text-[1.05rem] leading-relaxed text-room-ink/90">
         <p>
-          Every unit on a network used the same settings each day, printed on a sheet issued a month at a time. At
-          midnight the operator opened the machine, fitted the day&rsquo;s rotors in the right order, turned each ring to
-          its number, and plugged the cables.
+          Every unit on a network used the same settings each day, printed on a sheet issued a month
+          at a time. At midnight the operator opened the machine, fitted the day&rsquo;s rotors in
+          the right order, turned each ring to its number, and plugged the cables.
         </p>
         <p>
-          The sheets were the most closely guarded part of the system. A captured machine told an enemy how Enigma worked;
-          a captured key sheet let them read every message on that network for a month.
+          The sheets were the most closely guarded part of the system. A captured machine told an
+          enemy how Enigma worked; a captured key sheet let them read every message on that network
+          for a month.
         </p>
       </div>
     </Demo>
@@ -109,7 +142,9 @@ function KeySheet({ selected, onSelect }: { selected: number; onSelect: (day: nu
 function Field({ label, value }: { label: string; value: string }) {
   return (
     <div>
-      <dt className="text-[11px] font-semibold tracking-widest text-room-muted uppercase">{label}</dt>
+      <dt className="text-[11px] font-semibold tracking-widest text-room-muted uppercase">
+        {label}
+      </dt>
       <dd className="font-type text-base">{value}</dd>
     </div>
   );
@@ -119,7 +154,11 @@ function Procedure({ dayKey }: { dayKey: DailyKey }) {
   const [messageKey, setMessageKey] = useState([22, 23, 17]);
   const [text, setText] = useState("ANGRIFF IM MORGENGRAUEN");
   const mk = letters(messageKey);
-  const plaintext = text.toUpperCase().replace(/[^A-Z ]/g, "").trim().replace(/ +/g, "X");
+  const plaintext = text
+    .toUpperCase()
+    .replace(/[^A-Z ]/g, "")
+    .trim()
+    .replace(/ +/g, "X");
   const sent = useMemo(() => sendMessage(dayKey, mk, plaintext), [dayKey, mk, plaintext]);
 
   const steps: { title: string; body: React.ReactNode }[] = [
@@ -127,7 +166,8 @@ function Procedure({ dayKey }: { dayKey: DailyKey }) {
       title: "Set up the day's key",
       body: (
         <>
-          Rotors {dayKey.rotors.join(" ")}, rings {dayKey.rings.map(two).join(" ")}, ten cables: day {dayKey.day} from the sheet.
+          Rotors {dayKey.rotors.join(" ")}, rings {dayKey.rings.map(two).join(" ")}, ten cables: day{" "}
+          {dayKey.day} from the sheet.
         </>
       ),
     },
@@ -135,7 +175,8 @@ function Procedure({ dayKey }: { dayKey: DailyKey }) {
       title: "Turn to the basic setting",
       body: (
         <>
-          The sheet&rsquo;s Grundstellung, <Mono>{letters(dayKey.basic)}</Mono>, the same for everyone that day.
+          The sheet&rsquo;s Grundstellung, <Mono>{letters(dayKey.basic)}</Mono>, the same for
+          everyone that day.
         </>
       ),
     },
@@ -143,8 +184,8 @@ function Procedure({ dayKey }: { dayKey: DailyKey }) {
       title: "Type the message key, twice",
       body: (
         <>
-          The operator makes up three letters, <Mono>{mk}</Mono>, and types them twice in case one is garbled in sending.
-          The lamps light <Indicator value={sent.indicator} />.
+          The operator makes up three letters, <Mono>{mk}</Mono>, and types them twice in case one
+          is garbled in sending. The lamps light <Indicator value={sent.indicator} />.
         </>
       ),
     },
@@ -152,7 +193,8 @@ function Procedure({ dayKey }: { dayKey: DailyKey }) {
       title: "Turn to the message key",
       body: (
         <>
-          Now the rotors go to <Mono>{mk}</Mono>, so every message starts somewhere different and no two share a setting.
+          Now the rotors go to <Mono>{mk}</Mono>, so every message starts somewhere different and no
+          two share a setting.
         </>
       ),
     },
@@ -168,9 +210,16 @@ function Procedure({ dayKey }: { dayKey: DailyKey }) {
       title: "Send it by Morse",
       body: (
         <>
-          The six indicator letters go first, then the message in groups of five. In dots and dashes the indicator alone is{" "}
-          <span className="mt-1 block font-mono text-base font-bold tracking-[0.2em] text-brass" data-testid="morse">
-            {sent.indicator.split("").map((c) => MORSE[c]).join("   ")}
+          The six indicator letters go first, then the message in groups of five. In dots and dashes
+          the indicator alone is{" "}
+          <span
+            className="mt-1 block font-mono text-base font-bold tracking-[0.2em] text-brass"
+            data-testid="morse"
+          >
+            {sent.indicator
+              .split("")
+              .map((c) => MORSE[c])
+              .join("   ")}
           </span>
           <Listen text={sent.indicator + sent.body} className="mt-2" />
         </>
@@ -195,7 +244,9 @@ function Procedure({ dayKey }: { dayKey: DailyKey }) {
               />
             ))}
             <label className="flex flex-col gap-1">
-              <span className="text-[11px] font-semibold tracking-widest text-room-muted uppercase">Message</span>
+              <span className="text-[11px] font-semibold tracking-widest text-room-muted uppercase">
+                Message
+              </span>
               <input
                 value={text}
                 onChange={(e) => setText(e.target.value)}
@@ -212,7 +263,9 @@ function Procedure({ dayKey }: { dayKey: DailyKey }) {
                   {i + 1}
                 </span>
                 <h4 className="font-semibold">{s.title}</h4>
-                <p className="mt-1 text-sm leading-relaxed break-words text-room-ink/85">{s.body}</p>
+                <p className="mt-1 text-sm leading-relaxed break-words text-room-ink/85">
+                  {s.body}
+                </p>
               </li>
             ))}
           </ol>
@@ -220,10 +273,11 @@ function Procedure({ dayKey }: { dayKey: DailyKey }) {
         <div className="mt-8 rounded-lg border border-danger/40 p-4">
           <h4 className="font-semibold text-danger">The flaw</h4>
           <p className="mt-2 max-w-2xl text-sm leading-relaxed">
-            Typing the key twice meant the 1st and 4th letters of every indicator were the same letter, enciphered three key
-            presses apart; likewise the 2nd and 5th, and the 3rd and 6th. Every operator on the network did this from the
-            same basic setting, every day. In 1932 a Polish mathematician, Marian Rejewski, showed that a day&rsquo;s worth
-            of these indicators gave away the rotor wiring and the day&rsquo;s key.{" "}
+            Typing the key twice meant the 1st and 4th letters of every indicator were the same
+            letter, enciphered three key presses apart; likewise the 2nd and 5th, and the 3rd and
+            6th. Every operator on the network did this from the same basic setting, every day. In
+            1932 a Polish mathematician, Marian Rejewski, showed that a day&rsquo;s worth of these
+            indicators gave away the rotor wiring and the day&rsquo;s key.{" "}
             <Link href="/crib" className="font-semibold text-brass underline underline-offset-2">
               How he did it
             </Link>
@@ -245,7 +299,15 @@ const garble = (indicator: string) =>
  * typed at the basic setting to recover the key twice over, the halves checked
  * against each other, and the message read off the lamps.
  */
-function Receiving({ dayKey, indicator, body }: { dayKey: DailyKey; indicator: string; body: string }) {
+function Receiving({
+  dayKey,
+  indicator,
+  body,
+}: {
+  dayKey: DailyKey;
+  indicator: string;
+  body: string;
+}) {
   const [line, setLine] = useState<"clean" | "static">("clean");
   const heard = line === "clean" ? indicator : garble(indicator);
   const got = receiveMessage(dayKey, heard, body);
@@ -256,8 +318,8 @@ function Receiving({ dayKey, indicator, body }: { dayKey: DailyKey; indicator: s
       title: "Copy down the Morse",
       body: (
         <>
-          The receiving radio operator writes every letter onto a message form: the indicator <Indicator value={heard} />, then{" "}
-          <Groups text={body} /> <Listen text={heard + body} />
+          The receiving radio operator writes every letter onto a message form: the indicator{" "}
+          <Indicator value={heard} />, then <Groups text={body} /> <Listen text={heard + body} />
         </>
       ),
     },
@@ -265,8 +327,8 @@ function Receiving({ dayKey, indicator, body }: { dayKey: DailyKey; indicator: s
       title: "Set up the same day's key",
       body: (
         <>
-          The cipher clerk has the same sheet. Day {dayKey.day}: rotors {dayKey.rotors.join(" ")}, rings{" "}
-          {dayKey.rings.map(two).join(" ")}, the same ten cables.
+          The cipher clerk has the same sheet. Day {dayKey.day}: rotors {dayKey.rotors.join(" ")},
+          rings {dayKey.rings.map(two).join(" ")}, the same ten cables.
         </>
       ),
     },
@@ -274,16 +336,20 @@ function Receiving({ dayKey, indicator, body }: { dayKey: DailyKey; indicator: s
       title: "Type the indicator at the basic setting",
       body: (
         <>
-          Rotors to <Mono>{letters(dayKey.basic)}</Mono>, the six indicator letters typed, and the lamps light{" "}
+          Rotors to <Mono>{letters(dayKey.basic)}</Mono>, the six indicator letters typed, and the
+          lamps light{" "}
           <span data-testid="received-doubled">
             <Indicator value={got.doubled} />
           </span>
           .{" "}
           {agree ? (
-            <strong className="text-signal-in">Both halves say {got.messageKey}: that is the message key.</strong>
+            <strong className="text-signal-in">
+              Both halves say {got.messageKey}: that is the message key.
+            </strong>
           ) : (
             <strong className="text-danger">
-              The halves disagree, {got.doubled.slice(0, 3)} against {got.doubled.slice(3)}: a letter was lost on the way.
+              The halves disagree, {got.doubled.slice(0, 3)} against {got.doubled.slice(3)}: a
+              letter was lost on the way.
             </strong>
           )}
         </>
@@ -295,7 +361,8 @@ function Receiving({ dayKey, indicator, body }: { dayKey: DailyKey; indicator: s
             title: "Turn to the message key",
             body: (
               <>
-                The rotors go to <Mono>{got.messageKey}</Mono>, exactly where the sender&rsquo;s stood when the message began.
+                The rotors go to <Mono>{got.messageKey}</Mono>, exactly where the sender&rsquo;s
+                stood when the message began.
               </>
             ),
           },
@@ -304,10 +371,14 @@ function Receiving({ dayKey, indicator, body }: { dayKey: DailyKey; indicator: s
             body: (
               <>
                 <Groups text={body} /> lights{" "}
-                <span className="font-type text-base font-bold text-signal-in" data-testid="received-text">
+                <span
+                  className="font-type text-base font-bold text-signal-in"
+                  data-testid="received-text"
+                >
                   {got.text.replace(/X/g, " ") || "…"}
                 </span>
-                . The same machine, set the same way, runs the cipher backwards, thanks to the reflector.
+                . The same machine, set the same way, runs the cipher backwards, thanks to the
+                reflector.
               </>
             ),
           },
@@ -317,8 +388,9 @@ function Receiving({ dayKey, indicator, body }: { dayKey: DailyKey; indicator: s
             title: "Ask for it again",
             body: (
               <>
-                With the key in doubt the message can&rsquo;t be read, so the operator signals for a repeat. This is why the key was
-                typed twice: the copy caught the garble. It was also the repetition that gave the whole system away.
+                With the key in doubt the message can&rsquo;t be read, so the operator signals for a
+                repeat. This is why the key was typed twice: the copy caught the garble. It was also
+                the repetition that gave the whole system away.
               </>
             ),
           },

@@ -10,7 +10,11 @@ import { cn } from "@/lib/cn";
 type Art = { className?: string; transform?: string };
 
 /** A Type VII U-boat on the surface, bow to the right; the origin is the waterline at the stern. */
-export function UBoat({ className = "text-room-ink", transform, periscope = true }: Art & { periscope?: boolean }) {
+export function UBoat({
+  className = "text-room-ink",
+  transform,
+  periscope = true,
+}: Art & { periscope?: boolean }) {
   return (
     <g className={cn("fill-current", className)} transform={transform}>
       <path d="M0 0 L8 -7 L150 -9 Q178 -8 196 -2 L200 0 L188 4 L16 5 Z" />
@@ -21,7 +25,12 @@ export function UBoat({ className = "text-room-ink", transform, periscope = true
       {/* The deck gun forward of the tower */}
       <path d="M140 -9 L141 -14 L146 -14 L158 -17 L158 -15.5 L147 -12 L147 -9 Z" />
       {/* Jumping wire, bow to tower to stern */}
-      <path d="M196 -2 L112 -28 M86 -28 L4 -5" fill="none" className="stroke-current" strokeWidth={0.7} />
+      <path
+        d="M196 -2 L112 -28 M86 -28 L4 -5"
+        fill="none"
+        className="stroke-current"
+        strokeWidth={0.7}
+      />
     </g>
   );
 }
@@ -53,7 +62,12 @@ export function Merchant({ className = "text-room-ink", transform }: Art) {
       <path d="M100 -14 L102 -40 L112 -40 L112 -14 Z" />
       <rect x={28} y={-46} width={2} height={32} />
       <rect x={136} y={-44} width={2} height={30} />
-      <path d="M29 -44 L52 -16 M137 -42 L120 -16" fill="none" className="stroke-current" strokeWidth={0.8} />
+      <path
+        d="M29 -44 L52 -16 M137 -42 L120 -16"
+        fill="none"
+        className="stroke-current"
+        strokeWidth={0.8}
+      />
       <rect x={16} y={-20} width={26} height={6} />
       <rect x={118} y={-20} width={22} height={6} />
     </g>
@@ -102,7 +116,13 @@ export function DispatchRider({ className = "text-room-ink", transform }: Art) {
     <g className={cn("fill-current", className)} transform={transform}>
       <circle cx={0} cy={-9} r={9} fill="none" className="stroke-current" strokeWidth={3} />
       <circle cx={38} cy={-9} r={9} fill="none" className="stroke-current" strokeWidth={3} />
-      <path d="M0 -9 L14 -20 L30 -20 L38 -9 M30 -20 L34 -30 L40 -30" fill="none" className="stroke-current" strokeWidth={3} strokeLinecap="round" />
+      <path
+        d="M0 -9 L14 -20 L30 -20 L38 -9 M30 -20 L34 -30 L40 -30"
+        fill="none"
+        className="stroke-current"
+        strokeWidth={3}
+        strokeLinecap="round"
+      />
       <path d="M10 -22 L28 -22 L26 -16 L12 -16 Z" />
       {/* The rider: helmet, coat, and the despatch bag on his hip */}
       <path d="M14 -22 L18 -42 Q22 -46 28 -42 L34 -30 L30 -28 L24 -38 L22 -22 Z" />
@@ -118,7 +138,12 @@ export function Mast({ className = "text-room-ink", transform }: Art) {
   return (
     <g className={cn("fill-current", className)} transform={transform}>
       <path d="M-9 0 L0 -60 L9 0 Z M-6 -1 L0 -50 L6 -1 Z" fillRule="evenodd" />
-      <path d="M-7 -12 L5 -24 M7 -12 L-5 -24 M-5 -28 L3 -38 M5 -28 L-3 -38" fill="none" className="stroke-current" strokeWidth={1} />
+      <path
+        d="M-7 -12 L5 -24 M7 -12 L-5 -24 M-5 -28 L3 -38 M5 -28 L-3 -38"
+        fill="none"
+        className="stroke-current"
+        strokeWidth={1}
+      />
       <circle cx={0} cy={-62} r={2.5} className="fill-cable" />
     </g>
   );
@@ -139,7 +164,11 @@ export function ListeningHut({ className = "text-room-ink", transform }: Art) {
 }
 
 /** Someone seated at a table, facing right, arms forward to whatever is on it; origin at the floor under the chair. */
-export function Seated({ className = "text-room-ink", transform, cap = false }: Art & { cap?: boolean }) {
+export function Seated({
+  className = "text-room-ink",
+  transform,
+  cap = false,
+}: Art & { cap?: boolean }) {
   return (
     <g className={cn("fill-current", className)} transform={transform}>
       <rect x={-6} y={-24} width={3} height={24} />
@@ -153,7 +182,11 @@ export function Seated({ className = "text-room-ink", transform, cap = false }: 
 }
 
 /** Someone standing, facing right; origin at the feet. */
-export function Standing({ className = "text-room-ink", transform, cap = false }: Art & { cap?: boolean }) {
+export function Standing({
+  className = "text-room-ink",
+  transform,
+  cap = false,
+}: Art & { cap?: boolean }) {
   return (
     <g className={cn("fill-current", className)} transform={transform}>
       <path d="M-6 0 L-4 -32 L-7 -60 Q0 -68 7 -60 L4 -32 L6 0 L2 0 L0 -28 L-2 0 Z" />
@@ -165,7 +198,11 @@ export function Standing({ className = "text-room-ink", transform, cap = false }
 }
 
 /** A field Enigma in its open wooden box, lid up, one lamp lit; origin at the bottom left. */
-export function FieldEnigma({ className = "text-room-ink", transform, lit = true }: Art & { lit?: boolean }) {
+export function FieldEnigma({
+  className = "text-room-ink",
+  transform,
+  lit = true,
+}: Art & { lit?: boolean }) {
   return (
     <g className={cn("fill-current", className)} transform={transform}>
       <path d="M0 0 L0 -12 L40 -12 L40 0 Z" />
@@ -196,7 +233,11 @@ export function SignalsTruck({ className = "text-room-ink", transform }: Art) {
 }
 
 /** A Bombe from the front: a cabinet faced with three banks of coloured drums; origin at the bottom left. */
-export function BombeCabinet({ className = "text-room-ink", transform, spin = false }: Art & { spin?: boolean }) {
+export function BombeCabinet({
+  className = "text-room-ink",
+  transform,
+  spin = false,
+}: Art & { spin?: boolean }) {
   // Twelve columns of three, each column of three drums standing in for one Enigma's rotors: 36 Enigmas in all
   const rows = [0, 1, 2];
   const cols = Array.from({ length: 12 }, (_, i) => i);
@@ -206,15 +247,29 @@ export function BombeCabinet({ className = "text-room-ink", transform, spin = fa
       {rows.map((r) =>
         cols.map((c) =>
           [0, 1, 2].map((d) => (
-            <g key={`${r}-${c}-${d}`} transform={`translate(${10.5 + c * 11.7} ${-92 + r * 34 + d * 9})`}>
-              <circle r={4.2} className={d === 0 ? "fill-cable" : d === 1 ? "fill-paper/80" : "fill-brass"} />
+            <g
+              key={`${r}-${c}-${d}`}
+              transform={`translate(${10.5 + c * 11.7} ${-92 + r * 34 + d * 9})`}
+            >
+              <circle
+                r={4.2}
+                className={d === 0 ? "fill-cable" : d === 1 ? "fill-paper/80" : "fill-brass"}
+              />
               <rect
                 x={-0.6}
                 y={-3.6}
                 width={1.2}
                 height={7.2}
                 className={cn("fill-current", spin && "art-circle")}
-                style={spin ? { transformBox: "fill-box", transformOrigin: "center", animationDuration: `${1 + ((r + c + d) % 3) * 0.4}s` } : undefined}
+                style={
+                  spin
+                    ? {
+                        transformBox: "fill-box",
+                        transformOrigin: "center",
+                        animationDuration: `${1 + ((r + c + d) % 3) * 0.4}s`,
+                      }
+                    : undefined
+                }
               />
             </g>
           )),
@@ -225,7 +280,11 @@ export function BombeCabinet({ className = "text-room-ink", transform, spin = fa
 }
 
 /** A twin-engined bomber from the side, nose to the right, wheels down; origin on the ground under the main wheels. */
-export function BomberSide({ className = "text-room-ink", transform, wheels = true }: Art & { wheels?: boolean }) {
+export function BomberSide({
+  className = "text-room-ink",
+  transform,
+  wheels = true,
+}: Art & { wheels?: boolean }) {
   return (
     <g className={cn("fill-current", className)} transform={transform}>
       <path d="M-70 -30 L-64 -34 L40 -36 Q62 -34 70 -26 Q62 -18 40 -18 L-60 -22 Z" />

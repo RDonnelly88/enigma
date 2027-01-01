@@ -16,5 +16,9 @@ const subscribe = (onChange: () => void) => {
  * rather than reporting the difference as a mismatch.
  */
 export function usePrefersReducedMotion() {
-  return useSyncExternalStore(subscribe, () => window.matchMedia(QUERY).matches, () => false);
+  return useSyncExternalStore(
+    subscribe,
+    () => window.matchMedia(QUERY).matches,
+    () => false,
+  );
 }

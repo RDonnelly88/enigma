@@ -22,5 +22,9 @@ export function sendMessage(key: DailyKey, messageKey: string, text: string) {
 export function receiveMessage(key: DailyKey, indicator: string, body: string) {
   const doubled = encipher(settingsFor(key, key.basic), indicator).text;
   const messageKey = doubled.slice(0, 3);
-  return { doubled, messageKey, text: encipher(settingsFor(key, lettersToPositions(messageKey)), body).text };
+  return {
+    doubled,
+    messageKey,
+    text: encipher(settingsFor(key, lettersToPositions(messageKey)), body).text,
+  };
 }

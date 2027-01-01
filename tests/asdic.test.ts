@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+
 import { BEAM, apart, hunt, move, ping, sector } from "@/lib/story/asdic";
 
 describe("ASDIC", () => {

@@ -1,10 +1,12 @@
 import { describe, expect, it } from "vitest";
+
 import { TERMS, findTerm, searchTerms } from "@/lib/glossary";
 
 describe("the glossary", () => {
   it("gives every term its own id, and every cross-reference lands on a term", () => {
     expect(new Set(TERMS.map((t) => t.id)).size).toBe(TERMS.length);
-    for (const t of TERMS) for (const id of t.related) expect(findTerm(id), `${t.id} → ${id}`).toBeDefined();
+    for (const t of TERMS)
+      for (const id of t.related) expect(findTerm(id), `${t.id} → ${id}`).toBeDefined();
   });
 
   it("is in alphabetical order", () => {

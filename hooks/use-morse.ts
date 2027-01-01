@@ -1,7 +1,8 @@
 "use client";
 
-import { useSound } from "@/hooks/use-preference";
 import { useCallback, useEffect, useRef, useState } from "react";
+
+import { useSound } from "@/hooks/use-preference";
 import { timeline, type Tone } from "@/lib/morse";
 import { playMorse } from "@/lib/sound";
 

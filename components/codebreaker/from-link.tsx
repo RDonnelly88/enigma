@@ -1,8 +1,10 @@
 "use client";
 
-import { Suspense } from "react";
 import { useSearchParams } from "next/navigation";
+import { Suspense } from "react";
+
 import { readSecret } from "@/lib/share";
+
 import { CodebreakerTool } from "./codebreaker-tool";
 
 function WithCipher() {

@@ -3,7 +3,8 @@ import { expect, test, type Locator } from "@playwright/test";
 async function slideTo(slider: Locator, value: number) {
   await slider.focus();
   await slider.press("Home");
-  for (let i = 0; i < value - Number(await slider.getAttribute("min")); i++) await slider.press("ArrowRight");
+  for (let i = 0; i < value - Number(await slider.getAttribute("min")); i++)
+    await slider.press("ArrowRight");
 }
 
 test.describe("cribs and the Bombe", () => {
@@ -38,23 +39,33 @@ test.describe("cribs and the Bombe", () => {
 
     // A guess round the loop: the true plug survives at the right setting, and fails at a wrong one
     await slideTo(page.getByLabel("Guess: E is plugged to"), 0);
-    for (let i = 0; i < 5; i++) await page.getByRole("button", { name: "Follow the next link" }).click();
+    for (let i = 0; i < 5; i++)
+      await page.getByRole("button", { name: "Follow the next link" }).click();
     await expect(page.getByTestId("loop-result")).toContainText("They agree");
     await page.getByRole("radio", { name: "A wrong setting" }).click();
-    for (let i = 0; i < 5; i++) await page.getByRole("button", { name: "Follow the next link" }).click();
+    for (let i = 0; i < 5; i++)
+      await page.getByRole("button", { name: "Follow the next link" }).click();
     await expect(page.getByTestId("loop-result")).toContainText("contradiction");
 
     // The machine: run it, and it tests every stop itself, throwing out the false ones until one holds
     await next.click();
     await page.getByRole("button", { name: "Run the Bombe" }).click();
     await expect(page.getByTestId("candidates")).toBeVisible({ timeout: 15_000 });
-    await expect(page.getByTestId("bombe-status")).toContainText("the test holds", { timeout: 60_000 });
+    await expect(page.getByTestId("bombe-status")).toContainText("the test holds", {
+      timeout: 60_000,
+    });
     await expect(page.getByTestId("thrown-out")).not.toHaveText(/^0 /);
     await expect(page.getByTestId("stop-test")).toContainText("this is the setting");
     // Afterwards every position says why it failed
-    await page.getByRole("button", { name: /: a stop, thrown out$/ }).first().click();
+    await page
+      .getByRole("button", { name: /: a stop, thrown out$/ })
+      .first()
+      .click();
     await expect(page.getByTestId("stop-test")).toContainText("Impossible");
-    await page.getByRole("button", { name: /: no stop$/ }).first().click();
+    await page
+      .getByRole("button", { name: /: no stop$/ })
+      .first()
+      .click();
     await expect(page.getByTestId("stop-test")).toContainText("No stop at");
 
     // The checking machine finishes the plugboard and the message reads
@@ -85,11 +96,15 @@ test.describe("codebreaker explanations", () => {
     await slider.focus();
     await slider.press("End");
     await expect(page.getByTestId("climb-text")).toContainText("AN DAS OBERKOMMANDO DER WEHRMACHT");
-    await expect(page.getByRole("list", { name: "Cables so far" }).getByRole("listitem")).toHaveCount(6);
+    await expect(
+      page.getByRole("list", { name: "Cables so far" }).getByRole("listitem"),
+    ).toHaveCount(6);
   });
 });
 
-test("being the Bombe: guesses die at a wrong position, one survives at the right one, and the wires agree", async ({ page }) => {
+test("being the Bombe: guesses die at a wrong position, one survives at the right one, and the wires agree", async ({
+  page,
+}) => {
   await page.goto("/crib");
   await page.waitForLoadState("networkidle");
   await page.getByRole("button", { name: "Guess E is plugged to C" }).click();

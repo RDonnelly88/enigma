@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+
 import { plugboardMap } from "@/lib/enigma";
 import { buildDay, DAY_KEY, ORDER, WEATHER } from "@/lib/story/day";
 

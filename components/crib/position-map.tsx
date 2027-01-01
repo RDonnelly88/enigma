@@ -1,7 +1,7 @@
 "use client";
 
-import type { Placement } from "@/lib/crib";
 import { cn } from "@/lib/cn";
+import type { Placement } from "@/lib/crib";
 
 type Props = { placements: Placement[]; offset: number; onOffset: (offset: number) => void };
 

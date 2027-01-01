@@ -26,7 +26,17 @@ export function keyspace({ box, cables }: { box: number; cables: number }) {
 
 /** 158,962,555,217,826,360,000 as "about 159 quintillion". */
 export function roughly(n: bigint) {
-  const names = ["", "thousand", "million", "billion", "trillion", "quadrillion", "quintillion", "sextillion", "septillion"];
+  const names = [
+    "",
+    "thousand",
+    "million",
+    "billion",
+    "trillion",
+    "quadrillion",
+    "quintillion",
+    "sextillion",
+    "septillion",
+  ];
   const digits = n.toString().length;
   const group = Math.min(Math.floor((digits - 1) / 3), names.length - 1);
   if (group === 0) return n.toString();
@@ -36,7 +46,8 @@ export function roughly(n: bigint) {
 
 const SECONDS_PER_YEAR = 31_557_600n;
 
-const count = (n: bigint, unit: string) => `${n.toLocaleString("en-GB")} ${unit}${n === 1n ? "" : "s"}`;
+const count = (n: bigint, unit: string) =>
+  `${n.toLocaleString("en-GB")} ${unit}${n === 1n ? "" : "s"}`;
 
 /** A duration in seconds, in whichever unit reads best. */
 export function duration(seconds: bigint) {

@@ -1,5 +1,5 @@
-import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import Link from "next/link";
 
 /** A way from a story diagram to the same idea on the real machine, as a signals school lesson. */
 export function TryIt({ lesson, children }: { lesson: string; children: React.ReactNode }) {

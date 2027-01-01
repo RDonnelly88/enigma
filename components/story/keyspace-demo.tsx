@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+
 import { Demo } from "@/components/ui/demo";
 import { Slider } from "@/components/ui/slider";
 import { duration, plugboardWays, roughly, rotorOrders } from "@/lib/keyspace";
@@ -54,9 +55,22 @@ export function KeyspaceDemo() {
               { value: 8, label: "navy" },
             ]}
           />
-          <Slider label="Plugboard cables" value={cables} min={0} max={13} onChange={setCables} format={(v) => `${v} cables`} marks={[{ value: 10, label: "army" }]} />
+          <Slider
+            label="Plugboard cables"
+            value={cables}
+            min={0}
+            max={13}
+            onChange={setCables}
+            format={(v) => `${v} cables`}
+            marks={[{ value: 10, label: "army" }]}
+          />
           <label className="flex items-center gap-2 text-sm">
-            <input type="checkbox" checked={rings} onChange={(e) => setRings(e.target.checked)} className="size-4 accent-brass" />
+            <input
+              type="checkbox"
+              checked={rings}
+              onChange={(e) => setRings(e.target.checked)}
+              className="size-4 accent-brass"
+            />
             Count the ring settings too
           </label>
           <Slider
@@ -70,8 +84,13 @@ export function KeyspaceDemo() {
         </div>
         <div className="flex flex-col gap-6">
           <div>
-            <p className="text-[11px] font-semibold tracking-widest text-room-muted uppercase">Possible keys</p>
-            <p className="mt-1 font-sans text-4xl font-semibold break-all sm:text-5xl" data-testid="keyspace-total">
+            <p className="text-[11px] font-semibold tracking-widest text-room-muted uppercase">
+              Possible keys
+            </p>
+            <p
+              className="mt-1 font-sans text-4xl font-semibold break-all sm:text-5xl"
+              data-testid="keyspace-total"
+            >
               {keys.toLocaleString("en-GB")}
             </p>
             <p className="mt-1 text-sm text-room-muted">{roughly(keys)}</p>
@@ -85,7 +104,9 @@ export function KeyspaceDemo() {
             ))}
           </p>
           <div>
-            <p className="text-[11px] font-semibold tracking-widest text-room-muted uppercase">To try them all</p>
+            <p className="text-[11px] font-semibold tracking-widest text-room-muted uppercase">
+              To try them all
+            </p>
             <p className="mt-1 font-sans text-3xl font-semibold" data-testid="keyspace-time">
               {duration(time)}
             </p>
@@ -93,9 +114,10 @@ export function KeyspaceDemo() {
         </div>
       </div>
       <p className="mt-6 max-w-2xl font-serif text-[1.05rem] leading-relaxed text-room-ink/90">
-        Even at a million keys a second, a speed no machine of the 1940s came near, the army&rsquo;s Enigma would take
-        millions of years to try exhaustively, and a new key came into force every day. Nobody ever broke Enigma by trying
-        every key. It was broken by finding ways to avoid trying most of them.
+        Even at a million keys a second, a speed no machine of the 1940s came near, the army&rsquo;s
+        Enigma would take millions of years to try exhaustively, and a new key came into force every
+        day. Nobody ever broke Enigma by trying every key. It was broken by finding ways to avoid
+        trying most of them.
       </p>
     </Demo>
   );

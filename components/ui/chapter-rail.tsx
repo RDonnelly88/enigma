@@ -1,8 +1,10 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import { motion, useScroll, useSpring } from "motion/react";
+import { useEffect, useState } from "react";
+
 import { cn } from "@/lib/cn";
+
 import { ReadingSwitch } from "./reading-switch";
 
 type Item = { id: string; title: string };
@@ -41,12 +43,22 @@ export function ChapterRail({ chapters }: { chapters: Item[] }) {
     <>
       <ReadingSwitch current={active} />
       <div className="sticky top-14 z-30 -mx-4 border-b border-panel-edge bg-room/90 px-4 py-2 backdrop-blur xl:hidden">
-        <p className="truncate text-xs font-semibold tracking-widest text-room-muted uppercase" aria-live="polite">
+        <p
+          className="truncate text-xs font-semibold tracking-widest text-room-muted uppercase"
+          aria-live="polite"
+        >
           {current?.title}
         </p>
-        <motion.div aria-hidden className="absolute inset-x-0 bottom-0 h-0.5 origin-left bg-brass" style={{ scaleX: progress }} />
+        <motion.div
+          aria-hidden
+          className="absolute inset-x-0 bottom-0 h-0.5 origin-left bg-brass"
+          style={{ scaleX: progress }}
+        />
       </div>
-      <nav aria-label="Chapters" className="fixed top-1/2 left-6 z-30 hidden -translate-y-1/2 xl:block">
+      <nav
+        aria-label="Chapters"
+        className="fixed top-1/2 left-6 z-30 hidden -translate-y-1/2 xl:block"
+      >
         <ol className="relative flex flex-col gap-3 border-l border-panel-edge pl-4">
           <motion.span
             aria-hidden
@@ -64,7 +76,9 @@ export function ChapterRail({ chapters }: { chapters: Item[] }) {
                   c.id === active ? "text-room-ink" : "text-room-muted hover:text-room-ink",
                 )}
               >
-                <span className={cn("font-stencil", c.id === active && "text-brass")}>{String(i + 1).padStart(2, "0")}</span>
+                <span className={cn("font-stencil", c.id === active && "text-brass")}>
+                  {String(i + 1).padStart(2, "0")}
+                </span>
                 {/* Names need the margin of a very wide screen; anything narrower and they run into the text */}
                 <span className="sr-only max-w-28 2xl:not-sr-only">{c.title}</span>
               </a>

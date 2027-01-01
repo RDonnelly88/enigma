@@ -22,7 +22,14 @@ export type Artefact =
   | "ultra"
   | null;
 
-export type DayEvent = { id: string; time: number; lane: Lane; title: string; text: string; artefact: Artefact };
+export type DayEvent = {
+  id: string;
+  time: number;
+  lane: Lane;
+  title: string;
+  text: string;
+  artefact: Artefact;
+};
 
 const at = (h: number, m = 0) => h * 60 + m;
 

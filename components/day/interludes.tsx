@@ -1,5 +1,16 @@
 import { Plate, Waves } from "@/components/art/plate";
-import { Bomber, BomberSide, Bowser, DispatchRider, Fighter, ListeningHut, Mast, Merchant, Seated, Standing } from "@/components/art/silhouettes";
+import {
+  Bomber,
+  BomberSide,
+  Bowser,
+  DispatchRider,
+  Fighter,
+  ListeningHut,
+  Mast,
+  Merchant,
+  Seated,
+  Standing,
+} from "@/components/art/silhouettes";
 
 /** Clamped to 0..1. */
 const unit = (v: number) => Math.min(1, Math.max(0, v));
@@ -11,9 +22,12 @@ const mix = (a: Point, b: Point, t: number): Point => [lerp(a[0], b[0], t), lerp
 /** A point on a cubic Bézier curve. */
 function bezier(p0: Point, p1: Point, p2: Point, p3: Point, t: number): Point {
   const u = 1 - t;
-  return [0, 1].map((i) => u * u * u * p0[i] + 3 * u * u * t * p1[i] + 3 * u * t * t * p2[i] + t * t * t * p3[i]) as Point;
+  return [0, 1].map(
+    (i) => u * u * u * p0[i] + 3 * u * u * t * p1[i] + 3 * u * t * t * p2[i] + t * t * t * p3[i],
+  ) as Point;
 }
-const heading = (from: Point, to: Point) => (Math.atan2(to[1] - from[1], to[0] - from[0]) * 180) / Math.PI;
+const heading = (from: Point, to: Point) =>
+  (Math.atan2(to[1] - from[1], to[0] - from[0]) * 180) / Math.PI;
 
 /** The Channel as a wartime chart draws it: England above, France below, the sea hatched between. */
 function Channel({ children }: { children: React.ReactNode }) {
@@ -31,10 +45,18 @@ function Channel({ children }: { children: React.ReactNode }) {
         className="fill-brass-soft stroke-room-ink/40"
         strokeWidth={1.5}
       />
-      <text x={24} y={30} className="fill-room-ink/60 font-stencil text-[15px] font-bold tracking-[0.4em]">
+      <text
+        x={24}
+        y={30}
+        className="fill-room-ink/60 font-stencil text-[15px] font-bold tracking-[0.4em]"
+      >
         ENGLAND
       </text>
-      <text x={24} y={246} className="fill-room-ink/60 font-stencil text-[15px] font-bold tracking-[0.4em]">
+      <text
+        x={24}
+        y={246}
+        className="fill-room-ink/60 font-stencil text-[15px] font-bold tracking-[0.4em]"
+      >
         FRANCE
       </text>
       {children}
@@ -51,12 +73,34 @@ function MorseAcross({ p }: { p: number }) {
   // A train of dots and dashes strung along the radio path, travelling as the clock runs
   const symbols = ".-- . - - . .-.".replace(/ /g, "").split("");
   return (
-    <Plate viewBox="0 0 600 260" figure="06:00" caption="The report goes out in Morse. At RAF Chicksands an operator in headphones takes it down, letter by letter.">
+    <Plate
+      viewBox="0 0 600 260"
+      figure="06:00"
+      caption="The report goes out in Morse. At RAF Chicksands an operator in headphones takes it down, letter by letter."
+    >
       <Channel>
-        <path d={`M${from} C${c1} ${c2} ${to}`} fill="none" className="stroke-room-ink/25" strokeDasharray="3 5" />
+        <path
+          d={`M${from} C${c1} ${c2} ${to}`}
+          fill="none"
+          className="stroke-room-ink/25"
+          strokeDasharray="3 5"
+        />
         <Mast transform={`translate(${from[0]} ${from[1] + 26}) scale(0.7)`} />
-        <circle cx={from[0]} cy={from[1] - 18} r={16} className="art-pulse fill-none stroke-cable" strokeWidth={2} />
-        <circle cx={from[0]} cy={from[1] - 18} r={16} className="art-pulse fill-none stroke-cable" strokeWidth={2} style={{ animationDelay: "1.2s" }} />
+        <circle
+          cx={from[0]}
+          cy={from[1] - 18}
+          r={16}
+          className="art-pulse fill-none stroke-cable"
+          strokeWidth={2}
+        />
+        <circle
+          cx={from[0]}
+          cy={from[1] - 18}
+          r={16}
+          className="art-pulse fill-none stroke-cable"
+          strokeWidth={2}
+          style={{ animationDelay: "1.2s" }}
+        />
         <ListeningHut transform={`translate(${to[0]} ${to[1] + 20}) scale(0.9)`} />
         {symbols.map((s, i) => {
           const t = p * 1.15 - i * 0.05;
@@ -65,7 +109,16 @@ function MorseAcross({ p }: { p: number }) {
           return s === "." ? (
             <circle key={i} cx={x} cy={y} r={4} className="fill-cable" />
           ) : (
-            <rect key={i} x={x - 7} y={y - 3} width={14} height={6} rx={3} className="fill-cable" transform={`rotate(${heading(from, to)} ${x} ${y})`} />
+            <rect
+              key={i}
+              x={x - 7}
+              y={y - 3}
+              width={14}
+              height={6}
+              rx={3}
+              className="fill-cable"
+              transform={`rotate(${heading(from, to)} ${x} ${y})`}
+            />
           );
         })}
       </Channel>
@@ -86,7 +139,11 @@ function DispatchRun({ p }: { p: number }) {
   const [nx, ny] = bezier(...road, Math.min(1, t + 0.02));
   const tilt = (Math.atan2(ny - y, nx - x) * 180) / Math.PI;
   return (
-    <Plate viewBox="0 0 600 260" figure="06:01" caption="The forms go by motorcycle along the country roads to Bletchley Park; the most urgent go ahead by teleprinter.">
+    <Plate
+      viewBox="0 0 600 260"
+      figure="06:01"
+      caption="The forms go by motorcycle along the country roads to Bletchley Park; the most urgent go ahead by teleprinter."
+    >
       <rect x={0} y={0} width={600} height={260} className="fill-brass-soft" />
       {/* Fields either side of the road, ploughed in rows, with a few trees on the hedges */}
       {[
@@ -96,20 +153,50 @@ function DispatchRun({ p }: { p: number }) {
         [400, 186, 170, 56],
       ].map(([fx, fy, w, h], i) => (
         <g key={i}>
-          <rect x={fx} y={fy} width={w} height={h} className="fill-signal-in/10 stroke-room-ink/25" strokeDasharray="2 3" />
+          <rect
+            x={fx}
+            y={fy}
+            width={w}
+            height={h}
+            className="fill-signal-in/10 stroke-room-ink/25"
+            strokeDasharray="2 3"
+          />
           {Array.from({ length: Math.floor(h / 10) }, (_, r) => (
-            <line key={r} x1={fx + 6} x2={fx + w - 6} y1={fy + 8 + r * 10} y2={fy + 8 + r * 10} className="stroke-room-ink/10" />
+            <line
+              key={r}
+              x1={fx + 6}
+              x2={fx + w - 6}
+              y1={fy + 8 + r * 10}
+              y2={fy + 8 + r * 10}
+              className="stroke-room-ink/10"
+            />
           ))}
           <circle cx={fx + w} cy={fy} r={7} className="fill-room-ink/60" />
           <circle cx={fx} cy={fy + h} r={5} className="fill-room-ink/50" />
         </g>
       ))}
-      <path d={`M${road[0]} C${road[1]} ${road[2]} ${road[3]}`} fill="none" className="stroke-room-ink/70" strokeWidth={14} strokeLinecap="round" />
-      <path d={`M${road[0]} C${road[1]} ${road[2]} ${road[3]}`} fill="none" className="stroke-paper" strokeWidth={1.5} strokeDasharray="8 8" />
+      <path
+        d={`M${road[0]} C${road[1]} ${road[2]} ${road[3]}`}
+        fill="none"
+        className="stroke-room-ink/70"
+        strokeWidth={14}
+        strokeLinecap="round"
+      />
+      <path
+        d={`M${road[0]} C${road[1]} ${road[2]} ${road[3]}`}
+        fill="none"
+        className="stroke-paper"
+        strokeWidth={1.5}
+        strokeDasharray="8 8"
+      />
       <g transform={`translate(${road[0][0]} ${road[0][1] - 10})`}>
         <ListeningHut transform="scale(0.8)" />
       </g>
-      <text x={road[0][0] - 30} y={road[0][1] + 30} className="fill-room-ink font-stencil text-[13px] font-bold tracking-[0.2em]">
+      <text
+        x={road[0][0] - 30}
+        y={road[0][1] + 30}
+        className="fill-room-ink font-stencil text-[13px] font-bold tracking-[0.2em]"
+      >
         CHICKSANDS
       </text>
       {/* Bletchley Park: the mansion, its roofline as everyone remembers it */}
@@ -119,10 +206,17 @@ function DispatchRun({ p }: { p: number }) {
           <rect key={wx} x={wx} y={-16} width={6} height={8} className="fill-brass" />
         ))}
       </g>
-      <text x={road[3][0]} y={road[3][1] - 62} textAnchor="middle" className="fill-room-ink font-stencil text-[13px] font-bold tracking-[0.2em]">
+      <text
+        x={road[3][0]}
+        y={road[3][1] - 62}
+        textAnchor="middle"
+        className="fill-room-ink font-stencil text-[13px] font-bold tracking-[0.2em]"
+      >
         BLETCHLEY PARK
       </text>
-      <DispatchRider transform={`translate(${x - 20} ${y + 6}) rotate(${tilt * 0.6} 20 -10) scale(0.7)`} />
+      <DispatchRider
+        transform={`translate(${x - 20} ${y + 6}) rotate(${tilt * 0.6} 20 -10) scale(0.7)`}
+      />
     </Plate>
   );
 }
@@ -132,7 +226,11 @@ function HutToHut({ p }: { p: number }) {
   const t = along(p, 0.1, 0.8);
   const x = lerp(196, 384, t);
   return (
-    <Plate viewBox="0 0 600 200" figure="11:45" caption="From Hut 6 to Hut 3, decrypts were pushed on a tray through a small wooden tunnel between the two huts.">
+    <Plate
+      viewBox="0 0 600 200"
+      figure="11:45"
+      caption="From Hut 6 to Hut 3, decrypts were pushed on a tray through a small wooden tunnel between the two huts."
+    >
       <rect x={0} y={0} width={600} height={200} className="fill-brass-soft" />
       <rect x={0} y={160} width={600} height={40} className="fill-panel" />
       {[
@@ -144,7 +242,12 @@ function HutToHut({ p }: { p: number }) {
           {[16, 56, 96, 128].map((wx) => (
             <rect key={wx} x={wx} y={-52} width={16} height={18} className="fill-brass" />
           ))}
-          <text x={80} y={-14} textAnchor="middle" className="fill-paper font-stencil text-[16px] font-bold tracking-[0.3em]">
+          <text
+            x={80}
+            y={-14}
+            textAnchor="middle"
+            className="fill-paper font-stencil text-[16px] font-bold tracking-[0.3em]"
+          >
             {name}
           </text>
         </g>
@@ -176,18 +279,36 @@ function Interception({ p }: { p: number }) {
   const bombers = turned ? retreat : bombersAt;
   const climb = along(p, 0, 0.35);
   const meet = along(p, 0.65, 0.82);
-  const fightersAt = p < 0.65 ? mix(airfield, [convoy[0] - 10, convoy[1] - 30], climb) : mix([convoy[0] - 10, convoy[1] - 30], [bombersAt[0] - 30, bombersAt[1] - 20], meet);
+  const fightersAt =
+    p < 0.65
+      ? mix(airfield, [convoy[0] - 10, convoy[1] - 30], climb)
+      : mix([convoy[0] - 10, convoy[1] - 30], [bombersAt[0] - 30, bombersAt[1] - 20], meet);
   const fighting = p > 0.72 && p < 0.95;
   const bomberHeading = turned ? heading(bombersAt, [520, 250]) : heading(base, [350, 150]);
-  const fighterHeading = p < 0.65 ? heading(airfield, convoy) : heading([convoy[0], convoy[1]], bombersAt);
+  const fighterHeading =
+    p < 0.65 ? heading(airfield, convoy) : heading([convoy[0], convoy[1]], bombersAt);
   return (
-    <Plate viewBox="0 0 600 260" figure="16:00" caption="Warned by Ultra, the fighters are already over the convoy when the bombers arrive, and turn them back.">
+    <Plate
+      viewBox="0 0 600 260"
+      figure="16:00"
+      caption="Warned by Ultra, the fighters are already over the convoy when the bombers arrive, and turn them back."
+    >
       <Channel>
         {[0, 18, 36].map((dx, i) => (
-          <Merchant key={i} transform={`translate(${convoy[0] - 30 + dx} ${convoy[1] + (i % 2) * 10}) scale(0.16)`} />
+          <Merchant
+            key={i}
+            transform={`translate(${convoy[0] - 30 + dx} ${convoy[1] + (i % 2) * 10}) scale(0.16)`}
+          />
         ))}
         {/* An airfield on the English coast */}
-        <rect x={airfield[0] - 20} y={airfield[1] - 4} width={40} height={6} rx={2} className="fill-room-ink/50" />
+        <rect
+          x={airfield[0] - 20}
+          y={airfield[1] - 4}
+          width={40}
+          height={6}
+          rx={2}
+          className="fill-room-ink/50"
+        />
         <g transform={`translate(${bombers[0]} ${bombers[1]}) rotate(${bomberHeading})`}>
           {[
             [0, 0],
@@ -204,7 +325,11 @@ function Interception({ p }: { p: number }) {
               [-14, -12],
               [-14, 12],
             ].map(([fx, fy], i) => (
-              <Fighter key={i} className="text-signal-in" transform={`translate(${fx} ${fy}) rotate(${fighterHeading}) scale(0.42)`} />
+              <Fighter
+                key={i}
+                className="text-signal-in"
+                transform={`translate(${fx} ${fy}) rotate(${fighterHeading}) scale(0.42)`}
+              />
             ))}
           </g>
         </g>
@@ -225,7 +350,15 @@ function Interception({ p }: { p: number }) {
 }
 
 /** The airfield in France: a hangar, a windsock and a line of parked bombers, for the German side of the day. */
-function Airfield({ children, sky, sun }: { children?: React.ReactNode; sky: string; sun?: { x: number; y: number } }) {
+function Airfield({
+  children,
+  sky,
+  sun,
+}: {
+  children?: React.ReactNode;
+  sky: string;
+  sun?: { x: number; y: number };
+}) {
   return (
     <>
       <rect x={0} y={0} width={600} height={200} className={sky} />
@@ -246,7 +379,11 @@ function Airfield({ children, sky, sun }: { children?: React.ReactNode; sky: str
 function Dawn({ p }: { p: number }) {
   const sun = { x: 120 + p * 60, y: 200 - p * 120 };
   return (
-    <Plate viewBox="0 0 600 260" figure="05:30" caption="Dawn over the airfield in France. The weather observer reads his instruments: the morning’s report starts here.">
+    <Plate
+      viewBox="0 0 600 260"
+      figure="05:30"
+      caption="Dawn over the airfield in France. The weather observer reads his instruments: the morning’s report starts here."
+    >
       <rect x={0} y={0} width={600} height={200} className="fill-case" />
       <rect x={0} y={0} width={600} height={200} className="fill-brass-soft" opacity={p} />
       <Airfield sky="fill-none" sun={sun}>
@@ -255,7 +392,10 @@ function Dawn({ p }: { p: number }) {
         {/* The Stevenson screen and the observer walking out to it */}
         <rect x={350} y={170} width={22} height={18} className="fill-paper stroke-room-ink" />
         <rect x={360} y={188} width={2} height={8} className="fill-room-ink" />
-        <Standing transform={`translate(${lerp(425, 384, along(p, 0.3, 0.8))} 196) scale(0.55)`} cap />
+        <Standing
+          transform={`translate(${lerp(425, 384, along(p, 0.3, 0.8))} 196) scale(0.55)`}
+          cap
+        />
       </Airfield>
     </Plate>
   );
@@ -265,29 +405,56 @@ function Dawn({ p }: { p: number }) {
 function CribRoom({ p }: { p: number }) {
   const slips = 6;
   return (
-    <Plate viewBox="0 0 600 220" figure="07:00" caption="In Hut 6 the night’s messages are sorted by network, and the crib room hunts for one that opens the way it always does.">
+    <Plate
+      viewBox="0 0 600 220"
+      figure="07:00"
+      caption="In Hut 6 the night’s messages are sorted by network, and the crib room hunts for one that opens the way it always does."
+    >
       <rect x={0} y={0} width={600} height={220} className="fill-brass-soft" />
       <rect x={0} y={190} width={600} height={30} className="fill-panel" />
       {/* Blackout blinds and a lamp over the table */}
       {[60, 240, 420].map((x) => (
         <rect key={x} x={x} y={30} width={110} height={60} className="fill-case" />
       ))}
-      <path d="M300 0 L300 40 M280 56 L300 40 L320 56 Z" className="fill-room-ink stroke-room-ink" strokeWidth={2} />
+      <path
+        d="M300 0 L300 40 M280 56 L300 40 L320 56 Z"
+        className="fill-room-ink stroke-room-ink"
+        strokeWidth={2}
+      />
       <path d="M260 56 L340 56 L380 150 L220 150 Z" className="fill-lamp-on/15" />
       <rect x={80} y={160} width={440} height={6} className="fill-room-ink" />
       <rect x={100} y={166} width={6} height={24} className="fill-room-ink" />
       <rect x={494} y={166} width={6} height={24} className="fill-room-ink" />
       {[120, 230, 340, 450].map((x, i) => (
-        <Seated key={x} transform={`translate(${x} 190) scale(0.85)`} className={i === 3 ? "text-brass" : "text-room-ink"} />
+        <Seated
+          key={x}
+          transform={`translate(${x} 190) scale(0.85)`}
+          className={i === 3 ? "text-brass" : "text-room-ink"}
+        />
       ))}
       {/* Message slips passed along the table, from one desk to the next */}
       {Array.from({ length: slips }, (_, i) => {
         const t = unit(p * 1.4 - i * 0.12);
         const x = lerp(110, 470, t);
-        return <rect key={i} x={x} y={150 - (i % 2) * 4} width={22} height={10} className="fill-paper stroke-room-ink/40" transform={`rotate(${(i % 3) - 1} ${x} 150)`} />;
+        return (
+          <rect
+            key={i}
+            x={x}
+            y={150 - (i % 2) * 4}
+            width={22}
+            height={10}
+            className="fill-paper stroke-room-ink/40"
+            transform={`rotate(${(i % 3) - 1} ${x} 150)`}
+          />
+        );
       })}
       {p > 0.75 && (
-        <text x={470} y={124} textAnchor="middle" className="fill-cable font-stencil text-[13px] font-bold tracking-[0.2em]">
+        <text
+          x={470}
+          y={124}
+          textAnchor="middle"
+          className="fill-cable font-stencil text-[13px] font-bold tracking-[0.2em]"
+        >
           WETTER…
         </text>
       )}
@@ -301,7 +468,11 @@ function MenuToBombe({ p }: { p: number }) {
   const x = lerp(170, 420, walk);
   const cables = Math.round(along(p, 0.6, 1) * 5);
   return (
-    <Plate viewBox="0 0 600 220" figure="09:30" caption="The menu goes across to the Bombe hut. The Wrens plug it up at the back of the machine, a cable for every link, and start the run.">
+    <Plate
+      viewBox="0 0 600 220"
+      figure="09:30"
+      caption="The menu goes across to the Bombe hut. The Wrens plug it up at the back of the machine, a cable for every link, and start the run."
+    >
       <rect x={0} y={0} width={600} height={170} className="fill-brass-soft" />
       <rect x={0} y={168} width={600} height={52} className="fill-signal-in/15" />
       <path d="M0 196 Q300 176 600 196" className="fill-none stroke-paper" strokeWidth={10} />
@@ -312,7 +483,12 @@ function MenuToBombe({ p }: { p: number }) {
         <g key={name as string} transform={`translate(${hx} 170)`} className="fill-room-ink">
           <path d="M0 0 L0 -60 L70 -84 L140 -60 L140 0 Z" />
           <rect x={56} y={-30} width={26} height={30} className="fill-room-ink/60" />
-          <text x={70} y={-38} textAnchor="middle" className="fill-paper font-stencil text-[13px] font-bold tracking-[0.25em]">
+          <text
+            x={70}
+            y={-38}
+            textAnchor="middle"
+            className="fill-paper font-stencil text-[13px] font-bold tracking-[0.25em]"
+          >
             {name}
           </text>
         </g>
@@ -323,7 +499,12 @@ function MenuToBombe({ p }: { p: number }) {
       </g>
       {/* The plugged cables, filling in at the back of the Bombe */}
       {Array.from({ length: cables }, (_, i) => (
-        <path key={i} d={`M${454 + i * 14} 162 q7 -22 14 0`} className="fill-none stroke-cable" strokeWidth={3} />
+        <path
+          key={i}
+          d={`M${454 + i * 14} 162 q7 -22 14 0`}
+          className="fill-none stroke-cable"
+          strokeWidth={3}
+        />
       ))}
     </Plate>
   );
@@ -333,19 +514,33 @@ function MenuToBombe({ p }: { p: number }) {
 function Fuelling({ p }: { p: number }) {
   const bowser = lerp(-60, 210, along(p, 0, 0.5));
   return (
-    <Plate viewBox="0 0 600 260" figure="13:00" caption="At the airfield in France the bomber wing is fuelled and armed, waiting for the order that will send it out.">
+    <Plate
+      viewBox="0 0 600 260"
+      figure="13:00"
+      caption="At the airfield in France the bomber wing is fuelled and armed, waiting for the order that will send it out."
+    >
       <Airfield sky="fill-brass-soft" sun={{ x: 300, y: 50 }}>
         <BomberSide transform="translate(170 196)" />
         <BomberSide transform="translate(320 196) scale(0.8)" className="text-room-ink/80" />
         <Bowser transform={`translate(${bowser} 196) scale(0.9)`} />
-        {p > 0.5 && <path d={`M${bowser + 50} 182 Q${bowser + 80} 150 172 166`} className="fill-none stroke-room-ink" strokeWidth={2} />}
+        {p > 0.5 && (
+          <path
+            d={`M${bowser + 50} 182 Q${bowser + 80} 150 172 166`}
+            className="fill-none stroke-room-ink"
+            strokeWidth={2}
+          />
+        )}
         {/* Bombs on a trolley, wheeled in as the afternoon goes on */}
         <g transform={`translate(${lerp(-80, 120, along(p, 0.4, 0.9))} 196)`}>
           <rect x={0} y={-8} width={40} height={4} className="fill-room-ink" />
           <circle cx={6} cy={-2} r={3} className="fill-room-ink" />
           <circle cx={34} cy={-2} r={3} className="fill-room-ink" />
           {[4, 18].map((bx) => (
-            <path key={bx} d={`M${bx} -14 L${bx + 12} -14 Q${bx + 18} -11 ${bx + 12} -8 L${bx} -8 Z`} className="fill-room-ink" />
+            <path
+              key={bx}
+              d={`M${bx} -14 L${bx + 12} -14 Q${bx + 18} -11 ${bx + 12} -8 L${bx} -8 Z`}
+              className="fill-room-ink"
+            />
           ))}
         </g>
       </Airfield>
@@ -359,7 +554,11 @@ function Homecoming({ p }: { p: number }) {
   const x = lerp(-40, 250, t);
   const y = lerp(80, 196, t * t);
   return (
-    <Plate viewBox="0 0 600 260" figure="18:30" caption="The bombers come home at sunset. The unit blames the spotter plane seen over the convoy that morning. The secret holds.">
+    <Plate
+      viewBox="0 0 600 260"
+      figure="18:30"
+      caption="The bombers come home at sunset. The unit blames the spotter plane seen over the convoy that morning. The secret holds."
+    >
       <rect x={0} y={0} width={600} height={200} className="fill-brass-soft" />
       <rect x={0} y={0} width={600} height={200} className="fill-cable/20" opacity={p} />
       <Airfield sky="fill-none" sun={{ x: 470, y: 120 + p * 80 }}>
@@ -384,4 +583,3 @@ export const INTERLUDES: Record<string, { Scene: (props: { p: number }) => React
   broken: { Scene: HutToHut },
   ultra: { Scene: Interception },
 };
-

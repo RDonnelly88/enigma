@@ -1,4 +1,5 @@
 import type { VignetteId } from "@/lib/story/history";
+
 import { BombeCabinet, Destroyer, FieldEnigma, Merchant, PatrolPlane, UBoat } from "./silhouettes";
 
 /** A rotor seen face on: a toothed ring round a wired core. */
@@ -9,7 +10,15 @@ function Wheel({ x, y, r = 12 }: { x: number; y: number; r?: number }) {
       <circle r={r * 0.62} className="fill-brass" />
       <circle r={r * 0.22} className="fill-room-ink" />
       {Array.from({ length: 12 }, (_, i) => (
-        <rect key={i} x={-1} y={-r - 2} width={2} height={3} className="fill-room-ink" transform={`rotate(${i * 30})`} />
+        <rect
+          key={i}
+          x={-1}
+          y={-r - 2}
+          width={2}
+          height={3}
+          className="fill-room-ink"
+          transform={`rotate(${i * 30})`}
+        />
       ))}
     </g>
   );
@@ -57,7 +66,11 @@ const ART: Record<VignetteId, React.ReactNode> = {
           <circle cx={x + 3} cy={14} r={2.5} className="fill-room-ink" />
         </g>
       ))}
-      <path d="M30 16 Q40 50 70 16 M50 16 Q70 50 90 16" className="fill-none stroke-cable" strokeWidth={3} />
+      <path
+        d="M30 16 Q40 50 70 16 M50 16 Q70 50 90 16"
+        className="fill-none stroke-cable"
+        strokeWidth={3}
+      />
     </>
   ),
   rotors: (
@@ -77,9 +90,17 @@ const ART: Record<VignetteId, React.ReactNode> = {
   ),
   book: (
     <>
-      <path d="M60 14 Q44 8 28 12 L28 48 Q44 44 60 50 Q76 44 92 48 L92 12 Q76 8 60 14 Z" className="fill-paper stroke-room-ink/50" />
+      <path
+        d="M60 14 Q44 8 28 12 L28 48 Q44 44 60 50 Q76 44 92 48 L92 12 Q76 8 60 14 Z"
+        className="fill-paper stroke-room-ink/50"
+      />
       <line x1={60} x2={60} y1={14} y2={50} className="stroke-room-ink/50" />
-      <text x={44} y={34} textAnchor="middle" className="fill-cable font-stencil text-[8px] font-bold">
+      <text
+        x={44}
+        y={34}
+        textAnchor="middle"
+        className="fill-cable font-stencil text-[8px] font-bold"
+      >
         ULTRA
       </text>
     </>
@@ -104,7 +125,14 @@ const ART: Record<VignetteId, React.ReactNode> = {
         [0, 1, 2].map((c) => (
           <g key={`${r}${c}`}>
             <rect x={32 + c * 20} y={8 + r * 20} width={18} height={18} className="fill-room-ink" />
-            <rect x={38 + c * 20} y={15 + r * 20} width={6} height={3} rx={1} className="fill-brass" />
+            <rect
+              x={38 + c * 20}
+              y={15 + r * 20}
+              width={6}
+              height={3}
+              rx={1}
+              className="fill-brass"
+            />
           </g>
         )),
       )}
@@ -124,7 +152,11 @@ const ART: Record<VignetteId, React.ReactNode> = {
   forest: (
     <>
       {[24, 40, 56, 72, 88].map((x, i) => (
-        <path key={x} d={`M${x} ${10 + (i % 2) * 6} L${x + 10} 44 L${x - 10} 44 Z`} className="fill-room-ink" />
+        <path
+          key={x}
+          d={`M${x} ${10 + (i % 2) * 6} L${x + 10} 44 L${x - 10} 44 Z`}
+          className="fill-room-ink"
+        />
       ))}
       <rect x={52} y={38} width={20} height={10} className="fill-case-muted" />
     </>
@@ -150,7 +182,11 @@ const ART: Record<VignetteId, React.ReactNode> = {
     <>
       <rect x={34} y={8} width={52} height={32} rx={3} className="fill-room-ink" />
       <rect x={38} y={12} width={44} height={24} className="fill-signal-in/60" />
-      <path d="M44 30 L50 22 L56 26 L64 16 L76 20" className="fill-none stroke-paper" strokeWidth={1.5} />
+      <path
+        d="M44 30 L50 22 L56 26 L64 16 L76 20"
+        className="fill-none stroke-paper"
+        strokeWidth={1.5}
+      />
       <rect x={52} y={40} width={16} height={6} className="fill-room-ink" />
       <rect x={42} y={46} width={36} height={3} className="fill-room-ink" />
     </>
@@ -175,7 +211,11 @@ const ART: Record<VignetteId, React.ReactNode> = {
 /** The picture at the head of a timeline card. Decoration: the card's text says what it shows. */
 export function Vignette({ id }: { id: VignetteId }) {
   return (
-    <svg viewBox="0 0 120 56" className="-mx-1 mb-3 block h-14 w-auto rounded-sm bg-brass-soft" aria-hidden>
+    <svg
+      viewBox="0 0 120 56"
+      className="-mx-1 mb-3 block h-14 w-auto rounded-sm bg-brass-soft"
+      aria-hidden
+    >
       {ART[id]}
     </svg>
   );

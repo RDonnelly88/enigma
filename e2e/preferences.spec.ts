@@ -11,7 +11,9 @@ test("the theme toggle flips the room and remembers it", async ({ page }) => {
   expect(await page.evaluate(() => getComputedStyle(document.body).backgroundColor)).toBe(after);
 });
 
-test("in short swaps the long reading for summaries, and stays chosen across pages", async ({ page }) => {
+test("in short swaps the long reading for summaries, and stays chosen across pages", async ({
+  page,
+}) => {
   await page.goto("/");
   await page.waitForLoadState("networkidle");
   const summary = page.getByTestId("in-short").first();
@@ -40,7 +42,9 @@ test("the sound switch is remembered across pages and reloads", async ({ page })
   await expect(page.locator("html")).toHaveAttribute("data-sound", "on");
 });
 
-test("an intercept can be played in Morse, with the lamp for when the sound is off", async ({ page }) => {
+test("an intercept can be played in Morse, with the lamp for when the sound is off", async ({
+  page,
+}) => {
   await page.goto("/crib");
   await page.waitForLoadState("networkidle");
   const listen = page.getByRole("button", { name: "Listen to it in Morse" }).first();

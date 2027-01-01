@@ -1,6 +1,18 @@
 import { expect, test } from "@playwright/test";
 
-const PAGES = ["/", "/certificate", "/day", "/machine", "/machine?lesson=plug", "/machine?cipher=ABCDE", "/crib", "/atlantic", "/codebreaker", "/codebreaker?cipher=ABCDE", "/about"];
+const PAGES = [
+  "/",
+  "/certificate",
+  "/day",
+  "/machine",
+  "/machine?lesson=plug",
+  "/machine?cipher=ABCDE",
+  "/crib",
+  "/atlantic",
+  "/codebreaker",
+  "/codebreaker?cipher=ABCDE",
+  "/about",
+];
 
 for (const path of PAGES) {
   test(`${path} renders the same on the server and in the browser`, async ({ page }) => {
@@ -17,7 +29,9 @@ for (const path of PAGES) {
   test(`${path} never scrolls sideways`, async ({ page }) => {
     await page.goto(path);
     await page.waitForLoadState("networkidle");
-    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+    const overflow = await page.evaluate(
+      () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+    );
     expect(overflow).toBe(0);
   });
 }
@@ -27,7 +41,9 @@ test("the story never scrolls sideways on a small phone", async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 780 });
   await page.goto("/");
   await page.waitForLoadState("networkidle");
-  const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+  const overflow = await page.evaluate(
+    () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+  );
   expect(overflow).toBe(0);
 });
 
@@ -41,10 +57,25 @@ test("the chapter rail stays clear of the text on a laptop", async ({ page }) =>
 
 test("each page leads on to the next, and the last back to the machine", async ({ page }) => {
   await page.goto("/machine");
-  for (const next of ["Breaking Enigma", "A day in 1941", "The U-boat war", "By computer", "Test yourself"]) {
+  for (const next of [
+    "Breaking Enigma",
+    "A day in 1941",
+    "The U-boat war",
+    "By computer",
+    "Test yourself",
+  ]) {
     await page.getByRole("navigation", { name: "Next page" }).getByRole("link").click();
-    await expect(page.getByRole("link", { name: next, exact: true }).first()).toHaveAttribute("aria-current", "page");
+    await expect(page.getByRole("link", { name: next, exact: true }).first()).toHaveAttribute(
+      "aria-current",
+      "page",
+    );
   }
-  await page.getByRole("navigation", { name: "Next page" }).getByRole("link", { name: /Send a secret/ }).click();
-  await expect(page.locator('[data-lesson="share"] > button')).toHaveAttribute("aria-expanded", "true");
+  await page
+    .getByRole("navigation", { name: "Next page" })
+    .getByRole("link", { name: /Send a secret/ })
+    .click();
+  await expect(page.locator('[data-lesson="share"] > button')).toHaveAttribute(
+    "aria-expanded",
+    "true",
+  );
 });

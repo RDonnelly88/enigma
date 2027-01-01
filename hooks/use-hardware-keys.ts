@@ -9,7 +9,8 @@ import { useEffect } from "react";
 export function useHardwareKeys(onDown: (letter: string) => void, onUp: () => void) {
   useEffect(() => {
     const isField = (target: EventTarget | null) =>
-      target instanceof HTMLElement && (target.isContentEditable || ["INPUT", "SELECT", "TEXTAREA"].includes(target.tagName));
+      target instanceof HTMLElement &&
+      (target.isContentEditable || ["INPUT", "SELECT", "TEXTAREA"].includes(target.tagName));
     const letter = (e: KeyboardEvent) => (/^[a-z]$/i.test(e.key) ? e.key.toUpperCase() : null);
 
     const down = (e: KeyboardEvent) => {

@@ -18,7 +18,11 @@ export type Hunt = { bearing: number; range: number; closing: boolean };
 export function hunt(n: number): Hunt {
   let seed = (n * 7919 + 104729) % 2147483647;
   const next = () => (seed = (seed * 48271) % 2147483647) / 2147483647;
-  return { bearing: Math.floor(next() * 72) * 5, range: 700 + Math.round(next() * 18) * 100, closing: next() < 0.5 };
+  return {
+    bearing: Math.floor(next() * 72) * 5,
+    range: 700 + Math.round(next() * 18) * 100,
+    closing: next() < 0.5,
+  };
 }
 
 /** The difference between two bearings, either way round, 0 to 180. */
@@ -41,10 +45,23 @@ export function ping(h: Hunt, bearing: number): Echo | null {
 /** The U-boat between pings: closing or opening the range, and creeping round a little. */
 export function move(h: Hunt, n: number): Hunt {
   const drift = ((n * 37) % 3) - 1;
-  return { ...h, bearing: (h.bearing + drift * 2 + 360) % 360, range: Math.max(100, h.range + (h.closing ? -100 : 100)) };
+  return {
+    ...h,
+    bearing: (h.bearing + drift * 2 + 360) % 360,
+    range: Math.max(100, h.range + (h.closing ? -100 : 100)),
+  };
 }
 
-const POINTS = ["north", "north-east", "east", "south-east", "south", "south-west", "west", "north-west"];
+const POINTS = [
+  "north",
+  "north-east",
+  "east",
+  "south-east",
+  "south",
+  "south-west",
+  "west",
+  "north-west",
+];
 
 /** What Ultra could tell an escort: not where the U-boat is, only roughly which way to look. */
 export const sector = (bearing: number) => POINTS[Math.round(bearing / 45) % 8];

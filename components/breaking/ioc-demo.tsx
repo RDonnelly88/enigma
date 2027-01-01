@@ -1,11 +1,12 @@
 "use client";
 
 import { useState } from "react";
+
 import { Demo } from "@/components/ui/demo";
 import { Slider } from "@/components/ui/slider";
+import { cn } from "@/lib/cn";
 import { indexOfCoincidence } from "@/lib/codebreaker";
 import { partlyRight } from "@/lib/story/ioc";
-import { cn } from "@/lib/cn";
 
 const TEXT =
   "ANXDASXOBERKOMMANDOXDERXWEHRMACHTXDIEXUEBUNGXDERXDRITTENXDIVISIONXBEGINNTXAMXMONTAGXUMXSECHSXUHRXDIEXTRUPPENXSAMMELNXSICHXIMXRAUMXNOERDLICHXDERXSTADT";
@@ -27,8 +28,19 @@ export function IocDemo() {
 
   return (
     <Demo title="Index of coincidence" prompt="How much is right?">
-      <Slider label="Letters that are right" value={share} min={0} max={100} step={5} onChange={setShare} format={(v) => `${v}%`} />
-      <p className="mt-4 font-type text-sm leading-relaxed break-all" aria-label="The text with some letters scrambled">
+      <Slider
+        label="Letters that are right"
+        value={share}
+        min={0}
+        max={100}
+        step={5}
+        onChange={setShare}
+        format={(v) => `${v}%`}
+      />
+      <p
+        className="mt-4 font-type text-sm leading-relaxed break-all"
+        aria-label="The text with some letters scrambled"
+      >
         {text.split("").map((ch, i) => (
           <span key={i} className={cn(ch === TEXT[i] ? "text-room-ink" : "text-room-muted/50")}>
             {ch}
@@ -37,28 +49,40 @@ export function IocDemo() {
       </p>
       <div className="mt-6">
         <div className="flex items-baseline justify-between">
-          <span className="text-[11px] font-semibold tracking-widest text-room-muted uppercase">Index of coincidence</span>
+          <span className="text-[11px] font-semibold tracking-widest text-room-muted uppercase">
+            Index of coincidence
+          </span>
           <span className="font-sans text-2xl font-semibold tabular-nums" data-testid="ioc-value">
             {ioc.toFixed(4)}
           </span>
         </div>
         <div className="relative mt-2 h-2 rounded-full bg-panel-edge">
-          <div className="absolute inset-y-0 left-0 rounded-full bg-chart-accent transition-[width] motion-reduce:transition-none" style={{ width: at(ioc) }} />
+          <div
+            className="absolute inset-y-0 left-0 rounded-full bg-chart-accent transition-[width] motion-reduce:transition-none"
+            style={{ width: at(ioc) }}
+          />
           {[
             { v: RANDOM, label: "random letters" },
             { v: GERMAN, label: "German" },
           ].map((m) => (
-            <div key={m.label} className="absolute -top-1 h-4 w-px bg-room-ink/60" style={{ left: at(m.v) }}>
-              <span className="absolute top-4 -translate-x-1/2 text-[10px] whitespace-nowrap text-room-muted">{m.label}</span>
+            <div
+              key={m.label}
+              className="absolute -top-1 h-4 w-px bg-room-ink/60"
+              style={{ left: at(m.v) }}
+            >
+              <span className="absolute top-4 -translate-x-1/2 text-[10px] whitespace-nowrap text-room-muted">
+                {m.label}
+              </span>
             </div>
           ))}
         </div>
       </div>
       <p className="mt-10 max-w-2xl font-serif text-[1.05rem] leading-relaxed text-room-ink/90">
-        Try a rotor setting with no plugboard, and the letters that happen to pass unplugged come out right. Even a third of
-        the text being right lifts the score above random. Score all 27 million settings this way and the true one is
-        usually among the best few hundred. With ten cables, though, only six letters pass unplugged, the lift all but
-        vanishes, and the true setting drowns among the lucky wrong ones.
+        Try a rotor setting with no plugboard, and the letters that happen to pass unplugged come
+        out right. Even a third of the text being right lifts the score above random. Score all 27
+        million settings this way and the true one is usually among the best few hundred. With ten
+        cables, though, only six letters pass unplugged, the lift all but vanishes, and the true
+        setting drowns among the lucky wrong ones.
       </p>
     </Demo>
   );

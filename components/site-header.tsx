@@ -1,13 +1,14 @@
 "use client";
 
-import { useEffect, useRef } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useEffect, useRef } from "react";
+
+import { GlossaryButton } from "@/components/glossary/glossary";
+import { SoundToggle } from "@/components/sound-toggle";
+import { ThemeToggle } from "@/components/theme-toggle";
 import { cn } from "@/lib/cn";
 import { PAGES } from "@/lib/pages";
-import { ThemeToggle } from "@/components/theme-toggle";
-import { SoundToggle } from "@/components/sound-toggle";
-import { GlossaryButton } from "@/components/glossary/glossary";
 
 export function SiteHeader() {
   const path = usePathname();
@@ -33,7 +34,7 @@ export function SiteHeader() {
         <nav
           ref={nav}
           aria-label="Main"
-          className="rail ml-auto flex min-w-0 gap-1 overflow-x-auto pr-6 [mask-image:linear-gradient(to_right,black_85%,transparent)] md:pr-0 md:[mask-image:none]"
+          className="rail ml-auto flex min-w-0 gap-1 overflow-x-auto [mask-image:linear-gradient(to_right,black_85%,transparent)] pr-6 md:[mask-image:none] md:pr-0"
         >
           {PAGES.map((link) => {
             const here = link.href === "/" ? path === "/" : path.startsWith(link.href);
@@ -44,7 +45,9 @@ export function SiteHeader() {
                 aria-current={here ? "page" : undefined}
                 className={cn(
                   "shrink-0 rounded-full px-3 py-1.5 text-xs font-semibold tracking-wide whitespace-nowrap transition-colors",
-                  here ? "bg-room-ink text-room" : "text-room-muted hover:bg-panel hover:text-room-ink",
+                  here
+                    ? "bg-room-ink text-room"
+                    : "text-room-muted hover:bg-panel hover:text-room-ink",
                 )}
               >
                 {link.label}

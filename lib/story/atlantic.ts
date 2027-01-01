@@ -71,7 +71,14 @@ export const THREE_ROTOR: Settings = {
 };
 
 /** The same key on an M4, with its fourth wheel standing at `fourth`. */
-export const fourRotor = (fourth: number): Settings => ({ ...THREE_ROTOR, model: "M4", reflector: "B Thin", greek: "Beta", greekRing: 0, greekPosition: fourth });
+export const fourRotor = (fourth: number): Settings => ({
+  ...THREE_ROTOR,
+  model: "M4",
+  reflector: "B Thin",
+  greek: "Beta",
+  greekRing: 0,
+  greekPosition: fourth,
+});
 
 /** A U-boat weather report, the kind of message that gave Hut 8 its cribs. */
 export const WEATHER_REPORT = "WETTERBERICHTQUADRATAJDREIVIERLUFTDRUCKFALLEND";
@@ -91,7 +98,10 @@ export const ROUTES = ["north", "centre", "south"] as const;
 export type Route = (typeof ROUTES)[number];
 
 /** What the Admiralty could know in each year, and what a convoy faced. */
-export const YEARS: Record<Year, { ultra: boolean; packs: number; escorts: boolean; says: string }> = {
+export const YEARS: Record<
+  Year,
+  { ultra: boolean; packs: number; escorts: boolean; says: string }
+> = {
   1941: {
     ultra: true,
     packs: 1,
@@ -117,7 +127,10 @@ export function packsFor(year: Year, convoy: number): Route[] {
   let seed = (year * 7919 + convoy * 104729) % 2147483647;
   const next = () => (seed = (seed * 48271) % 2147483647) / 2147483647;
   const left = [...ROUTES];
-  return Array.from({ length: YEARS[year].packs }, () => left.splice(Math.floor(next() * left.length), 1)[0]);
+  return Array.from(
+    { length: YEARS[year].packs },
+    () => left.splice(Math.floor(next() * left.length), 1)[0],
+  );
 }
 
 export type Outcome = "clear" | "lost" | "fought-off";

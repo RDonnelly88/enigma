@@ -1,5 +1,5 @@
-import { ALPHABET, press, step, type Settings } from "../enigma";
 import type { Link } from "../crib";
+import { ALPHABET, press, step, type Settings } from "../enigma";
 
 /**
  * Turing's test, the heart of the Bombe. A crib pairs each plain letter with
@@ -48,7 +48,11 @@ export function findLoop(links: Link[]): Link[] | null {
 export type Chain = { letter: string; plug: string }[];
 
 /** Carries a guessed plug for the loop's first letter all the way round. */
-export function followLoop(settings: Settings, loop: Link[], guess: number): { chain: Chain; consistent: boolean } {
+export function followLoop(
+  settings: Settings,
+  loop: Link[],
+  guess: number,
+): { chain: Chain; consistent: boolean } {
   const chain: Chain = [{ letter: loop[0].a, plug: ALPHABET[guess] }];
   let plug = guess;
   for (const link of loop) {
@@ -63,7 +67,9 @@ export function survivors(settings: Settings, loop: Link[]) {
   return ALPHABET.split("").filter((_, g) => followLoop(settings, loop, g).consistent);
 }
 
-export type Check = { pairs: string[]; clash: null } | { pairs: string[]; clash: { letter: string; plugs: [string, string] } };
+export type Check =
+  | { pairs: string[]; clash: null }
+  | { pairs: string[]; clash: { letter: string; plugs: [string, string] } };
 
 /**
  * What the checking machine did with a stop: take the guessed plug for one
@@ -78,11 +84,17 @@ export function checkStop(settings: Settings, links: Link[], letter: string, gue
   const set = (x: string, y: string): { letter: string; plugs: [string, string] } | null => {
     // A plug works both ways, so fixing one end fixes the other; both ends are checked before either is set,
     // so the plugs found stay a plugboard that could exist
-    for (const [p, q] of [[x, y], [y, x]]) {
+    for (const [p, q] of [
+      [x, y],
+      [y, x],
+    ]) {
       const had = plug.get(p);
       if (had && had !== q) return { letter: p, plugs: [had, q] };
     }
-    for (const [p, q] of [[x, y], [y, x]]) {
+    for (const [p, q] of [
+      [x, y],
+      [y, x],
+    ]) {
       if (!plug.has(p)) {
         plug.set(p, q);
         queue.push(p);
@@ -101,6 +113,8 @@ export function checkStop(settings: Settings, links: Link[], letter: string, gue
       if (clash) break;
     }
   }
-  const pairs = [...new Set([...plug].filter(([p, q]) => p !== q).map(([p, q]) => [p, q].sort().join("")))].sort();
+  const pairs = [
+    ...new Set([...plug].filter(([p, q]) => p !== q).map(([p, q]) => [p, q].sort().join(""))),
+  ].sort();
   return clash ? { pairs, clash } : { pairs, clash: null };
 }

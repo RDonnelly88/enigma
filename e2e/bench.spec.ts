@@ -4,7 +4,8 @@ const open = async (page: import("@playwright/test").Page, path = "/machine") =>
   await page.goto(path);
   await page.waitForLoadState("networkidle");
 };
-const tab = (page: import("@playwright/test").Page, name: string) => page.getByRole("tab", { name: new RegExp(`^${name}`) }).click();
+const tab = (page: import("@playwright/test").Page, name: string) =>
+  page.getByRole("tab", { name: new RegExp(`^${name}`) }).click();
 const typeAll = async (page: import("@playwright/test").Page, text: string) => {
   await page.getByLabel("Type or paste a message").fill(text);
   await page.getByRole("button", { name: "Type it" }).click();
@@ -35,7 +36,9 @@ test("the story links into the machine's lessons", async ({ page }) => {
   await open(page, "/");
   await page.getByRole("link", { name: "Catch the double step on the machine" }).click();
   await expect(page).toHaveURL(/lesson=double-step/);
-  await expect(page.locator('[data-lesson="double-step"]').getByText("With the rotors set to A D U")).toBeVisible();
+  await expect(
+    page.locator('[data-lesson="double-step"]').getByText("With the rotors set to A D U"),
+  ).toBeVisible();
 });
 
 test("a message can be transmitted in Morse", async ({ page }) => {
@@ -51,7 +54,10 @@ test("a message can be transmitted in Morse", async ({ page }) => {
   await expect(page.locator('[data-lesson="transmit"]').getByTestId("lesson-learnt")).toBeVisible();
 });
 
-test("a secret travels by link and key card, and reads back at the other end", async ({ page, context }) => {
+test("a secret travels by link and key card, and reads back at the other end", async ({
+  page,
+  context,
+}) => {
   await open(page);
   await tab(page, "Messages");
   await page.getByRole("button", { name: "Pick a secret key" }).click();
@@ -74,7 +80,8 @@ test("a secret travels by link and key card, and reads back at the other end", a
   // Copied off the card a line at a time, the way the operator at the other end did
   const card = friend.getByRole("form", { name: "Key card" });
   await card.getByLabel("Reflector").selectOption(reflector);
-  for (const [i, slot] of ["left", "middle", "right"].entries()) await card.getByLabel(`Rotor ${slot}`).selectOption(rotors.split(" ")[i]);
+  for (const [i, slot] of ["left", "middle", "right"].entries())
+    await card.getByLabel(`Rotor ${slot}`).selectOption(rotors.split(" ")[i]);
   await card.getByLabel("Rings").fill(rings);
   await card.getByLabel("Start").fill(start);
   await card.getByLabel("Cables").fill("AB AC");
@@ -91,13 +98,18 @@ test("a secret travels by link and key card, and reads back at the other end", a
   await expect(friend.getByTestId("tape-output")).toHaveText("");
 });
 
-test("a key put in the link sets the machine itself, and says what that gives away", async ({ page, context }) => {
+test("a key put in the link sets the machine itself, and says what that gives away", async ({
+  page,
+  context,
+}) => {
   await open(page);
   await typeAll(page, "HELLO");
   await tab(page, "Messages");
   const plain = await page.getByLabel("Link to send").inputValue();
   await page.getByLabel(/Put the key in the link too/).check();
-  await expect(page.getByText("anyone who gets hold of the link can read the message")).toBeVisible();
+  await expect(
+    page.getByText("anyone who gets hold of the link can read the message"),
+  ).toBeVisible();
   const link = await page.getByLabel("Link to send").inputValue();
   expect(plain).not.toContain("k=");
   expect(link).toContain("k=");
@@ -123,7 +135,9 @@ test("a secret without its key can be taken to the codebreaker", async ({ page }
   await page.getByRole("link", { name: "Try to break it" }).click();
   await expect(page).toHaveURL(/codebreaker\?cipher=/);
   await page.waitForLoadState("networkidle");
-  await expect(page.getByRole("textbox", { name: /Ciphertext/ })).toHaveValue("QWERTYUIOPASDFGHJKLZXCVBNM");
+  await expect(page.getByRole("textbox", { name: /Ciphertext/ })).toHaveValue(
+    "QWERTYUIOPASDFGHJKLZXCVBNM",
+  );
 });
 
 test("on a phone, the lesson to do sits above the machine", async ({ page }, { project }) => {
@@ -137,7 +151,9 @@ test("on a phone, the lesson to do sits above the machine", async ({ page }, { p
   await expect(page.getByTestId("lesson-learnt")).toBeInViewport();
 });
 
-test("the machine resets to the default settings, and the lessons can start over", async ({ page }) => {
+test("the machine resets to the default settings, and the lessons can start over", async ({
+  page,
+}) => {
   await page.goto("/machine");
   await page.waitForLoadState("networkidle");
   await page.getByRole("button", { name: "Plug A" }).click();
@@ -156,14 +172,23 @@ test("the machine resets to the default settings, and the lessons can start over
   await expect(page.getByTestId("lesson-progress")).toHaveText(/^0 of/);
 });
 
-test("a whole message types itself in key by key, and can be finished at once", async ({ page }) => {
+test("a whole message types itself in key by key, and can be finished at once", async ({
+  page,
+}) => {
   // The rest of the run forces reduced motion, which types it all in one go
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await open(page);
   await typeAll(page, "THE WEATHER TODAY IS FINE");
   await expect(page.getByText(/Typing it in… \d+ letters to go/)).toBeVisible();
-  await expect.poll(async () => ((await page.getByTestId("tape-input").textContent()) ?? "").replace(/\s/g, "").length).toBeGreaterThan(1);
-  expect(((await page.getByTestId("tape-input").textContent()) ?? "").replace(/\s/g, "").length).toBeLessThan(21);
+  await expect
+    .poll(
+      async () =>
+        ((await page.getByTestId("tape-input").textContent()) ?? "").replace(/\s/g, "").length,
+    )
+    .toBeGreaterThan(1);
+  expect(
+    ((await page.getByTestId("tape-input").textContent()) ?? "").replace(/\s/g, "").length,
+  ).toBeLessThan(21);
   await page.getByRole("button", { name: "Finish now" }).click();
   await expect(page.getByTestId("tape-input")).toHaveText("THEXW EATHE RXTOD AYXIS XFINE");
   await expect(page.getByLabel("Type or paste a message")).toBeVisible();

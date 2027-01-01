@@ -29,7 +29,9 @@ test("the Bombe scan stops at the right place", async ({ page }) => {
   await drum.press("Home");
   let found = false;
   for (let i = 0; i < 26 && !found; i++) {
-    found = ((await bombe.getByTestId("bombe-at").textContent()) ?? "").includes("This is the stop that reads");
+    found = ((await bombe.getByTestId("bombe-at").textContent()) ?? "").includes(
+      "This is the stop that reads",
+    );
     if (!found) await drum.press("ArrowRight");
   }
   expect(found).toBe(true);
@@ -44,7 +46,9 @@ test("playing the day moves the clock", async ({ page }) => {
 test("scrolling down the page runs the clock and opens the events", async ({ page }) => {
   const clockAt = async () => (await page.getByTestId("day-clock").textContent()) ?? "";
   await expect(page.getByTestId("day-clock")).toHaveText("00:00");
-  const cribTop = await page.locator('[data-event="crib"]').evaluate((el) => el.getBoundingClientRect().top + window.scrollY);
+  const cribTop = await page
+    .locator('[data-event="crib"]')
+    .evaluate((el) => el.getBoundingClientRect().top + window.scrollY);
   await page.evaluate((y) => window.scrollTo(0, y - window.innerHeight * 0.55 + 4), cribTop);
   await expect(page.locator('[data-event="crib"]')).toHaveAttribute("data-reached", "true");
   await expect(page.locator('[data-event="menu"]')).not.toHaveAttribute("data-reached");
@@ -65,7 +69,12 @@ test("the paperwork of the moment just reached types itself out", async ({ page 
   await next.click();
   await expect(page.getByTestId("day-clock")).toHaveText("11:20");
   const decrypt = page.getByTestId("day-decrypt");
-  await expect.poll(async () => (await decrypt.evaluate((el) => el.querySelector(".invisible")?.textContent ?? "")).length).toBeGreaterThan(0);
+  await expect
+    .poll(
+      async () =>
+        (await decrypt.evaluate((el) => el.querySelector(".invisible")?.textContent ?? "")).length,
+    )
+    .toBeGreaterThan(0);
   await expect(decrypt.locator(".invisible")).toHaveCount(0, { timeout: 10_000 });
   await expect(decrypt).toContainText("WETTERVORHERSAGE FUER DEN KANAL");
 });

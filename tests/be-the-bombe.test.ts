@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+
 import { ANSWER, POSITIONS, follow, spread } from "@/lib/story/be-the-bombe";
 
 const guesses = Array.from({ length: 26 }, (_, g) => g);
