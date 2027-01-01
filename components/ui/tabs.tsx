@@ -1,6 +1,7 @@
 "use client";
 
 import { useId, useRef } from "react";
+
 import { cn } from "@/lib/cn";
 
 type Tab<T extends string> = { value: T; label: string; badge?: string };
@@ -31,7 +32,11 @@ export function Tabs<T extends string>({
   };
   return (
     <div>
-      <div role="tablist" aria-label={label} className="rail flex gap-1 overflow-x-auto rounded-full border border-panel-edge bg-room p-1">
+      <div
+        role="tablist"
+        aria-label={label}
+        className="rail flex gap-1 overflow-x-auto rounded-full border border-panel-edge bg-room p-1"
+      >
         {tabs.map((t, i) => (
           <button
             key={t.value}
@@ -57,7 +62,16 @@ export function Tabs<T extends string>({
             )}
           >
             {t.label}
-            {t.badge && <span className={cn("rounded-full px-1.5 text-[10px] tabular-nums", t.value === value ? "bg-brass-ink/15" : "bg-panel-edge")}>{t.badge}</span>}
+            {t.badge && (
+              <span
+                className={cn(
+                  "rounded-full px-1.5 text-[10px] tabular-nums",
+                  t.value === value ? "bg-brass-ink/15" : "bg-panel-edge",
+                )}
+              >
+                {t.badge}
+              </span>
+            )}
           </button>
         ))}
       </div>

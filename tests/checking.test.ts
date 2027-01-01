@@ -1,7 +1,17 @@
 import { describe, expect, it } from "vitest";
+
 import { PRACTICE_PLAINTEXT } from "@/lib/messages";
-import { DISCOVERY, FIRST_PAIR, FROM_STOP, LOOP, SCAN, TRUE_RIGHT, partialRead, testStop } from "@/lib/story/checking";
 import { PRACTICE_KEY } from "@/lib/messages";
+import {
+  DISCOVERY,
+  FIRST_PAIR,
+  FROM_STOP,
+  LOOP,
+  SCAN,
+  TRUE_RIGHT,
+  partialRead,
+  testStop,
+} from "@/lib/story/checking";
 
 describe("from Bombe stop to German", () => {
   it("stops at the true setting with the true pair among the survivors", () => {
@@ -16,7 +26,8 @@ describe("from Bombe stop to German", () => {
     const reads = DISCOVERY.map((_, n) => partialRead(DISCOVERY.slice(0, n + 1)));
     expect(reads[0].correct).toBeGreaterThan(partialRead([]).correct);
     expect(reads.at(-1)!.text).toBe(PRACTICE_PLAINTEXT);
-    for (let i = 1; i < reads.length; i++) expect(reads[i].correct).toBeGreaterThanOrEqual(reads[i - 1].correct);
+    for (let i = 1; i < reads.length; i++)
+      expect(reads[i].correct).toBeGreaterThanOrEqual(reads[i - 1].correct);
   });
 
   it("turns out gibberish at a false stop", () => {
@@ -26,7 +37,8 @@ describe("from Bombe stop to German", () => {
   });
 
   it("throws out every false stop on test, and the true one hands over real plugs", () => {
-    for (const s of SCAN.filter((s) => s.stops.length > 0)) expect(testStop(s.right).holds).toBe(s.right === TRUE_RIGHT);
+    for (const s of SCAN.filter((s) => s.stops.length > 0))
+      expect(testStop(s.right).holds).toBe(s.right === TRUE_RIGHT);
     expect(FROM_STOP.length).toBeGreaterThan(1);
     for (const pair of FROM_STOP) expect(PRACTICE_KEY.plugboard).toContain(pair);
     expect(partialRead(FROM_STOP).correct / partialRead([]).total).toBeGreaterThan(0.5);

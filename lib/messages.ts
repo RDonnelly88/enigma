@@ -101,7 +101,8 @@ export const CODEBREAKER_PRACTICE: Practice[] = [
   {
     id: "six-cables",
     title: "Six cables, 1930s",
-    story: "An army report from the years when the plugboard carried six cables. Long enough, and plugged lightly enough, for statistics alone.",
+    story:
+      "An army report from the years when the plugboard carried six cables. Long enough, and plugged lightly enough, for statistics alone.",
     language: "german",
     ciphertext: encipher(
       SIX_CABLE_KEY,
@@ -111,7 +112,8 @@ export const CODEBREAKER_PRACTICE: Practice[] = [
   {
     id: "ten-cables",
     title: "Ten cables, 1940",
-    story: "The same kind of message after the army went to ten cables. Only six letters now pass the plugboard untouched. Try it, and see why Bletchley needed cribs.",
+    story:
+      "The same kind of message after the army went to ten cables. Only six letters now pass the plugboard untouched. Try it, and see why Bletchley needed cribs.",
     language: "german",
     ciphertext: encipher(
       {
@@ -127,7 +129,8 @@ export const CODEBREAKER_PRACTICE: Practice[] = [
   {
     id: "english",
     title: "Your own message, in English",
-    story: "Five cables and plain English. The codebreaker scores English letter pairs instead of German ones.",
+    story:
+      "Five cables and plain English. The codebreaker scores English letter pairs instead of German ones.",
     language: "english",
     ciphertext: encipher(
       {

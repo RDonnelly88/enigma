@@ -1,7 +1,7 @@
 "use client";
 
-import type { Step } from "@/lib/explain";
 import { cn } from "@/lib/cn";
+import type { Step } from "@/lib/explain";
 
 type Props = {
   steps: Step[];
@@ -28,11 +28,18 @@ export function Walkthrough({ steps, selected, onSelect }: Props) {
               )}
             >
               <span className="flex items-baseline gap-2">
-                <span className="w-5 shrink-0 text-right font-stencil text-xs text-case-muted tabular-nums">{i + 1}</span>
+                <span className="w-5 shrink-0 text-right font-stencil text-xs text-case-muted tabular-nums">
+                  {i + 1}
+                </span>
                 <span className="font-semibold text-case-ink">{step.title}</span>
               </span>
               {/* On a phone the steps would run to several screens, so only the chosen one opens there */}
-              <span className={cn("mt-1 pl-7 text-sm leading-relaxed text-case-muted lg:block", active ? "block text-case-ink" : "hidden")}>
+              <span
+                className={cn(
+                  "mt-1 pl-7 text-sm leading-relaxed text-case-muted lg:block",
+                  active ? "block text-case-ink" : "hidden",
+                )}
+              >
                 {step.body}
               </span>
             </button>

@@ -75,7 +75,9 @@ function cardsFor(seed: number, right: boolean) {
     const c = cycles(cards);
     // Wrong: one cycle through all 26, so every guess leads to every other. Right: the answer alone, and the
     // rest split in two, because three swaps of 13 pairs can't leave one letter alone and 25 in a single cycle
-    const fits = right ? c.length === 3 && c[0] === 1 && c[1] > 1 && round(cards, ANSWER) === ANSWER : c.length === 1;
+    const fits = right
+      ? c.length === 3 && c[0] === 1 && c[1] > 1 && round(cards, ANSWER) === ANSWER
+      : c.length === 1;
     if (fits) return cards;
   }
 }

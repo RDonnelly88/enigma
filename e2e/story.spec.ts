@@ -4,7 +4,8 @@ import { expect, test, type Locator } from "@playwright/test";
 async function slideTo(slider: Locator, value: number) {
   await slider.focus();
   await slider.press("Home");
-  for (let i = 0; i < value - Number(await slider.getAttribute("min")); i++) await slider.press("ArrowRight");
+  for (let i = 0; i < value - Number(await slider.getAttribute("min")); i++)
+    await slider.press("ArrowRight");
 }
 
 test.beforeEach(async ({ page }) => {
@@ -13,15 +14,28 @@ test.beforeEach(async ({ page }) => {
 
 test("opens with the hero and every chapter", async ({ page }) => {
   await expect(page.getByRole("heading", { level: 1, name: "ENIGMA" })).toBeVisible();
-  for (const name of ["A typewriter that lied", "Built up, one part at a time", "Midnight, a key sheet, and two operators", "Numbers too big to search", "Cracks in the system"]) {
+  for (const name of [
+    "A typewriter that lied",
+    "Built up, one part at a time",
+    "Midnight, a key sheet, and two operators",
+    "Numbers too big to search",
+    "Cracks in the system",
+  ]) {
     await expect(page.getByRole("heading", { level: 2, name })).toBeAttached();
   }
 });
 
 test("a simple swap keeps the letter counts; Enigma flattens them", async ({ page }) => {
-  const plain = page.getByRole("group", { name: "Letter counts in the weather report" }).getByRole("button").first();
-  const cipher = page.getByRole("group", { name: "Letter counts in the scrambled message" }).getByRole("button").first();
-  const count = async (button: typeof plain) => Number((await button.getAttribute("aria-label"))!.split(": ")[1]);
+  const plain = page
+    .getByRole("group", { name: "Letter counts in the weather report" })
+    .getByRole("button")
+    .first();
+  const cipher = page
+    .getByRole("group", { name: "Letter counts in the scrambled message" })
+    .getByRole("button")
+    .first();
+  const count = async (button: typeof plain) =>
+    Number((await button.getAttribute("aria-label"))!.split(": ")[1]);
   expect(await count(cipher)).toBe(await count(plain));
   await expect(page.getByTestId("swap-e")).toHaveText(/^Every E became [A-Z]\./);
   await page.getByRole("radio", { name: "Enigma" }).click();
@@ -55,7 +69,10 @@ test("the reflector pairs letters both ways", async ({ page }) => {
 
 test("the plugboard peaks at eleven cables", async ({ page }) => {
   await expect(page.getByTestId("plug-ways")).toHaveText("150,738,274,937,250");
-  await page.getByRole("group", { name: /Plugboard arrangements/ }).getByRole("button", { name: /^11:/ }).click();
+  await page
+    .getByRole("group", { name: /Plugboard arrangements/ })
+    .getByRole("button", { name: /^11:/ })
+    .click();
   await expect(page.getByTestId("plug-ways")).toHaveText("205,552,193,096,250");
 });
 
@@ -68,7 +85,9 @@ test("a day on the key sheet sets up the procedure and opens on the machine", as
   await expect(page.getByRole("heading", { name: "The machine" })).toBeAttached();
 });
 
-test("the message sent is read back at the other end, and static on the line is caught", async ({ page }) => {
+test("the message sent is read back at the other end, and static on the line is caught", async ({
+  page,
+}) => {
   await expect(page.getByTestId("received-text")).toHaveText("ANGRIFF IM MORGENGRAUEN");
   await expect(page.getByTestId("received-doubled")).toHaveText(/^(WXR)WXR$/);
   await page.getByRole("radio", { name: "Static" }).click();

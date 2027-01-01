@@ -1,8 +1,8 @@
 "use client";
 
-import { useSyncExternalStore } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useSyncExternalStore } from "react";
 
 /** Wartime security slogans, from the posters that told everyone a secret was everyone's business. */
 const SLOGANS = [
@@ -24,20 +24,33 @@ const never = () => () => {};
 export function SiteFooter() {
   // Read so the footer renders again, with the new page's slogan, after moving between pages
   usePathname();
-  const slogan = SLOGANS[useSyncExternalStore(never, () => pick(window.location.pathname), () => 0)];
+  const slogan =
+    SLOGANS[
+      useSyncExternalStore(
+        never,
+        () => pick(window.location.pathname),
+        () => 0,
+      )
+    ];
   return (
     <footer className="no-print border-t border-panel-edge">
       <div className="mx-auto flex max-w-6xl flex-col gap-6 px-4 py-10 sm:flex-row sm:items-end sm:justify-between">
         <figure>
-          <blockquote className="font-stencil text-3xl font-bold tracking-wide uppercase sm:text-4xl">&ldquo;{slogan.line}&rdquo;</blockquote>
+          <blockquote className="font-stencil text-3xl font-bold tracking-wide uppercase sm:text-4xl">
+            &ldquo;{slogan.line}&rdquo;
+          </blockquote>
           <figcaption className="mt-1 text-xs text-room-muted">{slogan.from}</figcaption>
         </figure>
         <div className="flex max-w-sm flex-col gap-2">
           <p className="text-xs leading-relaxed text-room-muted">
-            The machine, its wiring, the procedures and the history are real. The practice messages, their keys and the people
-            of <em>A day in 1941</em> are invented, so every one of them can be broken on this site.
+            The machine, its wiring, the procedures and the history are real. The practice messages,
+            their keys and the people of <em>A day in 1941</em> are invented, so every one of them
+            can be broken on this site.
           </p>
-          <Link href="/about" className="w-fit text-xs font-semibold text-brass underline underline-offset-2">
+          <Link
+            href="/about"
+            className="w-fit text-xs font-semibold text-brass underline underline-offset-2"
+          >
             About this site, privacy and further reading
           </Link>
         </div>

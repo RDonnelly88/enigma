@@ -20,14 +20,19 @@ function sendWithIndicator(key: DailyKey, start: string, messageKey: string, tex
 
 function readWithIndicator(key: DailyKey, start: string, enciphered: string, body: string) {
   const messageKey = encipher(settingsFor(key, lettersToPositions(start)), enciphered).text;
-  return { messageKey, text: encipher(settingsFor(key, lettersToPositions(messageKey)), body).text };
+  return {
+    messageKey,
+    text: encipher(settingsFor(key, lettersToPositions(messageKey)), body).text,
+  };
 }
 
 export const DAY_KEY = keySheet(31, 1941)[7];
 
 export const WEATHER = {
-  plain: "WETTERVORHERSAGEXFUERXDENXKANALXBEWOELKTXSICHTXZEHNXKILOMETERXWINDXWESTXSTAERKEXVIERXAMXNACHMITTAGXREGENSCHAUER",
-  english: "Weather forecast for the Channel: overcast, visibility ten kilometres, wind west force four, rain showers in the afternoon.",
+  plain:
+    "WETTERVORHERSAGEXFUERXDENXKANALXBEWOELKTXSICHTXZEHNXKILOMETERXWINDXWESTXSTAERKEXVIERXAMXNACHMITTAGXREGENSCHAUER",
+  english:
+    "Weather forecast for the Channel: overcast, visibility ten kilometres, wind west force four, rain showers in the afternoon.",
   start: "WZA",
   messageKey: "SXT",
 };

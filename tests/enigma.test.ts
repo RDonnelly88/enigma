@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+
 import {
   ALPHABET,
   DEFAULT_SETTINGS,
@@ -69,8 +70,16 @@ describe("enciphering", () => {
   it("matches the three-rotor machine when the greek wheel sits at A", () => {
     // Designed so: the M4 could talk to shore stations still using the M3
     const text = "COMPATIBILITYWITHTHESHORESTATIONS";
-    const base = m3({ rotors: ["III", "VI", "VIII"], rings: [3, 7, 11], positions: [1, 2, 3], plugboard: ["QZ"] });
-    for (const [thin, wide] of [["B Thin", "B"], ["C Thin", "C"]] as const) {
+    const base = m3({
+      rotors: ["III", "VI", "VIII"],
+      rings: [3, 7, 11],
+      positions: [1, 2, 3],
+      plugboard: ["QZ"],
+    });
+    for (const [thin, wide] of [
+      ["B Thin", "B"],
+      ["C Thin", "C"],
+    ] as const) {
       const greek = thin === "B Thin" ? "Beta" : "Gamma";
       const m4: Settings = { ...base, model: "M4", reflector: thin, greek };
       expect(encipher(m4, text).text).toBe(encipher({ ...base, reflector: wide }, text).text);
@@ -78,13 +87,22 @@ describe("enciphering", () => {
   });
 
   it("is its own inverse", () => {
-    const settings = m3({ rotors: ["IV", "I", "VII"], rings: [3, 14, 22], positions: [16, 25, 12], plugboard: ["AB", "CD", "EF"] });
+    const settings = m3({
+      rotors: ["IV", "I", "VII"],
+      rings: [3, 14, 22],
+      positions: [16, 25, 12],
+      plugboard: ["AB", "CD", "EF"],
+    });
     const ciphertext = encipher(settings, "WETTERVORHERSAGEBISKAYA").text;
     expect(encipher(settings, ciphertext).text).toBe("WETTERVORHERSAGEBISKAYA");
   });
 
   it("never lights the key that was pressed", () => {
-    let settings = m3({ rotors: ["III", "II", "I"], positions: [23, 24, 25], plugboard: ["AZ", "QW"] });
+    let settings = m3({
+      rotors: ["III", "II", "I"],
+      positions: [23, 24, 25],
+      plugboard: ["AZ", "QW"],
+    });
     for (const letter of ALPHABET.repeat(30)) {
       const result = press(settings, letter);
       expect(result.output).not.toBe(letter);
@@ -104,7 +122,12 @@ describe("enciphering", () => {
 
 describe("stepping", () => {
   it("double steps the middle rotor", () => {
-    expect(windowsAfter(m3({ positions: lettersToPositions("ADU") }), 4)).toEqual(["ADV", "AEW", "BFX", "BFY"]);
+    expect(windowsAfter(m3({ positions: lettersToPositions("ADU") }), 4)).toEqual([
+      "ADV",
+      "AEW",
+      "BFX",
+      "BFY",
+    ]);
   });
 
   it("follows the window letter, not the ring setting", () => {

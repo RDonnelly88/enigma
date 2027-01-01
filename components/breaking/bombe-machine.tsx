@@ -1,15 +1,24 @@
 "use client";
 
-import { useBombeSound } from "@/hooks/use-bombe-sound";
-import { Gloss } from "@/components/glossary/gloss";
-import { useEffect, useMemo, useState } from "react";
 import { Check, Pause, Play, RotateCcw, X } from "lucide-react";
+import { useEffect, useMemo, useState } from "react";
+
+import { Gloss } from "@/components/glossary/gloss";
 import { Slider } from "@/components/ui/slider";
+import { useBombeSound } from "@/hooks/use-bombe-sound";
+import { cn } from "@/lib/cn";
 import { ALPHABET, step as stepRotors, type Settings } from "@/lib/enigma";
 import { PRACTICE_ENGLISH, PRACTICE_PLAINTEXT } from "@/lib/messages";
-import { DISCOVERY, FROM_STOP, LOOP, SCAN, candidate, partialRead, testStop } from "@/lib/story/checking";
 import { playChecking, playReject, playStrikes } from "@/lib/sound";
-import { cn } from "@/lib/cn";
+import {
+  DISCOVERY,
+  FROM_STOP,
+  LOOP,
+  SCAN,
+  candidate,
+  partialRead,
+  testStop,
+} from "@/lib/story/checking";
 
 /** The rotor windows as they stand for a given letter of the message. */
 function windowsAt(settings: Settings, index: number) {
@@ -29,7 +38,11 @@ type Phase = "ready" | "running" | "testing" | "found";
 /** What became of each position the drums reached: no stop, a stop thrown out on test, or the stop that held. */
 type Outcome = "none" | "false" | "true";
 
-const groupsOf = (t: string) => t.slice(0, 45).match(/.{1,5}/g)!.join(" ");
+const groupsOf = (t: string) =>
+  t
+    .slice(0, 45)
+    .match(/.{1,5}/g)!
+    .join(" ");
 
 /**
  * The Bombe, drawn: one set of drums for each link of the loop, each standing
@@ -47,7 +60,8 @@ export function BombeMachine() {
   const [inspect, setInspect] = useState<number | null>(null);
   useBombeSound(phase === "running" && !paused);
   const drums = useMemo(() => LOOP.map((l) => windowsAt(candidate(right), l.step)), [right]);
-  const record = (at: number, outcome: Outcome) => setOutcomes((o) => o.map((v, i) => (i === at ? outcome : v)));
+  const record = (at: number, outcome: Outcome) =>
+    setOutcomes((o) => o.map((v, i) => (i === at ? outcome : v)));
 
   // The drums turn until the loop holds somewhere, and the stop goes for testing
   useEffect(() => {
@@ -96,16 +110,19 @@ export function BombeMachine() {
   };
   const stopped = phase === "testing" || phase === "found";
   const found = phase === "found";
-  const candidates = SCAN.filter((s) => s.stops.length > 0 && (outcomes[s.right] || (phase === "testing" && s.right === right)));
+  const candidates = SCAN.filter(
+    (s) => s.stops.length > 0 && (outcomes[s.right] || (phase === "testing" && s.right === right)),
+  );
   const thrownOut = outcomes.filter((o) => o === "false").length;
 
   return (
     <Gloss>
       <div className="flex flex-col gap-6">
         <p className="max-w-2xl font-serif text-[1.05rem] leading-relaxed text-room-ink/90">
-          Each set of drums copies an Enigma&rsquo;s rotors, without a plugboard, turned to where they would be at one letter
-          of the loop. Cables at the back join them in the loop&rsquo;s order, so electricity does the guessing: all 26 guesses
-          go round at once. Every stop is tested straight away, and the run goes on until one holds. Run it.
+          Each set of drums copies an Enigma&rsquo;s rotors, without a plugboard, turned to where
+          they would be at one letter of the loop. Cables at the back join them in the loop&rsquo;s
+          order, so electricity does the guessing: all 26 guesses go round at once. Every stop is
+          tested straight away, and the run goes on until one holds. Run it.
         </p>
         <div className="grid items-center gap-6 md:grid-cols-[minmax(0,20rem)_minmax(0,1fr)]">
           <svg
@@ -130,11 +147,23 @@ export function BombeMachine() {
               const y = Math.round((C + R * Math.sin(angle)) * 100) / 100;
               return (
                 <g key={i} transform={`translate(${x} ${y})`}>
-                  <rect x={-34} y={-22} width={68} height={44} rx={8} className="fill-case" stroke="var(--case-edge)" />
+                  <rect
+                    x={-34}
+                    y={-22}
+                    width={68}
+                    height={44}
+                    rx={8}
+                    className="fill-case"
+                    stroke="var(--case-edge)"
+                  />
                   {[...drums[i]].map((d, j) => (
                     <g key={j} transform={`translate(${-20 + j * 20} -6)`}>
                       <circle r={8.5} className="fill-paper" />
-                      <text y={4} textAnchor="middle" className="fill-paper-ink font-stencil text-[11px] font-bold">
+                      <text
+                        y={4}
+                        textAnchor="middle"
+                        className="fill-paper-ink font-stencil text-[11px] font-bold"
+                      >
                         {d}
                       </text>
                     </g>
@@ -149,7 +178,10 @@ export function BombeMachine() {
               x={C}
               y={C - 4}
               textAnchor="middle"
-              className={cn("font-stencil text-[22px] font-bold", found ? "fill-signal-in" : stopped ? "fill-brass" : "fill-room-muted")}
+              className={cn(
+                "font-stencil text-[22px] font-bold",
+                found ? "fill-signal-in" : stopped ? "fill-brass" : "fill-room-muted",
+              )}
             >
               {found ? "FOUND" : stopped ? "STOP" : phase === "running" ? "…" : "READY"}
             </text>
@@ -161,7 +193,11 @@ export function BombeMachine() {
           <div className="flex flex-col gap-4">
             <div className="flex flex-wrap items-center gap-3">
               {phase === "ready" || found ? (
-                <button type="button" onClick={start} className="inline-flex items-center gap-1.5 rounded-full bg-room-ink px-4 py-2 text-sm font-semibold text-room">
+                <button
+                  type="button"
+                  onClick={start}
+                  className="inline-flex items-center gap-1.5 rounded-full bg-room-ink px-4 py-2 text-sm font-semibold text-room"
+                >
                   {found ? <RotateCcw className="size-4" /> : <Play className="size-4" />}
                   {found ? "Run it again" : "Run the Bombe"}
                 </button>
@@ -191,12 +227,20 @@ export function BombeMachine() {
                     : "Ready. The drums will turn through every position of the right rotor."}
             </p>
             <div>
-              <p className="mb-1.5 text-[11px] font-semibold tracking-widest text-room-muted uppercase">Right drum positions</p>
+              <p className="mb-1.5 text-[11px] font-semibold tracking-widest text-room-muted uppercase">
+                Right drum positions
+              </p>
               <div className="grid grid-cols-13 gap-1">
                 {SCAN.map((s) => {
                   const outcome = outcomes[s.right];
                   const label = `${ALPHABET[s.right]}: ${
-                    outcome === "true" ? "the stop that held" : outcome === "false" ? "a stop, thrown out" : outcome === "none" ? "no stop" : "not reached"
+                    outcome === "true"
+                      ? "the stop that held"
+                      : outcome === "false"
+                        ? "a stop, thrown out"
+                        : outcome === "none"
+                          ? "no stop"
+                          : "not reached"
                   }`;
                   return (
                     <button
@@ -216,7 +260,10 @@ export function BombeMachine() {
                             : outcome === "none"
                               ? "bg-panel-edge text-room-muted"
                               : "bg-room text-room-muted/60",
-                        !found && s.right === right && phase !== "ready" && "outline-2 outline-room-ink",
+                        !found &&
+                          s.right === right &&
+                          phase !== "ready" &&
+                          "outline-2 outline-room-ink",
                         found && inspect === s.right && "outline-2 outline-offset-1 outline-brass",
                         found && outcome !== null && "hover:outline-2 hover:outline-brass/60",
                       )}
@@ -229,7 +276,9 @@ export function BombeMachine() {
             </div>
             {candidates.length > 0 && (
               <div data-testid="candidates">
-                <p className="mb-1.5 text-[11px] font-semibold tracking-widest text-room-muted uppercase">Candidates</p>
+                <p className="mb-1.5 text-[11px] font-semibold tracking-widest text-room-muted uppercase">
+                  Candidates
+                </p>
                 <ul className="flex flex-wrap gap-1.5">
                   {candidates.map((s) => {
                     const outcome = outcomes[s.right];
@@ -238,7 +287,11 @@ export function BombeMachine() {
                         key={s.right}
                         className={cn(
                           "rounded-sm border px-2 py-0.5 font-type text-xs",
-                          outcome === "true" ? "border-signal-in text-signal-in" : outcome === "false" ? "border-danger/60 text-danger line-through" : "border-brass text-brass",
+                          outcome === "true"
+                            ? "border-signal-in text-signal-in"
+                            : outcome === "false"
+                              ? "border-danger/60 text-danger line-through"
+                              : "border-brass text-brass",
                         )}
                       >
                         {ALPHABET[s.right]}: {s.stops.map((g) => `${LOOP[0].a}↔${g}`).join(", ")}
@@ -248,12 +301,15 @@ export function BombeMachine() {
                 </ul>
               </div>
             )}
-            {found && inspect !== null && outcomes[inspect] && <Why at={inspect} outcome={outcomes[inspect]!} />}
+            {found && inspect !== null && outcomes[inspect] && (
+              <Why at={inspect} outcome={outcomes[inspect]!} />
+            )}
           </div>
         </div>
         <p className="text-xs text-room-muted">
-          To keep this quick, only the right drum turns here. A real Bombe ran through all 17,576 positions of a rotor order in
-          about twenty minutes, on menus with several loops, which threw out far more wrong settings before any reached a test.
+          To keep this quick, only the right drum turns here. A real Bombe ran through all 17,576
+          positions of a rotor order in about twenty minutes, on menus with several loops, which
+          threw out far more wrong settings before any reached a test.
         </p>
       </div>
     </Gloss>
@@ -285,8 +341,8 @@ function Why({ at, outcome }: { at: number; outcome: Outcome }) {
       <div className="rounded-lg border border-panel-edge p-3 text-sm" data-testid="stop-test">
         <p className="font-semibold">No stop at {letter}.</p>
         <p className="mt-1 text-room-muted">
-          All 26 guesses for {LOOP[0].a}&rsquo;s plug came back round the loop as something else, so the drums never paused here. Set
-          to {letter}, the message reads:
+          All 26 guesses for {LOOP[0].a}&rsquo;s plug came back round the loop as something else, so
+          the drums never paused here. Set to {letter}, the message reads:
         </p>
         <Reading text={partialRead([], at).text} />
       </div>
@@ -294,13 +350,25 @@ function Why({ at, outcome }: { at: number; outcome: Outcome }) {
   }
   const test = testStop(at);
   return (
-    <div className={cn("rounded-lg border p-3 text-sm", test.holds ? "border-signal-in bg-signal-in/10" : "border-danger bg-danger/10")} data-testid="stop-test">
-      <p className="font-semibold">{test.holds ? `${letter}: this is the setting.` : `${letter}: a false stop, thrown out.`}</p>
+    <div
+      className={cn(
+        "rounded-lg border p-3 text-sm",
+        test.holds ? "border-signal-in bg-signal-in/10" : "border-danger bg-danger/10",
+      )}
+      data-testid="stop-test"
+    >
+      <p className="font-semibold">
+        {test.holds ? `${letter}: this is the setting.` : `${letter}: a false stop, thrown out.`}
+      </p>
       <ul className="mt-2 flex flex-col gap-3">
         {test.tried.map(({ guess, check }) => (
           <li key={guess}>
             <p className="flex items-start gap-2">
-              {check.clash ? <X className="mt-0.5 size-4 shrink-0 text-danger" /> : <Check className="mt-0.5 size-4 shrink-0 text-signal-in" />}
+              {check.clash ? (
+                <X className="mt-0.5 size-4 shrink-0 text-danger" />
+              ) : (
+                <Check className="mt-0.5 size-4 shrink-0 text-signal-in" />
+              )}
               <span>
                 {LOOP[0].a}↔{guess}:{" "}
                 {check.clash
@@ -308,12 +376,20 @@ function Why({ at, outcome }: { at: number; outcome: Outcome }) {
                   : `every link agrees, and gives ${check.pairs.length} plugs: ${check.pairs.join(" ")}.`}
               </span>
             </p>
-            <p className="mt-1 text-room-muted">{check.clash ? "With the plugs it had found before then, the message reads:" : "With them, the message reads:"}</p>
+            <p className="mt-1 text-room-muted">
+              {check.clash
+                ? "With the plugs it had found before then, the message reads:"
+                : "With them, the message reads:"}
+            </p>
             <Reading text={partialRead(check.pairs, at).text} />
           </li>
         ))}
       </ul>
-      {test.holds && <p className="mt-2 text-room-muted">Words are already showing. Go to the next step to finish the plugboard.</p>}
+      {test.holds && (
+        <p className="mt-2 text-room-muted">
+          Words are already showing. Go to the next step to finish the plugboard.
+        </p>
+      )}
     </div>
   );
 }
@@ -331,9 +407,10 @@ export function CheckingMachine() {
     <Gloss>
       <div className="flex flex-col gap-5">
         <p className="max-w-2xl font-serif text-[1.05rem] leading-relaxed text-room-ink/90">
-          The stop gave the rotor settings, and its test gave {FROM_STOP.length} plugs. On the checking machine, those already turn
-          most of the message into German. Fragments of words show which of the last letters must be swapped, and each pair found
-          makes more of it readable.
+          The stop gave the rotor settings, and its test gave {FROM_STOP.length} plugs. On the
+          checking machine, those already turn most of the message into German. Fragments of words
+          show which of the last letters must be swapped, and each pair found makes more of it
+          readable.
         </p>
         <Slider
           label="Plugboard pairs found"
@@ -345,7 +422,10 @@ export function CheckingMachine() {
         />
         <ul className="flex flex-wrap gap-1.5" aria-label="Pairs found">
           {DISCOVERY.slice(0, pairs).map((p) => (
-            <li key={p} className="rounded-sm bg-cable px-2 py-0.5 font-stencil text-sm font-bold tracking-widest text-white">
+            <li
+              key={p}
+              className="rounded-sm bg-cable px-2 py-0.5 font-stencil text-sm font-bold tracking-widest text-white"
+            >
               {p[0]}–{p[1]}
             </li>
           ))}
@@ -364,12 +444,14 @@ export function CheckingMachine() {
         </div>
         {done && (
           <div className="rounded-xl border-2 border-signal-in p-5" data-testid="message-read">
-            <p className="font-stencil text-2xl font-bold tracking-wide text-signal-in">Message read</p>
+            <p className="font-stencil text-2xl font-bold tracking-wide text-signal-in">
+              Message read
+            </p>
             <p className="mt-2 font-type text-lg">{PRACTICE_PLAINTEXT.replace(/X/g, " ")}</p>
             <p className="mt-3 font-serif text-lg italic">{PRACTICE_ENGLISH}</p>
             <p className="mt-3 text-sm text-room-muted">
-              And with the key found, every other message on the same network that day could be read at once, by anyone
-              with a machine set the same way.
+              And with the key found, every other message on the same network that day could be read
+              at once, by anyone with a machine set the same way.
             </p>
           </div>
         )}

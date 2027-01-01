@@ -1,11 +1,14 @@
 import { Plate, Stars } from "./plate";
 import { BombeCabinet, Seated, Standing } from "./silhouettes";
 
-
 /** Warsaw, the 1930s: the Cipher Bureau's mathematicians, and the bomba they built. */
 export function WarsawScene() {
   return (
-    <Plate figure="Fig. 1" caption="Warsaw in the 1930s: the Cipher Bureau, and one of the bomby its mathematicians built to find each day’s key." viewBox="0 0 800 240">
+    <Plate
+      figure="Fig. 1"
+      caption="Warsaw in the 1930s: the Cipher Bureau, and one of the bomby its mathematicians built to find each day’s key."
+      viewBox="0 0 800 240"
+    >
       <rect x={0} y={0} width={800} height={240} className="fill-brass-soft" />
       {/* A classical façade with a colonnade, as Warsaw's government buildings had */}
       <g className="fill-room-ink">
@@ -33,7 +36,12 @@ export function WarsawScene() {
         ))}
         <rect x={10} y={-16} width={130} height={6} className="fill-brass/60" />
       </g>
-      <text x={675} y={232} textAnchor="middle" className="fill-room-ink font-stencil text-[13px] font-bold tracking-[0.3em]">
+      <text
+        x={675}
+        y={232}
+        textAnchor="middle"
+        className="fill-room-ink font-stencil text-[13px] font-bold tracking-[0.3em]"
+      >
         BOMBA
       </text>
     </Plate>
@@ -43,7 +51,11 @@ export function WarsawScene() {
 /** Bletchley Park at night: the mansion and the huts, blacked out, a sliver of light at a door. */
 export function BletchleyNight() {
   return (
-    <Plate figure="Fig. 2" caption="Bletchley Park at night: the mansion and the wooden huts in its grounds, blacked out. The work went on round the clock." viewBox="0 0 900 240">
+    <Plate
+      figure="Fig. 2"
+      caption="Bletchley Park at night: the mansion and the wooden huts in its grounds, blacked out. The work went on round the clock."
+      viewBox="0 0 900 240"
+    >
       <rect x={0} y={0} width={900} height={240} className="fill-case" />
       <rect x={0} y={0} width={900} height={190} className="fill-case-muted/25" />
       <Stars count={50} width={900} height={120} />
@@ -78,13 +90,24 @@ export function BletchleyNight() {
 /** A Wren at a Bombe, its drums turning, setting up the next run from a menu. */
 export function WrenAtBombe() {
   return (
-    <Plate figure="Fig. 3" caption="A Bombe at work. Its drums turn through the settings while a Wren checks the menu for the next run; most Bombes were run by Wrens." viewBox="0 0 800 260">
+    <Plate
+      figure="Fig. 3"
+      caption="A Bombe at work. Its drums turn through the settings while a Wren checks the menu for the next run; most Bombes were run by Wrens."
+      viewBox="0 0 800 260"
+    >
       <rect x={0} y={0} width={800} height={260} className="fill-brass-soft" />
       <rect x={0} y={226} width={800} height={34} className="fill-panel" />
       <BombeCabinet transform="translate(240 226) scale(1.8)" spin />
       <Standing transform="translate(140 226) scale(1.5)" />
       {/* Her menu sheet */}
-      <rect x={150} y={118} width={30} height={40} className="fill-paper stroke-room-ink/40" transform="rotate(-12 165 138)" />
+      <rect
+        x={150}
+        y={118}
+        width={30}
+        height={40}
+        className="fill-paper stroke-room-ink/40"
+        transform="rotate(-12 165 138)"
+      />
       <text x={540} y={120} className="fill-room-ink/70 font-stencil text-[15px] tracking-[0.25em]">
         36 ENIGMAS,
       </text>

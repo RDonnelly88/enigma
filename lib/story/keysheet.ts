@@ -51,5 +51,11 @@ export function keySheet(days = 31, seed = 1938): DailyKey[] {
 
 /** The day's key as machine settings, with the rotors at the given start. */
 export function settingsFor(key: DailyKey, positions: [number, number, number]): Settings {
-  return { ...DEFAULT_SETTINGS, rotors: key.rotors, rings: key.rings, plugboard: key.plugboard, positions };
+  return {
+    ...DEFAULT_SETTINGS,
+    rotors: key.rotors,
+    rings: key.rings,
+    plugboard: key.plugboard,
+    positions,
+  };
 }

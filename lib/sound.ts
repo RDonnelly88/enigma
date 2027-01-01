@@ -9,7 +9,8 @@ import { timeline } from "./morse";
 
 let context: AudioContext | null = null;
 
-const muted = () => typeof document !== "undefined" && document.documentElement.getAttribute("data-sound") === "off";
+const muted = () =>
+  typeof document !== "undefined" && document.documentElement.getAttribute("data-sound") === "off";
 
 function audio() {
   if (typeof window === "undefined" || typeof AudioContext === "undefined" || muted()) return null;
@@ -21,7 +22,13 @@ function audio() {
 
 function burst(
   ctx: AudioContext,
-  { at, length, frequency, gain, q = 1.4 }: { at: number; length: number; frequency: number; gain: number; q?: number },
+  {
+    at,
+    length,
+    frequency,
+    gain,
+    q = 1.4,
+  }: { at: number; length: number; frequency: number; gain: number; q?: number },
   to: AudioNode = ctx.destination,
 ) {
   const samples = Math.ceil(ctx.sampleRate * length);
@@ -165,7 +172,12 @@ export function playStrikes(count: number): () => void {
   for (let n = 0; n < count; n++) {
     const at = ctx.currentTime + n * 1.1;
     // A bell's partials are not whole multiples of the note, which is what makes it a bell
-    for (const [ratio, level] of [[1, 1], [2.76, 0.45], [5.4, 0.2], [0.5, 0.35]]) {
+    for (const [ratio, level] of [
+      [1, 1],
+      [2.76, 0.45],
+      [5.4, 0.2],
+      [0.5, 0.35],
+    ]) {
       const osc = ctx.createOscillator();
       const env = ctx.createGain();
       osc.frequency.value = 330 * ratio;
@@ -259,7 +271,13 @@ export function playChecking(clicks = 6) {
   const ctx = audio();
   if (!ctx) return;
   for (let i = 0; i < clicks; i++) {
-    burst(ctx, { at: ctx.currentTime + i * 0.11 + Math.random() * 0.02, length: 0.015, frequency: 3000 + Math.random() * 800, gain: 0.35, q: 3 });
+    burst(ctx, {
+      at: ctx.currentTime + i * 0.11 + Math.random() * 0.02,
+      length: 0.015,
+      frequency: 3000 + Math.random() * 800,
+      gain: 0.35,
+      q: 3,
+    });
   }
 }
 
@@ -280,7 +298,27 @@ export function playReject() {
 }
 
 /** A burst of filtered noise, shaped by an attack and a decay, into `to`. */
-function noise(ctx: AudioContext, { at, length, type, frequency, q = 0.8, gain, attack = 0.005 }: { at: number; length: number; type: BiquadFilterType; frequency: number; q?: number; gain: number; attack?: number }, to: AudioNode = ctx.destination) {
+function noise(
+  ctx: AudioContext,
+  {
+    at,
+    length,
+    type,
+    frequency,
+    q = 0.8,
+    gain,
+    attack = 0.005,
+  }: {
+    at: number;
+    length: number;
+    type: BiquadFilterType;
+    frequency: number;
+    q?: number;
+    gain: number;
+    attack?: number;
+  },
+  to: AudioNode = ctx.destination,
+) {
   const samples = Math.ceil(ctx.sampleRate * length);
   const buffer = ctx.createBuffer(1, samples, ctx.sampleRate);
   const data = buffer.getChannelData(0);
@@ -301,7 +339,16 @@ function noise(ctx: AudioContext, { at, length, type, frequency, q = 0.8, gain, 
 }
 
 /** A pure tone with a quick attack and a long fade, the building block of pings and bells. */
-function tone(ctx: AudioContext, { at, frequency, length, gain, glide }: { at: number; frequency: number; length: number; gain: number; glide?: number }) {
+function tone(
+  ctx: AudioContext,
+  {
+    at,
+    frequency,
+    length,
+    gain,
+    glide,
+  }: { at: number; frequency: number; length: number; gain: number; glide?: number },
+) {
   const osc = ctx.createOscillator();
   const level = ctx.createGain();
   osc.frequency.setValueAtTime(frequency, at);
@@ -325,8 +372,17 @@ export function playPing(echo?: { after: number; shift: number }) {
   const t = ctx.currentTime;
   tone(ctx, { at: t, frequency: 1180, length: 1.6, gain: 0.22 });
   // The sea's own reverberation, a hiss trailing the ping
-  noise(ctx, { at: t + 0.05, length: 1.2, type: "bandpass", frequency: 1200, q: 6, gain: 0.03, attack: 0.2 });
-  if (echo) tone(ctx, { at: t + echo.after, frequency: 1180 * (1 + echo.shift), length: 0.9, gain: 0.12 });
+  noise(ctx, {
+    at: t + 0.05,
+    length: 1.2,
+    type: "bandpass",
+    frequency: 1200,
+    q: 6,
+    gain: 0.03,
+    attack: 0.2,
+  });
+  if (echo)
+    tone(ctx, { at: t + echo.after, frequency: 1180 * (1 + echo.shift), length: 0.9, gain: 0.12 });
 }
 
 /** A depth charge going off below: a deep thump and the rumble of water. */
@@ -371,7 +427,11 @@ export function playStatic(): () => void {
   const t = ctx.currentTime;
   const out = ctx.createGain();
   out.connect(ctx.destination);
-  noise(ctx, { at: t, length: 2.2, type: "bandpass", frequency: 1800, q: 0.6, gain: 0.12, attack: 0.05 }, out);
+  noise(
+    ctx,
+    { at: t, length: 2.2, type: "bandpass", frequency: 1800, q: 0.6, gain: 0.12, attack: 0.05 },
+    out,
+  );
   const osc = ctx.createOscillator();
   const level = ctx.createGain();
   osc.frequency.setValueAtTime(2400, t + 0.2);
@@ -427,6 +487,12 @@ export function playBirdsong() {
     const at = t + i * 0.35 + Math.random() * 0.2;
     const base = 3200 + Math.random() * 1400;
     tone(ctx, { at, frequency: base, glide: base * 1.35, length: 0.09, gain: 0.05 });
-    tone(ctx, { at: at + 0.11, frequency: base * 1.1, glide: base * 0.9, length: 0.08, gain: 0.04 });
+    tone(ctx, {
+      at: at + 0.11,
+      frequency: base * 1.1,
+      glide: base * 0.9,
+      length: 0.08,
+      gain: 0.04,
+    });
   }
 }

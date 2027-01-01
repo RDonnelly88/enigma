@@ -1,5 +1,7 @@
 import { Children, cloneElement, isValidElement, type ReactElement, type ReactNode } from "react";
+
 import { gloss } from "@/lib/glossary";
+
 import { Term } from "./glossary";
 
 /** Elements that hold sentences: text inside them is reading. Anything else, like a label or a legend, is left alone. */
@@ -35,7 +37,9 @@ function walk(node: ReactNode, seen: Set<string>, reading = false): ReactNode {
   }
   const host = typeof el.type === "string" ? el.type : null;
   // A component marked readable holds sentences, like a paragraph
-  const sentences = host ? SENTENCES.has(host) : (el.type as { readable?: boolean }).readable === true;
+  const sentences = host
+    ? SENTENCES.has(host)
+    : (el.type as { readable?: boolean }).readable === true;
   if (!(sentences || (host && THROUGH.has(host))) || el.props.children === undefined) return el;
   return cloneElement(el, undefined, walk(el.props.children, seen, reading || sentences));
 }

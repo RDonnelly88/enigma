@@ -1,10 +1,11 @@
 "use client";
 
 import { useState } from "react";
+
 import { TryIt } from "@/components/story/try-it";
 import { Demo } from "@/components/ui/demo";
-import { ALPHABET, REFLECTORS } from "@/lib/enigma";
 import { cn } from "@/lib/cn";
+import { ALPHABET, REFLECTORS } from "@/lib/enigma";
 
 const WIRING = REFLECTORS.B;
 const R = 120;
@@ -63,7 +64,10 @@ export function ReflectorDemo() {
                 x={p.x}
                 y={p.y + 4}
                 textAnchor="middle"
-                className={cn("font-stencil text-[13px]", i === picked || i === partner ? "fill-lamp-on font-bold" : "fill-case-muted")}
+                className={cn(
+                  "font-stencil text-[13px]",
+                  i === picked || i === partner ? "fill-lamp-on font-bold" : "fill-case-muted",
+                )}
               >
                 {ch}
               </text>
@@ -80,7 +84,11 @@ export function ReflectorDemo() {
                 onClick={() => setPicked(i)}
                 className={cn(
                   "grid size-7 place-items-center rounded-full font-stencil text-sm font-bold",
-                  i === picked ? "bg-brass text-brass-ink" : i === partner ? "bg-brass-soft text-room-ink" : "bg-room text-room-muted hover:text-room-ink",
+                  i === picked
+                    ? "bg-brass text-brass-ink"
+                    : i === partner
+                      ? "bg-brass-soft text-room-ink"
+                      : "bg-room text-room-muted hover:text-room-ink",
                 )}
               >
                 {ch}
@@ -92,16 +100,19 @@ export function ReflectorDemo() {
           </p>
           <div className="space-y-3 font-serif text-[1.05rem] leading-relaxed text-room-ink/90">
             <p>
-              After the third rotor the current meets the reflector, a wheel that never turns. It joins the letters in
-              thirteen fixed pairs and sends the current back through all three rotors by a different route.
+              After the third rotor the current meets the reflector, a wheel that never turns. It
+              joins the letters in thirteen fixed pairs and sends the current back through all three
+              rotors by a different route.
             </p>
             <p>
-              It was a clever trick. Whatever the rotors do, the route from A to G is the route from G to A run backwards,
-              so the same settings that encipher a message also decipher it, and one machine does both jobs.
+              It was a clever trick. Whatever the rotors do, the route from A to G is the route from
+              G to A run backwards, so the same settings that encipher a message also decipher it,
+              and one machine does both jobs.
             </p>
             <p>
-              It was also the flaw that sank the machine. No letter is paired with itself, so <em>no letter can ever be
-              enciphered as itself</em>. Knowing what a letter can&rsquo;t be turned out to be enough to start breaking it.
+              It was also the flaw that sank the machine. No letter is paired with itself, so{" "}
+              <em>no letter can ever be enciphered as itself</em>. Knowing what a letter can&rsquo;t
+              be turned out to be enough to start breaking it.
             </p>
           </div>
         </div>

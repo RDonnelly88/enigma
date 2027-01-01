@@ -1,8 +1,9 @@
 "use client";
 
+import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ArrowRight } from "lucide-react";
+
 import { PAGES } from "@/lib/pages";
 
 /**
@@ -30,9 +31,13 @@ export function NextPage() {
         className="group flex flex-col gap-3 rounded-xl border border-panel-edge bg-panel p-6 transition-colors hover:border-brass sm:flex-row sm:items-center sm:justify-between sm:p-8"
       >
         <div>
-          <p className="text-xs font-semibold tracking-[0.3em] text-brass uppercase">{target.eyebrow}</p>
+          <p className="text-xs font-semibold tracking-[0.3em] text-brass uppercase">
+            {target.eyebrow}
+          </p>
           <p className="mt-2 font-stencil text-3xl font-bold tracking-wide">{target.title}</p>
-          <p className="mt-2 max-w-2xl font-serif text-lg leading-relaxed text-room-ink/85">{target.lead}</p>
+          <p className="mt-2 max-w-2xl font-serif text-lg leading-relaxed text-room-ink/85">
+            {target.lead}
+          </p>
         </div>
         <ArrowRight className="size-8 shrink-0 text-brass transition-transform group-hover:translate-x-1 motion-reduce:transition-none" />
       </Link>

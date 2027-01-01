@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+
 import { playKey } from "@/lib/sound";
 
 /** However long the message, it's typed within about this long, so a full intercept doesn't take a minute. */
@@ -83,9 +84,12 @@ export function useAutoType({
     [cancel, keyDown, keyUp, typeMessage],
   );
 
-  useEffect(() => () => {
-    if (timer.current) clearTimeout(timer.current);
-  }, []);
+  useEffect(
+    () => () => {
+      if (timer.current) clearTimeout(timer.current);
+    },
+    [],
+  );
 
   return { typing: left, start, finish, cancel };
 }

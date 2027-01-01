@@ -1,14 +1,16 @@
 "use client";
 
-import { playStamp } from "@/lib/sound";
-import { useState } from "react";
-import Link from "next/link";
 import { ArrowRight, Check, Printer, RotateCcw, X } from "lucide-react";
+import Link from "next/link";
+import { useState } from "react";
+
+import { store, useStored } from "@/hooks/use-stored";
 import { cn } from "@/lib/cn";
 import { PASS_MARK, QUESTIONS, rank, score } from "@/lib/quiz";
-import { Certificate, type Award } from "./certificate";
-import { store, useStored } from "@/hooks/use-stored";
+import { playStamp } from "@/lib/sound";
+
 import { BREAK_STORE, parseBreak } from "./break-intercept";
+import { Certificate, type Award } from "./certificate";
 
 export const AWARD_STORE = "enigma.certificate";
 
@@ -42,7 +44,11 @@ export function Quiz() {
       <div className="flex flex-col gap-6">
         <Certificate award={saved} broke={parseBreak(broken)} />
         <div className="no-print flex flex-wrap justify-center gap-3">
-          <button type="button" onClick={() => window.print()} className="inline-flex items-center gap-2 rounded-full bg-room-ink px-5 py-2.5 text-sm font-semibold text-room">
+          <button
+            type="button"
+            onClick={() => window.print()}
+            className="inline-flex items-center gap-2 rounded-full bg-room-ink px-5 py-2.5 text-sm font-semibold text-room"
+          >
             <Printer className="size-4" /> Print or save as PDF
           </button>
           <button
@@ -66,7 +72,10 @@ export function Quiz() {
     const passed = total >= PASS_MARK;
     const missed = QUESTIONS.filter((q, i) => answers[i] !== q.answer);
     return (
-      <div className="mx-auto flex max-w-2xl flex-col gap-6 rounded-xl border border-panel-edge bg-panel p-6 sm:p-8" data-testid="quiz-result">
+      <div
+        className="mx-auto flex max-w-2xl flex-col gap-6 rounded-xl border border-panel-edge bg-panel p-6 sm:p-8"
+        data-testid="quiz-result"
+      >
         <div className="text-center">
           <p className="text-xs font-semibold tracking-[0.3em] text-brass uppercase">Your score</p>
           <p className="mt-2 font-stencil text-7xl font-bold">
@@ -85,7 +94,11 @@ export function Quiz() {
             onSubmit={(e) => {
               e.preventDefault();
               if (!name.trim()) return;
-              store(AWARD_STORE, { name: name.trim(), score: total, date: new Date().toISOString() });
+              store(AWARD_STORE, {
+                name: name.trim(),
+                score: total,
+                date: new Date().toISOString(),
+              });
               playStamp();
             }}
           >
@@ -109,7 +122,11 @@ export function Quiz() {
             </button>
           </form>
         ) : (
-          <button type="button" onClick={restart} className="mx-auto inline-flex items-center gap-2 rounded-full bg-room-ink px-5 py-2.5 text-sm font-semibold text-room">
+          <button
+            type="button"
+            onClick={restart}
+            className="mx-auto inline-flex items-center gap-2 rounded-full bg-room-ink px-5 py-2.5 text-sm font-semibold text-room"
+          >
             <RotateCcw className="size-4" /> Try again
           </button>
         )}
@@ -136,14 +153,23 @@ export function Quiz() {
   const chosen = answers[at];
   const answered = chosen !== null;
   return (
-    <div className="mx-auto flex max-w-2xl flex-col gap-6 rounded-xl border border-panel-edge bg-panel p-6 sm:p-8" data-testid="quiz">
+    <div
+      className="mx-auto flex max-w-2xl flex-col gap-6 rounded-xl border border-panel-edge bg-panel p-6 sm:p-8"
+      data-testid="quiz"
+    >
       <div className="flex items-center gap-1.5" aria-hidden>
         {QUESTIONS.map((question, i) => (
           <span
             key={question.question}
             className={cn(
               "h-1.5 flex-1 rounded-full",
-              i < at ? (answers[i] === question.answer ? "bg-signal-in" : "bg-signal-turn") : i === at ? "bg-brass" : "bg-panel-edge",
+              i < at
+                ? answers[i] === question.answer
+                  ? "bg-signal-in"
+                  : "bg-signal-turn"
+                : i === at
+                  ? "bg-brass"
+                  : "bg-panel-edge",
             )}
           />
         ))}
@@ -154,12 +180,18 @@ export function Quiz() {
             Question {at + 1} of {QUESTIONS.length}
           </p>
           {(at > 0 || answered) && (
-            <button type="button" onClick={restart} className="inline-flex items-center gap-1.5 text-xs font-semibold text-room-muted hover:text-room-ink">
+            <button
+              type="button"
+              onClick={restart}
+              className="inline-flex items-center gap-1.5 text-xs font-semibold text-room-muted hover:text-room-ink"
+            >
               <RotateCcw className="size-3.5" /> Start again
             </button>
           )}
         </div>
-        <h2 className="mt-2 font-stencil text-3xl leading-tight font-bold tracking-wide">{q.question}</h2>
+        <h2 className="mt-2 font-stencil text-3xl leading-tight font-bold tracking-wide">
+          {q.question}
+        </h2>
       </div>
       <div role="radiogroup" aria-label={q.question} className="flex flex-col gap-2">
         {q.options.map((option, i) => {
@@ -183,8 +215,12 @@ export function Quiz() {
               )}
             >
               {option}
-              {answered && right && <Check className="size-5 shrink-0 text-signal-in" aria-label="right answer" />}
-              {answered && picked && !right && <X className="size-5 shrink-0 text-signal-turn" aria-label="your answer, wrong" />}
+              {answered && right && (
+                <Check className="size-5 shrink-0 text-signal-in" aria-label="right answer" />
+              )}
+              {answered && picked && !right && (
+                <X className="size-5 shrink-0 text-signal-turn" aria-label="your answer, wrong" />
+              )}
             </button>
           );
         })}
@@ -200,7 +236,8 @@ export function Quiz() {
             onClick={() => setAt((n) => n + 1)}
             className="inline-flex w-fit items-center gap-2 self-end rounded-full bg-room-ink px-5 py-2.5 text-sm font-semibold text-room"
           >
-            {at + 1 < QUESTIONS.length ? "Next question" : "See my score"} <ArrowRight className="size-4" />
+            {at + 1 < QUESTIONS.length ? "Next question" : "See my score"}{" "}
+            <ArrowRight className="size-4" />
           </button>
         </div>
       )}

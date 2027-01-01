@@ -1,17 +1,23 @@
 import { describe, expect, it } from "vitest";
+
 import { DEFAULT_SETTINGS, lettersToPositions, type Settings } from "@/lib/enigma";
 import { LESSONS, type Snapshot } from "@/lib/lessons";
-import { INTERCEPTS } from "@/lib/messages";
 import { initialState, reducer, type Action, type State } from "@/lib/machine-state";
+import { INTERCEPTS } from "@/lib/messages";
 
 const lesson = (id: string) => LESSONS.find((l) => l.id === id)!;
 
 /** Runs actions through the machine and returns what the lessons see. */
-function play(actions: Action[], start: Settings = DEFAULT_SETTINGS, extra: Partial<Snapshot> = {}): Snapshot {
+function play(
+  actions: Action[],
+  start: Settings = DEFAULT_SETTINGS,
+  extra: Partial<Snapshot> = {},
+): Snapshot {
   const state = actions.reduce<State>((s, a) => reducer(s, a), initialState(start));
   return { ...state, ...extra };
 }
-const type = (text: string): Action[] => [...text].flatMap((letter) => [{ type: "down", letter }, { type: "up" }] as Action[]);
+const type = (text: string): Action[] =>
+  [...text].flatMap((letter) => [{ type: "down", letter }, { type: "up" }] as Action[]);
 
 describe("signals school", () => {
   it("has unique lessons, each with somewhere to learn more", () => {
@@ -41,7 +47,9 @@ describe("signals school", () => {
     expect(lesson("read-back").done(readBack)).toBe(true);
     expect(readBack.output).toBe("HELLO");
     // Typing something else after the rewind doesn't count
-    expect(lesson("read-back").done(play([...type("HELLO"), { type: "rewind" }, ...type("HELLO")]))).toBe(false);
+    expect(
+      lesson("read-back").done(play([...type("HELLO"), { type: "rewind" }, ...type("HELLO")])),
+    ).toBe(false);
   });
 
   it("checks the rotor windows", () => {
@@ -65,10 +73,15 @@ describe("signals school", () => {
   });
 
   it("decrypts Barbarossa and U-534 from their setups", () => {
-    for (const [id, intercept] of [["barbarossa", "barbarossa"], ["navy", "u534"]] as const) {
+    for (const [id, intercept] of [
+      ["barbarossa", "barbarossa"],
+      ["navy", "u534"],
+    ] as const) {
       const { setup } = lesson(id);
       const cipher = INTERCEPTS.find((i) => i.id === intercept)!.ciphertext;
-      expect(lesson(id).done(play([{ type: "message", text: cipher.slice(0, 30) }], setup))).toBe(true);
+      expect(lesson(id).done(play([{ type: "message", text: cipher.slice(0, 30) }], setup))).toBe(
+        true,
+      );
       expect(lesson(id).done(play([{ type: "message", text: cipher.slice(0, 30) }]))).toBe(false);
     }
   });
@@ -96,7 +109,10 @@ describe("lessons on the machine", () => {
   });
 
   it("come back from an earlier visit, ignoring anything unknown", () => {
-    const state = reducer(initialState(DEFAULT_SETTINGS), { type: "restore", completed: ["plug", "nonsense"] });
+    const state = reducer(initialState(DEFAULT_SETTINGS), {
+      type: "restore",
+      completed: ["plug", "nonsense"],
+    });
     expect(state.completed).toEqual(["plug"]);
   });
 });

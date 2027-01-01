@@ -1,11 +1,23 @@
 import { describe, expect, it } from "vitest";
+
 import { menu } from "@/lib/crib";
-import { ALPHABET, DEFAULT_SETTINGS, lettersToPositions, plugboardMap, type Settings } from "@/lib/enigma";
+import {
+  ALPHABET,
+  DEFAULT_SETTINGS,
+  lettersToPositions,
+  plugboardMap,
+  type Settings,
+} from "@/lib/enigma";
 import { PRACTICE_CIPHERTEXT, PRACTICE_CRIB, PRACTICE_CRIB_AT, PRACTICE_KEY } from "@/lib/messages";
 import { findLoop, followLoop, survivors } from "@/lib/story/bombe";
 import { characteristic, cycles, indicators, pairing, partialPairing } from "@/lib/story/rejewski";
 
-const day: Settings = { ...DEFAULT_SETTINGS, rotors: ["II", "I", "III"], positions: lettersToPositions("KFQ"), rings: [3, 9, 20] };
+const day: Settings = {
+  ...DEFAULT_SETTINGS,
+  rotors: ["II", "I", "III"],
+  positions: lettersToPositions("KFQ"),
+  rings: [3, 9, 20],
+};
 
 describe("Rejewski's characteristic", () => {
   it("is the same whatever the plugboard", () => {
@@ -18,7 +30,8 @@ describe("Rejewski's characteristic", () => {
 
   it("changes with the rotors", () => {
     const other = { ...day, positions: lettersToPositions("KFR") };
-    const all = (s: Settings) => [0, 1, 2].map((f) => characteristic(pairing(s, f as 0 | 1 | 2)).join());
+    const all = (s: Settings) =>
+      [0, 1, 2].map((f) => characteristic(pairing(s, f as 0 | 1 | 2)).join());
     expect(all(other)).not.toEqual(all(day));
   });
 
@@ -62,7 +75,14 @@ describe("Turing's loop test", () => {
   it("throws out most guesses at wrong settings", () => {
     let total = 0;
     for (let r = 1; r < 26; r++) {
-      const wrong = { ...PRACTICE_KEY, positions: [PRACTICE_KEY.positions[0], PRACTICE_KEY.positions[1], (PRACTICE_KEY.positions[2] + r) % 26] as Settings["positions"] };
+      const wrong = {
+        ...PRACTICE_KEY,
+        positions: [
+          PRACTICE_KEY.positions[0],
+          PRACTICE_KEY.positions[1],
+          (PRACTICE_KEY.positions[2] + r) % 26,
+        ] as Settings["positions"],
+      };
       total += survivors(wrong, loop).length;
     }
     // On average a wrong setting lets through about one guess in 26
@@ -77,15 +97,21 @@ describe("the statistics, step by step", async () => {
   const numbers = (t: string) => Uint8Array.from(t, (c) => c.charCodeAt(0) - 65);
 
   it("climbs from no cables to all six, the score rising every step", () => {
-    const steps = climbHistory(CODEBREAKER_PRACTICE[0].ciphertext, { ...SIX_CABLE_KEY, plugboard: [] }, "german");
+    const steps = climbHistory(
+      CODEBREAKER_PRACTICE[0].ciphertext,
+      { ...SIX_CABLE_KEY, plugboard: [] },
+      "german",
+    );
     expect(steps[0].plugboard).toEqual([]);
     expect([...steps.at(-1)!.plugboard].sort()).toEqual([...SIX_CABLE_KEY.plugboard].sort());
-    for (let i = 1; i < steps.length; i++) expect(steps[i].score).toBeGreaterThan(steps[i - 1].score);
+    for (let i = 1; i < steps.length; i++)
+      expect(steps[i].score).toBeGreaterThan(steps[i - 1].score);
     expect(steps.at(-1)!.text.startsWith("ANXDASXOBERKOMMANDO")).toBe(true);
   });
 
   it("rises with how much of the text is right", () => {
-    const text = "ANXDASXOBERKOMMANDOXDERXWEHRMACHTXDIEXUEBUNGXDERXDRITTENXDIVISIONXBEGINNTXAMXMONTAGXUMXSECHSXUHRXDIEXTRUPPENXSAMMELNXSICH";
+    const text =
+      "ANXDASXOBERKOMMANDOXDERXWEHRMACHTXDIEXUEBUNGXDERXDRITTENXDIVISIONXBEGINNTXAMXMONTAGXUMXSECHSXUHRXDIEXTRUPPENXSAMMELNXSICH";
     const iocs = [0, 0.5, 1].map((share) => indexOfCoincidence(numbers(partlyRight(text, share))));
     expect(iocs[0]).toBeLessThan(iocs[1]);
     expect(iocs[1]).toBeLessThan(iocs[2]);

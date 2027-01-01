@@ -1,6 +1,20 @@
 import { describe, expect, it } from "vitest";
-import { bigramScore, breakCipher, DEFAULT_OPTIONS, indexOfCoincidence, looksReadable, type Options } from "@/lib/codebreaker";
-import { DEFAULT_SETTINGS, encipher, lettersToPositions, type RotorName, type Settings } from "@/lib/enigma";
+
+import {
+  bigramScore,
+  breakCipher,
+  DEFAULT_OPTIONS,
+  indexOfCoincidence,
+  looksReadable,
+  type Options,
+} from "@/lib/codebreaker";
+import {
+  DEFAULT_SETTINGS,
+  encipher,
+  lettersToPositions,
+  type RotorName,
+  type Settings,
+} from "@/lib/enigma";
 import { CODEBREAKER_PRACTICE } from "@/lib/messages";
 
 const GERMAN =
@@ -40,7 +54,11 @@ describe("breaking a message with no key", () => {
 
   it("copes with a double step part-way through", () => {
     // The middle rotor sits one short of its notch, so it double-steps and carries the left rotor
-    const settings = key({ positions: lettersToPositions("QPE"), rings: [4, 2, 9], plugboard: ["AR", "GK", "OX", "BM"] });
+    const settings = key({
+      positions: lettersToPositions("QPE"),
+      rings: [4, 2, 9],
+      plugboard: ["AR", "GK", "OX", "BM"],
+    });
     const result = breakCipher(encipher(settings, GERMAN).text, QUICK);
     if (result.stage !== "done") throw new Error("no result");
     expect(result.text).toBe(GERMAN);
@@ -54,7 +72,9 @@ describe("breaking a message with no key", () => {
   });
 
   it("admits defeat on a short message with ten cables", () => {
-    const settings = key({ plugboard: ["AR", "GK", "OX", "BM", "TZ", "HL", "CW", "DY", "FN", "JQ"] });
+    const settings = key({
+      plugboard: ["AR", "GK", "OX", "BM", "TZ", "HL", "CW", "DY", "FN", "JQ"],
+    });
     const result = breakCipher(encipher(settings, GERMAN.slice(0, 150)).text, QUICK);
     if (result.stage !== "done") throw new Error("no result");
     expect(looksReadable(result.score, "german")).toBe(false);
@@ -71,7 +91,9 @@ describe("the statistics", () => {
 
   it("scores real text above scrambled text", () => {
     const scrambled = encipher(key({}), GERMAN).text;
-    expect(bigramScore(numbers(GERMAN), "german")).toBeGreaterThan(bigramScore(numbers(scrambled), "german") + 1);
+    expect(bigramScore(numbers(GERMAN), "german")).toBeGreaterThan(
+      bigramScore(numbers(scrambled), "german") + 1,
+    );
     expect(looksReadable(bigramScore(numbers(GERMAN), "german"), "german")).toBe(true);
     expect(looksReadable(bigramScore(numbers(ENGLISH), "english"), "english")).toBe(true);
   });
@@ -81,12 +103,18 @@ describe("the practice intercepts", () => {
   // Searching only the rotors each was made with keeps these quick; the page searches all five
   const attempt = (id: string, rotors: RotorName[]) => {
     const practice = CODEBREAKER_PRACTICE.find((p) => p.id === id)!;
-    const result = breakCipher(practice.ciphertext, { ...DEFAULT_OPTIONS, rotors, language: practice.language });
+    const result = breakCipher(practice.ciphertext, {
+      ...DEFAULT_OPTIONS,
+      rotors,
+      language: practice.language,
+    });
     if (result.stage !== "done") throw new Error("no result");
     return looksReadable(result.score, practice.language);
   };
 
-  it("breaks the six-cable message", () => expect(attempt("six-cables", ["II", "V", "III"])).toBe(true));
+  it("breaks the six-cable message", () =>
+    expect(attempt("six-cables", ["II", "V", "III"])).toBe(true));
   it("breaks the English message", () => expect(attempt("english", ["I", "IV", "V"])).toBe(true));
-  it("can't break the ten-cable message", () => expect(attempt("ten-cables", ["IV", "I", "II"])).toBe(false));
+  it("can't break the ten-cable message", () =>
+    expect(attempt("ten-cables", ["IV", "I", "II"])).toBe(false));
 });

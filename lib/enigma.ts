@@ -81,7 +81,12 @@ export function validate(settings: Settings): string[] {
   if (!allowed.includes(settings.reflector)) {
     errors.push(`The ${settings.model} takes reflector ${allowed.join(" or ")}.`);
   }
-  const numbers = [...settings.rings, ...settings.positions, settings.greekRing, settings.greekPosition];
+  const numbers = [
+    ...settings.rings,
+    ...settings.positions,
+    settings.greekRing,
+    settings.greekPosition,
+  ];
   if (numbers.some((n) => !Number.isInteger(n) || n < 0 || n > 25)) {
     errors.push("Rings and positions run from A to Z.");
   }
@@ -131,7 +136,13 @@ export function step(settings: Settings): [number, number, number] {
  * Passes a contact through a wheel. Turning the wheel by its position and back
  * by its ring setting shifts which wire the current meets.
  */
-function throughWheel(spec: WheelSpec, signal: number, position: number, ring: number, inverse: boolean) {
+function throughWheel(
+  spec: WheelSpec,
+  signal: number,
+  position: number,
+  ring: number,
+  inverse: boolean,
+) {
   const shift = position - ring;
   const contact = mod(signal + shift);
   const wired = inverse ? spec.wiring.indexOf(toLetter(contact)) : toIndex(spec.wiring[contact]);
@@ -156,14 +167,30 @@ export type Keypress = {
 /** Presses one key: steps the rotors, then follows the current to a lamp. */
 export function press(settings: Settings, letter: string): Keypress {
   const input = letter.toUpperCase();
-  if (input.length !== 1 || toIndex(input) < 0) throw new Error(`${JSON.stringify(letter)} is not a key`);
+  if (input.length !== 1 || toIndex(input) < 0)
+    throw new Error(`${JSON.stringify(letter)} is not a key`);
 
   const positions = step(settings);
   const plugs = plugboardMap(settings.plugboard);
   const wheels: { stage: Stage; spec: WheelSpec; position: number; ring: number }[] = [
-    { stage: "right", spec: ROTORS[settings.rotors[2]], position: positions[2], ring: settings.rings[2] },
-    { stage: "middle", spec: ROTORS[settings.rotors[1]], position: positions[1], ring: settings.rings[1] },
-    { stage: "left", spec: ROTORS[settings.rotors[0]], position: positions[0], ring: settings.rings[0] },
+    {
+      stage: "right",
+      spec: ROTORS[settings.rotors[2]],
+      position: positions[2],
+      ring: settings.rings[2],
+    },
+    {
+      stage: "middle",
+      spec: ROTORS[settings.rotors[1]],
+      position: positions[1],
+      ring: settings.rings[1],
+    },
+    {
+      stage: "left",
+      spec: ROTORS[settings.rotors[0]],
+      position: positions[0],
+      ring: settings.rings[0],
+    },
   ];
   if (settings.model === "M4") {
     wheels.push({
@@ -182,9 +209,11 @@ export function press(settings: Settings, letter: string): Keypress {
   };
 
   hop("plugboard", "in", plugs[signal]);
-  for (const w of wheels) hop(w.stage, "in", throughWheel(w.spec, signal, w.position, w.ring, false));
+  for (const w of wheels)
+    hop(w.stage, "in", throughWheel(w.spec, signal, w.position, w.ring, false));
   hop("reflector", "turn", toIndex(REFLECTORS[settings.reflector][signal]));
-  for (const w of [...wheels].reverse()) hop(w.stage, "out", throughWheel(w.spec, signal, w.position, w.ring, true));
+  for (const w of [...wheels].reverse())
+    hop(w.stage, "out", throughWheel(w.spec, signal, w.position, w.ring, true));
   hop("plugboard", "out", plugs[signal]);
 
   return { input, output: toLetter(signal), before: settings.positions, positions, path };
@@ -194,7 +223,10 @@ export function press(settings: Settings, letter: string): Keypress {
  * Types a whole message, ignoring anything that isn't a letter, and returns
  * the text along with where the rotors finished.
  */
-export function encipher(settings: Settings, text: string): { text: string; positions: [number, number, number] } {
+export function encipher(
+  settings: Settings,
+  text: string,
+): { text: string; positions: [number, number, number] } {
   let current = settings;
   let out = "";
   for (const ch of text.toUpperCase()) {

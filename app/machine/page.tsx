@@ -1,7 +1,8 @@
 "use client";
 
-import { Suspense } from "react";
 import { useSearchParams } from "next/navigation";
+import { Suspense } from "react";
+
 import { Bench } from "@/components/machine/bench";
 import { readAddress, readSecret } from "@/lib/share";
 
@@ -9,7 +10,12 @@ import { readAddress, readSecret } from "@/lib/share";
 function FromLink() {
   const params = useSearchParams();
   const cipher = readSecret(params.toString());
-  return <Bench lesson={params.get("lesson")} incoming={cipher ? { cipher, ...readAddress(params.toString()) } : null} />;
+  return (
+    <Bench
+      lesson={params.get("lesson")}
+      incoming={cipher ? { cipher, ...readAddress(params.toString()) } : null}
+    />
+  );
 }
 
 export default function MachinePage() {

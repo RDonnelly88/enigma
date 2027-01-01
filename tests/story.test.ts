@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+
 import { DEFAULT_SETTINGS, ROTORS, lettersToPositions, validate } from "@/lib/enigma";
 import { letterCounts, profile, substitute } from "@/lib/story/frequency";
 import { keySheet, settingsFor } from "@/lib/story/keysheet";

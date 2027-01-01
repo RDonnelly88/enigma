@@ -1,5 +1,5 @@
-import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import Link from "next/link";
 
 const PAGES = [
   {
@@ -44,7 +44,8 @@ export function Onward() {
             <p className="mt-3 font-serif text-lg leading-relaxed text-room-ink/85">{p.text}</p>
           </div>
           <span className="inline-flex items-center gap-2 text-sm font-semibold text-brass">
-            Read on <ArrowRight className="size-4 transition-transform group-hover:translate-x-1 motion-reduce:transition-none" />
+            Read on{" "}
+            <ArrowRight className="size-4 transition-transform group-hover:translate-x-1 motion-reduce:transition-none" />
           </span>
         </Link>
       ))}

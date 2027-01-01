@@ -51,20 +51,20 @@ npm run e2e       # Playwright, desktop and phone
 
 ## Where things live
 
-| | |
-|---|---|
-| `lib/enigma.ts` | The machine itself: pure functions, no UI |
-| `lib/messages.ts` | The historical intercepts and the practice messages |
-| `lib/crib.ts` | Crib positions and the Bombe's menu |
-| `lib/codebreaker.ts` | The ciphertext-only attack; `lib/corpus.ts` is the text it learns letter pairs from |
-| `hooks/use-machine.ts` | Machine state for the page: settings, tape, held key |
-| `components/machine/` | Keyboard, lampboard, rotors, plugboard, the lid and the wiring view |
-| `components/story/` | The story's interactive diagrams |
-| `components/ui/` | The design system: slider, rail, chapter, demo frame, column chart |
-| `lib/story/` | The logic behind the story's diagrams: key sheets, stepping, frequencies, the 1930s procedure, Rejewski's cycles and Turing's loop test |
-| `components/breaking/` | The breaking pages' interactive diagrams |
-| `tests/` | The machine checked against known historical settings and messages |
-| `e2e/` | Playwright; `screenshots.spec.ts` is the visual record |
+|                        |                                                                                                                                         |
+| ---------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| `lib/enigma.ts`        | The machine itself: pure functions, no UI                                                                                               |
+| `lib/messages.ts`      | The historical intercepts and the practice messages                                                                                     |
+| `lib/crib.ts`          | Crib positions and the Bombe's menu                                                                                                     |
+| `lib/codebreaker.ts`   | The ciphertext-only attack; `lib/corpus.ts` is the text it learns letter pairs from                                                     |
+| `hooks/use-machine.ts` | Machine state for the page: settings, tape, held key                                                                                    |
+| `components/machine/`  | Keyboard, lampboard, rotors, plugboard, the lid and the wiring view                                                                     |
+| `components/story/`    | The story's interactive diagrams                                                                                                        |
+| `components/ui/`       | The design system: slider, rail, chapter, demo frame, column chart                                                                      |
+| `lib/story/`           | The logic behind the story's diagrams: key sheets, stepping, frequencies, the 1930s procedure, Rejewski's cycles and Turing's loop test |
+| `components/breaking/` | The breaking pages' interactive diagrams                                                                                                |
+| `tests/`               | The machine checked against known historical settings and messages                                                                      |
+| `e2e/`                 | Playwright; `screenshots.spec.ts` is the visual record                                                                                  |
 
 The unit tests are the proof the machine is right: the `AAAAA` → `BDZGO`
 check value, the middle rotor's double step, the two-notch naval rotors, and

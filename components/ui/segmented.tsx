@@ -15,7 +15,11 @@ export function Segmented<T extends string>({
   onChange: (value: T) => void;
 }) {
   return (
-    <div role="radiogroup" aria-label={label} className="inline-flex rounded-full border border-panel-edge bg-room p-1">
+    <div
+      role="radiogroup"
+      aria-label={label}
+      className="inline-flex rounded-full border border-panel-edge bg-room p-1"
+    >
       {options.map((o) => (
         <button
           key={o.value}

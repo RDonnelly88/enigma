@@ -16,7 +16,10 @@ test("machine", async ({ page }, { project }) => {
   await page.screenshot({ path: `e2e/screenshots/${project.name}-machine.png`, fullPage: true });
   await page.mouse.up();
   await page.getByRole("tab", { name: "Trace" }).click();
-  await page.getByRole("button", { name: /Rotor .+, on the way in/ }).first().click();
+  await page
+    .getByRole("button", { name: /Rotor .+, on the way in/ })
+    .first()
+    .click();
   await page.screenshot({ path: `e2e/screenshots/${project.name}-explained.png`, fullPage: true });
 });
 
@@ -24,7 +27,10 @@ test("crib", async ({ page }, { project }) => {
   await page.goto("/crib");
   await page.getByRole("button", { name: "Position 24, possible" }).click();
   await page.screenshot({ path: `e2e/screenshots/${project.name}-crib.png`, fullPage: true });
-  await page.getByRole("button", { name: /ruled out$/ }).first().click();
+  await page
+    .getByRole("button", { name: /ruled out$/ })
+    .first()
+    .click();
   await page.screenshot({ path: `e2e/screenshots/${project.name}-crib-clash.png` });
 });
 
@@ -34,7 +40,10 @@ test("codebreaker", async ({ page }, { project }) => {
   await page.getByRole("button", { name: /English/ }).click();
   await page.getByRole("button", { name: "Break it" }).click();
   await page.getByTestId("verdict").waitFor({ timeout: 200_000 });
-  await page.screenshot({ path: `e2e/screenshots/${project.name}-codebreaker.png`, fullPage: true });
+  await page.screenshot({
+    path: `e2e/screenshots/${project.name}-codebreaker.png`,
+    fullPage: true,
+  });
 });
 
 test("story", async ({ page }, { project }) => {
@@ -46,7 +55,10 @@ test("breaking pages", async ({ page }, { project }) => {
   await page.goto("/crib");
   await page.screenshot({ path: `e2e/screenshots/${project.name}-crib-story.png`, fullPage: true });
   await page.goto("/codebreaker");
-  await page.screenshot({ path: `e2e/screenshots/${project.name}-codebreaker-story.png`, fullPage: true });
+  await page.screenshot({
+    path: `e2e/screenshots/${project.name}-codebreaker-story.png`,
+    fullPage: true,
+  });
 });
 
 test("the U-boat war", async ({ page }, { project }) => {
@@ -81,16 +93,25 @@ test("certificate", async ({ page }, { project }) => {
   const { QUESTIONS } = await import("../lib/quiz");
   await page.goto("/certificate");
   await page.waitForLoadState("networkidle");
-  await page.getByTestId("quiz").getByRole("radio", { name: QUESTIONS[0].options[0], exact: true }).click();
+  await page
+    .getByTestId("quiz")
+    .getByRole("radio", { name: QUESTIONS[0].options[0], exact: true })
+    .click();
   await page.screenshot({ path: `e2e/screenshots/${project.name}-quiz.png`, fullPage: true });
   await page.getByRole("button", { name: "Next question" }).click();
   for (let i = 1; i < QUESTIONS.length; i++) {
-    await page.getByTestId("quiz").getByRole("radio", { name: QUESTIONS[i].options[QUESTIONS[i].answer], exact: true }).click();
+    await page
+      .getByTestId("quiz")
+      .getByRole("radio", { name: QUESTIONS[i].options[QUESTIONS[i].answer], exact: true })
+      .click();
     await page.getByRole("button", { name: /Next question|See my score/ }).click();
   }
   await page.getByLabel("Your name").fill("Joan Clarke");
   await page.getByRole("button", { name: "Make my certificate" }).click();
-  await page.screenshot({ path: `e2e/screenshots/${project.name}-certificate.png`, fullPage: true });
+  await page.screenshot({
+    path: `e2e/screenshots/${project.name}-certificate.png`,
+    fullPage: true,
+  });
 });
 
 test("in short, in the dark", async ({ page }, { project }) => {
@@ -107,18 +128,23 @@ test("break an intercept", async ({ page }, { project }) => {
   const { CHALLENGE, menuAt } = await import("../lib/story/challenge");
   const { testLetter } = await import("../lib/story/bombe-run");
   const { QUESTIONS } = await import("../lib/quiz");
-  const shot = (name: string) => page.screenshot({ path: `e2e/screenshots/${project.name}-break-${name}.png`, fullPage: true });
+  const shot = (name: string) =>
+    page.screenshot({ path: `e2e/screenshots/${project.name}-break-${name}.png`, fullPage: true });
   await page.goto("/certificate");
   await page.waitForLoadState("networkidle");
   await page.getByRole("tab", { name: /Break an intercept/ }).click();
   await shot("brief");
   await page.getByRole("button", { name: "Start the clock" }).click();
-  for (let i = 0; i < 3; i++) await page.getByRole("button", { name: "Move the crib right" }).click();
+  for (let i = 0; i < 3; i++)
+    await page.getByRole("button", { name: "Move the crib right" }).click();
   await shot("crib");
-  for (let i = 3; i < CHALLENGE.cribAt; i++) await page.getByRole("button", { name: "Move the crib right" }).click();
+  for (let i = 3; i < CHALLENGE.cribAt; i++)
+    await page.getByRole("button", { name: "Move the crib right" }).click();
   await page.getByRole("button", { name: "Lock it in" }).click();
   await shot("menu");
-  await page.getByRole("button", { name: `Letter ${testLetter(menuAt(CHALLENGE.cribAt))}` }).click();
+  await page
+    .getByRole("button", { name: `Letter ${testLetter(menuAt(CHALLENGE.cribAt))}` })
+    .click();
   await page.getByRole("button", { name: /^Wire the Bombe/ }).click();
   await page.getByRole("button", { name: "Start the Bombes" }).click();
   await page.getByTestId("bombe-stop").waitFor({ timeout: 60_000 });
@@ -136,7 +162,10 @@ test("break an intercept", async ({ page }, { project }) => {
   await shot("result");
   await page.getByRole("button", { name: "See your certificate" }).click();
   for (let i = 0; i < QUESTIONS.length; i++) {
-    await page.getByTestId("quiz").getByRole("radio", { name: QUESTIONS[i].options[QUESTIONS[i].answer], exact: true }).click();
+    await page
+      .getByTestId("quiz")
+      .getByRole("radio", { name: QUESTIONS[i].options[QUESTIONS[i].answer], exact: true })
+      .click();
     await page.getByRole("button", { name: /Next question|See my score/ }).click();
   }
   await page.getByLabel("Your name").fill("Mavis Batey");
@@ -154,7 +183,10 @@ test("glossary", async ({ page }, { project }) => {
   await page.keyboard.press("Escape");
   await page.evaluate(() => document.documentElement.setAttribute("data-theme", "dark"));
   await page.getByRole("button", { name: "Open the glossary" }).click();
-  await page.getByRole("dialog").getByRole("button", { name: /^Plugboard/ }).click();
+  await page
+    .getByRole("dialog")
+    .getByRole("button", { name: /^Plugboard/ })
+    .click();
   await page.getByRole("button", { name: "Socket A" }).click();
   await page.getByRole("button", { name: "Socket E" }).click();
   await page.screenshot({ path: `e2e/screenshots/${project.name}-glossary-dark.png` });

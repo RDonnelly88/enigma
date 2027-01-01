@@ -1,8 +1,9 @@
 "use client";
 
-import { useRef, useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { ChevronDown, ChevronUp } from "lucide-react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { useRef, useState } from "react";
+
 import { toLetter } from "@/lib/enigma";
 import { playRotor } from "@/lib/sound";
 
@@ -47,12 +48,22 @@ export function RotorWindow({ label, position, onTurn }: Props) {
               className="absolute inset-0 flex flex-col items-center justify-center font-stencil font-bold text-paper-ink"
               initial={reduced ? false : { y: direction >= 0 ? "33%" : "-33%" }}
               animate={{ y: 0 }}
-              exit={reduced ? { opacity: 0, transition: { duration: 0 } } : { y: direction >= 0 ? "-33%" : "33%" }}
+              exit={
+                reduced
+                  ? { opacity: 0, transition: { duration: 0 } }
+                  : { y: direction >= 0 ? "-33%" : "33%" }
+              }
               transition={{ type: "spring", stiffness: 700, damping: 40 }}
             >
-              <span className="text-sm leading-6 text-paper-muted sm:text-base sm:leading-7">{toLetter(position - 1)}</span>
-              <span className="text-3xl leading-10 sm:text-4xl sm:leading-12">{toLetter(position)}</span>
-              <span className="text-sm leading-6 text-paper-muted sm:text-base sm:leading-7">{toLetter(position + 1)}</span>
+              <span className="text-sm leading-6 text-paper-muted sm:text-base sm:leading-7">
+                {toLetter(position - 1)}
+              </span>
+              <span className="text-3xl leading-10 sm:text-4xl sm:leading-12">
+                {toLetter(position)}
+              </span>
+              <span className="text-sm leading-6 text-paper-muted sm:text-base sm:leading-7">
+                {toLetter(position + 1)}
+              </span>
             </motion.div>
           </AnimatePresence>
         </output>
@@ -113,7 +124,9 @@ export function RotorWindow({ label, position, onTurn }: Props) {
           </div>
         )}
       </div>
-      <span className="font-stencil text-xs font-semibold tracking-widest text-case-muted uppercase">{label}</span>
+      <span className="font-stencil text-xs font-semibold tracking-widest text-case-muted uppercase">
+        {label}
+      </span>
     </div>
   );
 }

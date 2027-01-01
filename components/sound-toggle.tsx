@@ -1,6 +1,7 @@
 "use client";
 
 import { Volume2, VolumeX } from "lucide-react";
+
 import { useSound } from "@/hooks/use-preference";
 import { choose } from "@/lib/preferences";
 

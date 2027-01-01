@@ -1,6 +1,8 @@
 import { expect, test } from "@playwright/test";
 
-test("an underlined word opens the glossary at it, and the visual can be played with", async ({ page }) => {
+test("an underlined word opens the glossary at it, and the visual can be played with", async ({
+  page,
+}) => {
   await page.goto("/crib");
   await page.waitForLoadState("networkidle");
   await page.getByRole("button", { name: "crib", exact: true }).first().click();

@@ -1,11 +1,19 @@
 "use client";
 
-import { useBombeSound } from "@/hooks/use-bombe-sound";
 import { useEffect, useRef, useState } from "react";
+
+import { useBombeSound } from "@/hooks/use-bombe-sound";
 import { cn } from "@/lib/cn";
-import { ALPHABET, DEFAULT_SETTINGS, REFLECTORS, encipher, step, type Settings } from "@/lib/enigma";
-import { MORSE } from "@/lib/morse";
+import {
+  ALPHABET,
+  DEFAULT_SETTINGS,
+  REFLECTORS,
+  encipher,
+  step,
+  type Settings,
+} from "@/lib/enigma";
 import type { Visual } from "@/lib/glossary";
+import { MORSE } from "@/lib/morse";
 import { profile } from "@/lib/story/frequency";
 
 /** Small things to poke at inside a glossary card, one for each kind of idea. */
@@ -19,7 +27,8 @@ export function GlossaryVisual({ kind }: { kind: Visual }) {
 }
 
 const chip = "grid size-7 place-items-center rounded font-type text-sm";
-const button = "rounded-full border border-panel-edge px-3 py-1 text-xs font-semibold hover:border-brass";
+const button =
+  "rounded-full border border-panel-edge px-3 py-1 text-xs font-semibold hover:border-brass";
 
 function Shift() {
   const [by, setBy] = useState(3);
@@ -29,7 +38,15 @@ function Shift() {
     <div className="flex flex-col gap-2">
       <label className="flex items-center gap-3">
         <span className="text-xs font-semibold text-room-muted">Shift each letter by</span>
-        <input type="range" min={1} max={25} value={by} onChange={(e) => setBy(Number(e.target.value))} className="slider flex-1" aria-label="Shift" />
+        <input
+          type="range"
+          min={1}
+          max={25}
+          value={by}
+          onChange={(e) => setBy(Number(e.target.value))}
+          className="slider flex-1"
+          aria-label="Shift"
+        />
         <span className="w-6 text-right font-stencil text-lg font-bold">{by}</span>
       </label>
       <div className="flex gap-1">
@@ -41,7 +58,9 @@ function Shift() {
           </div>
         ))}
       </div>
-      <p className="text-xs text-room-muted">The shift is the key. Anyone who knows it shifts back and reads the message.</p>
+      <p className="text-xs text-room-muted">
+        The shift is the key. Anyone who knows it shifts back and reads the message.
+      </p>
     </div>
   );
 }
@@ -60,7 +79,10 @@ function Lamp() {
           <span
             key={i}
             className="grid size-9 place-items-center rounded-full border-2 border-metal-dark font-stencil text-lg font-bold transition-colors motion-reduce:transition-none"
-            style={{ background: sealed ? "var(--lamp-on)" : "var(--paper)", color: sealed ? "var(--lamp-ink-on)" : "var(--paper-ink)" }}
+            style={{
+              background: sealed ? "var(--lamp-on)" : "var(--paper)",
+              color: sealed ? "var(--lamp-ink-on)" : "var(--paper-ink)",
+            }}
           >
             {ch}
           </span>
@@ -70,9 +92,13 @@ function Lamp() {
         <button type="button" className={button} onClick={() => setSealed((s) => !s)}>
           {sealed ? "Decipher it" : "Encipher it"}
         </button>
-        <span className="text-xs text-room-muted">{sealed ? "Ciphertext, as sent" : "Plaintext, as written"}</span>
+        <span className="text-xs text-room-muted">
+          {sealed ? "Ciphertext, as sent" : "Plaintext, as written"}
+        </span>
       </div>
-      <p className="text-xs text-room-muted">On Enigma the same settings do both: type either word and the other lights up.</p>
+      <p className="text-xs text-room-muted">
+        On Enigma the same settings do both: type either word and the other lights up.
+      </p>
     </div>
   );
 }
@@ -146,15 +172,24 @@ function Reflector() {
             type="button"
             onClick={() => setPick(ch)}
             aria-pressed={ch === pick}
-            className={cn(chip, "size-6 text-xs", ch === pick ? "bg-brass text-brass-ink" : ch === partner ? "bg-brass-soft font-bold" : "hover:bg-panel")}
+            className={cn(
+              chip,
+              "size-6 text-xs",
+              ch === pick
+                ? "bg-brass text-brass-ink"
+                : ch === partner
+                  ? "bg-brass-soft font-bold"
+                  : "hover:bg-panel",
+            )}
           >
             {ch}
           </button>
         ))}
       </div>
       <p>
-        <span className="font-type font-bold">{pick}</span> goes in and comes back as <span className="font-type font-bold">{partner}</span>, and{" "}
-        {partner} as {pick}. Never as itself.
+        <span className="font-type font-bold">{pick}</span> goes in and comes back as{" "}
+        <span className="font-type font-bold">{partner}</span>, and {partner} as {pick}. Never as
+        itself.
       </p>
     </div>
   );
@@ -187,7 +222,11 @@ function Plug() {
             aria-label={`Socket ${ch}`}
             className={cn(
               "grid size-7 place-items-center rounded-full border-2 font-stencil text-xs font-bold text-case-ink",
-              cable.includes(ch) ? "border-cable bg-cable/60" : holding === ch ? "border-lamp-on" : "border-metal-dark",
+              cable.includes(ch)
+                ? "border-cable bg-cable/60"
+                : holding === ch
+                  ? "border-lamp-on"
+                  : "border-metal-dark",
             )}
           >
             {ch}
@@ -220,8 +259,21 @@ function Crib() {
           const clash = crib === c;
           return (
             <span key={i} className="contents">
-              <span className={cn("w-5 text-center", clash && "rounded-t bg-signal-turn/30 font-bold")}>{c}</span>
-              <span className={cn("w-5 text-center", crib === null ? "text-transparent" : clash ? "rounded-b bg-signal-turn/30 font-bold" : "bg-brass-soft")}>
+              <span
+                className={cn("w-5 text-center", clash && "rounded-t bg-signal-turn/30 font-bold")}
+              >
+                {c}
+              </span>
+              <span
+                className={cn(
+                  "w-5 text-center",
+                  crib === null
+                    ? "text-transparent"
+                    : clash
+                      ? "rounded-b bg-signal-turn/30 font-bold"
+                      : "bg-brass-soft",
+                )}
+              >
                 {crib ?? "·"}
               </span>
             </span>
@@ -229,13 +281,27 @@ function Crib() {
         })}
       </div>
       <div className="flex items-center gap-3">
-        <button type="button" className={button} disabled={at === 0} onClick={() => setAt((a) => a - 1)} aria-label="Slide the crib left">
+        <button
+          type="button"
+          className={button}
+          disabled={at === 0}
+          onClick={() => setAt((a) => a - 1)}
+          aria-label="Slide the crib left"
+        >
           ←
         </button>
-        <button type="button" className={button} disabled={at === CRIB_CIPHER.length - CRIB.length} onClick={() => setAt((a) => a + 1)} aria-label="Slide the crib right">
+        <button
+          type="button"
+          className={button}
+          disabled={at === CRIB_CIPHER.length - CRIB.length}
+          onClick={() => setAt((a) => a + 1)}
+          aria-label="Slide the crib right"
+        >
           →
         </button>
-        <span className={cn("text-xs font-semibold", clashes ? "text-signal-turn" : "text-signal-in")}>
+        <span
+          className={cn("text-xs font-semibold", clashes ? "text-signal-turn" : "text-signal-in")}
+        >
           {clashes ? "A letter lands on itself: it can’t go here" : "No clash: it could go here"}
         </span>
       </div>
@@ -249,9 +315,12 @@ function Bombe() {
   useBombeSound(running);
   const timer = useRef<ReturnType<typeof setInterval> | null>(null);
   const STOP = 4 * 676 + 13 * 26 + 2;
-  useEffect(() => () => {
-    if (timer.current) clearInterval(timer.current);
-  }, []);
+  useEffect(
+    () => () => {
+      if (timer.current) clearInterval(timer.current);
+    },
+    [],
+  );
   const run = () => {
     if (timer.current) clearInterval(timer.current);
     let at = 0;
@@ -271,7 +340,10 @@ function Bombe() {
     <div className="flex items-center gap-3">
       <div className="crinkle flex gap-1.5 rounded-md border border-case-edge p-2">
         {drums.map((d, i) => (
-          <span key={i} className="grid size-8 place-items-center rounded-full border-2 border-metal-dark bg-paper font-stencil text-sm font-bold text-paper-ink">
+          <span
+            key={i}
+            className="grid size-8 place-items-center rounded-full border-2 border-metal-dark bg-paper font-stencil text-sm font-bold text-paper-ink"
+          >
             {ALPHABET[d]}
           </span>
         ))}
@@ -280,7 +352,13 @@ function Bombe() {
         <button type="button" className={button} onClick={run} disabled={running}>
           {running ? "Testing settings…" : n === STOP ? "Run it again" : "Run the Bombe"}
         </button>
-        <span className="text-xs text-room-muted">{n === STOP ? "Stop! A setting that fits the crib." : running ? "Every wrong setting rejected." : ""}</span>
+        <span className="text-xs text-room-muted">
+          {n === STOP
+            ? "Stop! A setting that fits the crib."
+            : running
+              ? "Every wrong setting rejected."
+              : ""}
+        </span>
       </div>
     </div>
   );
@@ -295,10 +373,16 @@ function Freq() {
   const most = top[0].count;
   return (
     <div className="flex flex-col gap-2">
-      <div className="flex h-20 items-end gap-1.5" aria-label={`Commonest letters: ${top.map((t) => `${t.letter} ${t.count}`).join(", ")}`}>
+      <div
+        className="flex h-20 items-end gap-1.5"
+        aria-label={`Commonest letters: ${top.map((t) => `${t.letter} ${t.count}`).join(", ")}`}
+      >
         {top.map((t, i) => (
           <div key={t.letter} className="flex flex-1 flex-col items-center gap-0.5">
-            <div className={cn("w-full rounded-t", i === 0 ? "bg-chart-accent" : "bg-chart-mark")} style={{ height: `${(t.count / most) * 60}px` }} />
+            <div
+              className={cn("w-full rounded-t", i === 0 ? "bg-chart-accent" : "bg-chart-mark")}
+              style={{ height: `${(t.count / most) * 60}px` }}
+            />
             <span className="font-type text-xs">{t.letter}</span>
           </div>
         ))}
@@ -307,7 +391,9 @@ function Freq() {
         <button type="button" className={button} onClick={() => setScrambled((s) => !s)}>
           {scrambled ? "Show the German" : "Encipher it on Enigma"}
         </button>
-        <span className="text-xs text-room-muted">{scrambled ? "Flatter: the fingerprint is smeared." : "Lumpy: E towers over the rest."}</span>
+        <span className="text-xs text-room-muted">
+          {scrambled ? "Flatter: the fingerprint is smeared." : "Lumpy: E towers over the rest."}
+        </span>
       </div>
     </div>
   );
@@ -315,7 +401,10 @@ function Freq() {
 
 function Morse() {
   const [word, setWord] = useState("SOS");
-  const clean = word.toUpperCase().replace(/[^A-Z]/g, "").slice(0, 8);
+  const clean = word
+    .toUpperCase()
+    .replace(/[^A-Z]/g, "")
+    .slice(0, 8);
   return (
     <div className="flex flex-col gap-2">
       <input
@@ -329,7 +418,10 @@ function Morse() {
           <div key={i} className="flex flex-col items-center gap-1">
             <span className="flex items-center gap-1" aria-label={`${ch}: ${MORSE[ch]}`}>
               {MORSE[ch].split("").map((s, j) => (
-                <span key={j} className={cn("h-2 rounded-full bg-brass", s === "." ? "w-2" : "w-6")} />
+                <span
+                  key={j}
+                  className={cn("h-2 rounded-full bg-brass", s === "." ? "w-2" : "w-6")}
+                />
               ))}
             </span>
             <span className="font-type text-xs">{ch}</span>

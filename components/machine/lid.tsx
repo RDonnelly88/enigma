@@ -1,5 +1,6 @@
 "use client";
 
+import { cn } from "@/lib/cn";
 import {
   ALPHABET,
   GREEK_ROTORS,
@@ -11,7 +12,7 @@ import {
   type RotorName,
   type Settings,
 } from "@/lib/enigma";
-import { cn } from "@/lib/cn";
+
 import { LidGuide } from "./lid-guide";
 
 const SLOTS = ["Left", "Middle", "Right"] as const;
@@ -19,7 +20,9 @@ const SLOTS = ["Left", "Middle", "Right"] as const;
 function Field({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <label className="flex flex-col gap-1">
-      <span className="text-[11px] font-semibold tracking-widest text-case-muted uppercase">{label}</span>
+      <span className="text-[11px] font-semibold tracking-widest text-case-muted uppercase">
+        {label}
+      </span>
       {children}
     </label>
   );
@@ -29,7 +32,15 @@ const select =
   "rounded-sm border border-case-edge bg-key px-2 py-1.5 font-stencil text-base font-semibold text-case-ink focus-visible:outline-2 focus-visible:outline-lamp-on";
 
 /** Ring settings were marked A to Z on some machines and 01 to 26 on others. */
-function RingSelect({ label, value, onChange }: { label: string; value: number; onChange: (ring: number) => void }) {
+function RingSelect({
+  label,
+  value,
+  onChange,
+}: {
+  label: string;
+  value: number;
+  onChange: (ring: number) => void;
+}) {
   return (
     <Field label={label}>
       <select className={select} value={value} onChange={(e) => onChange(Number(e.target.value))}>
@@ -43,7 +54,13 @@ function RingSelect({ label, value, onChange }: { label: string; value: number; 
   );
 }
 
-export function Lid({ settings, onChange }: { settings: Settings; onChange: (settings: Settings) => void }) {
+export function Lid({
+  settings,
+  onChange,
+}: {
+  settings: Settings;
+  onChange: (settings: Settings) => void;
+}) {
   const set = (patch: Partial<Settings>) => onChange({ ...settings, ...patch });
   const reflectors = settings.model === "M4" ? M4_REFLECTORS : M3_REFLECTORS;
 
@@ -57,12 +74,13 @@ export function Lid({ settings, onChange }: { settings: Settings; onChange: (set
             type="button"
             aria-pressed={settings.model === model}
             onClick={() =>
-              model !== settings.model &&
-              set({ model, reflector: model === "M4" ? "B Thin" : "B" })
+              model !== settings.model && set({ model, reflector: model === "M4" ? "B Thin" : "B" })
             }
             className={cn(
               "rounded-[1px] px-3 py-1 font-stencil text-sm font-bold tracking-wider",
-              settings.model === model ? "bg-metal text-key" : "text-case-muted hover:text-case-ink",
+              settings.model === model
+                ? "bg-metal text-key"
+                : "text-case-muted hover:text-case-ink",
             )}
           >
             {model === "M3" ? "M3 · Army" : "M4 · Navy"}
@@ -72,7 +90,11 @@ export function Lid({ settings, onChange }: { settings: Settings; onChange: (set
 
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
         <Field label="Reflector">
-          <select className={select} value={settings.reflector} onChange={(e) => set({ reflector: e.target.value as ReflectorName })}>
+          <select
+            className={select}
+            value={settings.reflector}
+            onChange={(e) => set({ reflector: e.target.value as ReflectorName })}
+          >
             {reflectors.map((r) => (
               <option key={r} value={r}>
                 {r}
@@ -82,7 +104,11 @@ export function Lid({ settings, onChange }: { settings: Settings; onChange: (set
         </Field>
         {settings.model === "M4" && (
           <Field label="Greek wheel">
-            <select className={select} value={settings.greek} onChange={(e) => set({ greek: e.target.value as GreekName })}>
+            <select
+              className={select}
+              value={settings.greek}
+              onChange={(e) => set({ greek: e.target.value as GreekName })}
+            >
               {Object.keys(GREEK_ROTORS).map((g) => (
                 <option key={g} value={g}>
                   {g}
@@ -121,7 +147,11 @@ export function Lid({ settings, onChange }: { settings: Settings; onChange: (set
 
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
         {settings.model === "M4" && (
-          <RingSelect label="Greek ring" value={settings.greekRing} onChange={(greekRing) => set({ greekRing })} />
+          <RingSelect
+            label="Greek ring"
+            value={settings.greekRing}
+            onChange={(greekRing) => set({ greekRing })}
+          />
         )}
         {SLOTS.map((slot, i) => (
           <RingSelect

@@ -4,7 +4,16 @@
  * where one helps, and the place on the site where the idea is shown at work.
  */
 
-export type Visual = "shift" | "lamp" | "rotor" | "reflector" | "plug" | "crib" | "bombe" | "freq" | "morse";
+export type Visual =
+  | "shift"
+  | "lamp"
+  | "rotor"
+  | "reflector"
+  | "plug"
+  | "crib"
+  | "bombe"
+  | "freq"
+  | "morse";
 
 export type Term = {
   id: string;
@@ -368,8 +377,16 @@ export function searchTerms(query: string) {
   const q = query.trim().toLowerCase();
   if (!q) return TERMS;
   const score = (t: Term) =>
-    t.term.toLowerCase().startsWith(q) ? 0 : (t.aka ?? []).some((a) => a.toLowerCase().includes(q)) || t.term.toLowerCase().includes(q) ? 1 : t.says.toLowerCase().includes(q) ? 2 : 3;
-  return TERMS.filter((t) => score(t) < 3).sort((a, b) => score(a) - score(b) || a.term.localeCompare(b.term));
+    t.term.toLowerCase().startsWith(q)
+      ? 0
+      : (t.aka ?? []).some((a) => a.toLowerCase().includes(q)) || t.term.toLowerCase().includes(q)
+        ? 1
+        : t.says.toLowerCase().includes(q)
+          ? 2
+          : 3;
+  return TERMS.filter((t) => score(t) < 3).sort(
+    (a, b) => score(a) - score(b) || a.term.localeCompare(b.term),
+  );
 }
 
 /**
@@ -377,7 +394,6 @@ export function searchTerms(query: string) {
  * glossary words as [[id|shown words]], or [[id]] to show the term itself.
  */
 const GLOSS = /\[\[([a-z0-9-]+)(?:\|([^\]]+))?\]\]/g;
-
 
 /**
  * The words that mark each term in running text, for underlining the first
@@ -433,7 +449,12 @@ export type Piece = string | { id: string; text: string };
 export function gloss(text: string, seen: Set<string>): Piece[] {
   const spans: { start: number; end: number; id: string; text: string }[] = [];
   for (const m of text.matchAll(GLOSS)) {
-    spans.push({ start: m.index, end: m.index + m[0].length, id: m[1], text: m[2] ?? findTerm(m[1])?.term.toLowerCase() ?? m[1] });
+    spans.push({
+      start: m.index,
+      end: m.index + m[0].length,
+      id: m[1],
+      text: m[2] ?? findTerm(m[1])?.term.toLowerCase() ?? m[1],
+    });
   }
   const free = (start: number, end: number) => spans.every((s) => end <= s.start || start >= s.end);
   for (const [id, form] of FORMS) {

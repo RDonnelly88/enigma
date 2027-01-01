@@ -17,8 +17,16 @@
  * Bletchley Park broke those with cribs and the Bombe instead.
  */
 
-import { ALPHABET, DEFAULT_SETTINGS, REFLECTORS, ROTORS, type ReflectorName, type RotorName, type Settings } from "./enigma";
 import { ENGLISH, GERMAN } from "./corpus";
+import {
+  ALPHABET,
+  DEFAULT_SETTINGS,
+  REFLECTORS,
+  ROTORS,
+  type ReflectorName,
+  type RotorName,
+  type Settings,
+} from "./enigma";
 
 export type Language = "german" | "english";
 
@@ -44,10 +52,13 @@ function bigramModel(language: Language) {
   // Signals traffic wrote X between words, so German keeps it; English drops spaces
   const letters =
     language === "german"
-      ? GERMAN.toUpperCase().trim().replace(/[^A-Z]+/g, "X")
+      ? GERMAN.toUpperCase()
+          .trim()
+          .replace(/[^A-Z]+/g, "X")
       : ENGLISH.toUpperCase().replace(/[^A-Z]/g, "");
   const counts = new Float64Array(676).fill(0.5);
-  for (let i = 1; i < letters.length; i++) counts[(letters.charCodeAt(i - 1) - 65) * 26 + letters.charCodeAt(i) - 65]++;
+  for (let i = 1; i < letters.length; i++)
+    counts[(letters.charCodeAt(i - 1) - 65) * 26 + letters.charCodeAt(i) - 65]++;
   const total = counts.reduce((a, b) => a + b, 0);
   return Float64Array.from(counts, (c) => Math.log(c / total));
 }
@@ -105,7 +116,9 @@ function scramblers(key: Key, length: number) {
     if (middleAtNotch) pl = (pl + 1) % 26;
     if (middleAtNotch || R.notch[pr]) pm = (pm + 1) % 26;
     pr = (pr + 1) % 26;
-    const sl = pl - rl, sm = pm - rm, sr = pr - rr;
+    const sl = pl - rl,
+      sm = pm - rm,
+      sr = pr - rr;
     for (let c = 0; c < 26; c++) {
       let x = MOD[R.forward[MOD[c + sr + 52]] - sr + 52];
       x = MOD[M.forward[MOD[x + sm + 52]] - sm + 52];
@@ -129,12 +142,24 @@ const NO_PLUGS = Uint8Array.from({ length: 26 }, (_, i) => i);
 
 // ---- The attack --------------------------------------------------------------
 
-export type Candidate = { rotors: Key["rotors"]; positions: Key["positions"]; rings: Key["rings"]; ioc: number };
+export type Candidate = {
+  rotors: Key["rotors"];
+  positions: Key["positions"];
+  rings: Key["rings"];
+  ioc: number;
+};
 
 export type Progress =
   | { stage: "rotors"; done: number; total: number; best: Candidate[] }
   | { stage: "rings" }
-  | { stage: "plugs"; candidate: number; of: number; plugboard: string[]; score: number; text: string }
+  | {
+      stage: "plugs";
+      candidate: number;
+      of: number;
+      plugboard: string[];
+      score: number;
+      text: string;
+    }
   | { stage: "done"; settings: Settings; text: string; score: number; ioc: number };
 
 export type Options = {
@@ -154,9 +179,11 @@ export const DEFAULT_OPTIONS: Options = {
 
 function orders(rotors: RotorName[]) {
   const out: Key["rotors"][] = [];
-  for (const a of rotors) for (const b of rotors) for (const c of rotors) {
-    if (a !== b && b !== c && a !== c) out.push([a, b, c]);
-  }
+  for (const a of rotors)
+    for (const b of rotors)
+      for (const c of rotors) {
+        if (a !== b && b !== c && a !== c) out.push([a, b, c]);
+      }
   return out;
 }
 
@@ -189,44 +216,53 @@ function searchRotors(ciphertext: Uint8Array, options: Options, report: (p: Prog
   all.forEach((rotors, done) => {
     const [L, M, R] = rotors.map((r) => WIRING[r]);
     // Everything past the right rotor, for each left and middle offset
-    for (let l = 0; l < 26; l++) for (let m = 0; m < 26; m++) for (let c = 0; c < 26; c++) {
-      let x = MOD[M.forward[MOD[c + m + 52]] - m + 52];
-      x = MOD[L.forward[MOD[x + l + 52]] - l + 52];
-      x = reflector[x];
-      x = MOD[L.inverse[MOD[x + l + 52]] - l + 52];
-      inner[(l * 26 + m) * 26 + c] = MOD[M.inverse[MOD[x + m + 52]] - m + 52];
-    }
+    for (let l = 0; l < 26; l++)
+      for (let m = 0; m < 26; m++)
+        for (let c = 0; c < 26; c++) {
+          let x = MOD[M.forward[MOD[c + m + 52]] - m + 52];
+          x = MOD[L.forward[MOD[x + l + 52]] - l + 52];
+          x = reflector[x];
+          x = MOD[L.inverse[MOD[x + l + 52]] - l + 52];
+          inner[(l * 26 + m) * 26 + c] = MOD[M.inverse[MOD[x + m + 52]] - m + 52];
+        }
 
-    for (let l = 0; l < 26; l++) for (let m = 0; m < 26; m++) for (let r = 0; r < 26; r++) {
-      // Letter i sees the middle rotor moved on q or q + 1 times, q = floor(i / 26)
-      for (let i = 0; i < n; i++) {
-        const s = (r + i + 1) % 26;
-        const into = MOD[R.forward[MOD[ciphertext[i] + s + 52]] - s + 52];
-        const q = (i / 26) | 0;
-        const m0 = (m + q) % 26;
-        const m1 = (m0 + 1) % 26;
-        early[i] = MOD[R.inverse[MOD[inner[(l * 26 + m0) * 26 + into] + s + 52]] - s + 52];
-        late[i] = MOD[R.inverse[MOD[inner[(l * 26 + m1) * 26 + into] + s + 52]] - s + 52];
-      }
-      counts.fill(0);
-      for (let i = 0; i < n; i++) counts[early[i]]++;
-      // First step at press t: letters at or past t within their block of 26 have moved on once more
-      for (let t = 25; t >= 0; t--) {
-        for (let i = t; i < n; i += 26) {
-          counts[early[i]]--;
-          counts[late[i]]++;
+    for (let l = 0; l < 26; l++)
+      for (let m = 0; m < 26; m++)
+        for (let r = 0; r < 26; r++) {
+          // Letter i sees the middle rotor moved on q or q + 1 times, q = floor(i / 26)
+          for (let i = 0; i < n; i++) {
+            const s = (r + i + 1) % 26;
+            const into = MOD[R.forward[MOD[ciphertext[i] + s + 52]] - s + 52];
+            const q = (i / 26) | 0;
+            const m0 = (m + q) % 26;
+            const m1 = (m0 + 1) % 26;
+            early[i] = MOD[R.inverse[MOD[inner[(l * 26 + m0) * 26 + into] + s + 52]] - s + 52];
+            late[i] = MOD[R.inverse[MOD[inner[(l * 26 + m1) * 26 + into] + s + 52]] - s + 52];
+          }
+          counts.fill(0);
+          for (let i = 0; i < n; i++) counts[early[i]]++;
+          // First step at press t: letters at or past t within their block of 26 have moved on once more
+          for (let t = 25; t >= 0; t--) {
+            for (let i = t; i < n; i += 26) {
+              counts[early[i]]--;
+              counts[late[i]]++;
+            }
+            let sum = 0;
+            for (let k = 0; k < 26; k++) sum += counts[k] * (counts[k] - 1);
+            const ioc = sum / denominator;
+            if (best.length < options.keep || ioc > best[best.length - 1].ioc) {
+              const key = keyFor(rotors, l, m, r, t, options.reflector);
+              const at = best.findIndex((x) => ioc > x.ioc);
+              best.splice(at < 0 ? best.length : at, 0, {
+                rotors,
+                positions: key.positions,
+                rings: key.rings,
+                ioc,
+              });
+              if (best.length > options.keep) best.pop();
+            }
+          }
         }
-        let sum = 0;
-        for (let k = 0; k < 26; k++) sum += counts[k] * (counts[k] - 1);
-        const ioc = sum / denominator;
-        if (best.length < options.keep || ioc > best[best.length - 1].ioc) {
-          const key = keyFor(rotors, l, m, r, t, options.reflector);
-          const at = best.findIndex((x) => ioc > x.ioc);
-          best.splice(at < 0 ? best.length : at, 0, { rotors, positions: key.positions, rings: key.rings, ioc });
-          if (best.length > options.keep) best.pop();
-        }
-      }
-    }
     report({ stage: "rotors", done: done + 1, total: all.length, best: best.slice(0, 5) });
   });
   return best;
@@ -239,7 +275,14 @@ function searchRotors(ciphertext: Uint8Array, options: Options, report: (p: Prog
  * The middle ring is set so its notch has only just gone by, which keeps the
  * double step out of the message for as long as possible, as the search assumed.
  */
-function keyFor(rotors: Key["rotors"], l: number, m: number, r: number, t: number, reflector: ReflectorName): Key {
+function keyFor(
+  rotors: Key["rotors"],
+  l: number,
+  m: number,
+  r: number,
+  t: number,
+  reflector: ReflectorName,
+): Key {
   const mod = (n: number) => ((n % 26) + 26) % 26;
   const rightNotch = ROTORS[rotors[2]].notches.charCodeAt(0) - 65;
   const middleNotch = ROTORS[rotors[1]].notches.charCodeAt(0) - 65;
@@ -272,23 +315,24 @@ function climbPlugs(
   for (;;) {
     let bestPlugs: Uint8Array | null = null;
     let bestScore = current;
-    for (let i = 0; i < 26; i++) for (let j = i + 1; j < 26; j++) {
-      const trial = plugs.slice();
-      if (trial[i] === j) {
-        trial[i] = i;
-        trial[j] = j;
-      } else {
-        trial[trial[i]] = trial[i];
-        trial[trial[j]] = trial[j];
-        trial[i] = j;
-        trial[j] = i;
+    for (let i = 0; i < 26; i++)
+      for (let j = i + 1; j < 26; j++) {
+        const trial = plugs.slice();
+        if (trial[i] === j) {
+          trial[i] = i;
+          trial[j] = j;
+        } else {
+          trial[trial[i]] = trial[i];
+          trial[trial[j]] = trial[j];
+          trial[i] = j;
+          trial[j] = i;
+        }
+        const s = score(decipher(ciphertext, table, trial, out));
+        if (s > bestScore) {
+          bestScore = s;
+          bestPlugs = trial;
+        }
       }
-      const s = score(decipher(ciphertext, table, trial, out));
-      if (s > bestScore) {
-        bestScore = s;
-        bestPlugs = trial;
-      }
-    }
     if (!bestPlugs) return { plugs, score: current };
     plugs = bestPlugs;
     current = bestScore;
@@ -308,25 +352,38 @@ function polish(ciphertext: Uint8Array, key: Key, plugs: Uint8Array, language: L
   const out = new Uint8Array(ciphertext.length);
   const score = (t: Uint8Array) => bigramScore(t, language);
   const offsets = key.positions.map((p, i) => p - key.rings[i]);
-  let best = { key, plugs, score: score(decipher(ciphertext, scramblers(key, ciphertext.length), plugs, out)) };
+  let best = {
+    key,
+    plugs,
+    score: score(decipher(ciphertext, scramblers(key, ciphertext.length), plugs, out)),
+  };
   for (let pass = 0; pass < 2; pass++) {
     const start = best;
     // The search may have found the left and middle rotors after a double step
     // moved them on, so try each one place back as well
-    for (const back of [0, 1]) for (let middle = 0; middle < 26; middle++) for (let right = 0; right < 26; right++) {
-      const trial: Key = {
-        ...key,
-        rings: [0, middle, right],
-        positions: [
-          (key.positions[0] - back + 26) % 26,
-          (offsets[1] - back + middle + 52) % 26,
-          (offsets[2] + right + 26) % 26,
-        ],
-      };
-      const s = score(decipher(ciphertext, scramblers(trial, ciphertext.length), start.plugs, out));
-      if (s > best.score) best = { key: trial, plugs: start.plugs, score: s };
-    }
-    const climbed = climbPlugs(ciphertext, scramblers(best.key, ciphertext.length), best.plugs, score);
+    for (const back of [0, 1])
+      for (let middle = 0; middle < 26; middle++)
+        for (let right = 0; right < 26; right++) {
+          const trial: Key = {
+            ...key,
+            rings: [0, middle, right],
+            positions: [
+              (key.positions[0] - back + 26) % 26,
+              (offsets[1] - back + middle + 52) % 26,
+              (offsets[2] + right + 26) % 26,
+            ],
+          };
+          const s = score(
+            decipher(ciphertext, scramblers(trial, ciphertext.length), start.plugs, out),
+          );
+          if (s > best.score) best = { key: trial, plugs: start.plugs, score: s };
+        }
+    const climbed = climbPlugs(
+      ciphertext,
+      scramblers(best.key, ciphertext.length),
+      best.plugs,
+      score,
+    );
     best = { ...best, plugs: climbed.plugs, score: climbed.score };
     if (best.score === start.score) break;
   }
@@ -339,17 +396,30 @@ function pairs(plugs: Uint8Array) {
   return out;
 }
 
-export function breakCipher(text: string, options: Options = DEFAULT_OPTIONS, report: (p: Progress) => void = () => {}) {
+export function breakCipher(
+  text: string,
+  options: Options = DEFAULT_OPTIONS,
+  report: (p: Progress) => void = () => {},
+) {
   const ciphertext = toNumbers(text);
-  const keys: Key[] = searchRotors(ciphertext, options, report).map((c) => ({ ...c, reflector: options.reflector }));
+  const keys: Key[] = searchRotors(ciphertext, options, report).map((c) => ({
+    ...c,
+    reflector: options.reflector,
+  }));
 
   const out = new Uint8Array(ciphertext.length);
-  let best: { key: Key; plugs: Uint8Array; score: number } = { key: keys[0], plugs: NO_PLUGS, score: -Infinity };
+  let best: { key: Key; plugs: Uint8Array; score: number } = {
+    key: keys[0],
+    plugs: NO_PLUGS,
+    score: -Infinity,
+  };
   keys.forEach((key, i) => {
     const table = scramblers(key, ciphertext.length);
     // Index of coincidence finds the first few cables, the letter pairs finish the job
     const rough = climbPlugs(ciphertext, table, NO_PLUGS, indexOfCoincidence);
-    const fine = climbPlugs(ciphertext, table, rough.plugs, (t) => bigramScore(t, options.language));
+    const fine = climbPlugs(ciphertext, table, rough.plugs, (t) =>
+      bigramScore(t, options.language),
+    );
     if (fine.score > best.score) best = { key, plugs: fine.plugs, score: fine.score };
     report({
       stage: "plugs",
@@ -389,7 +459,12 @@ export function breakCipher(text: string, options: Options = DEFAULT_OPTIONS, re
  * climbed, stays well below, and the gap between the two is wide.
  */
 export function looksReadable(score: number, language: Language) {
-  const sample = language === "german" ? GERMAN.toUpperCase().trim().replace(/[^A-Z]+/g, "X") : ENGLISH.replace(/[^a-z]/gi, "");
+  const sample =
+    language === "german"
+      ? GERMAN.toUpperCase()
+          .trim()
+          .replace(/[^A-Z]+/g, "X")
+      : ENGLISH.replace(/[^a-z]/gi, "");
   return score > bigramScore(toNumbers(sample), language) - 0.6;
 }
 
@@ -402,12 +477,26 @@ export type ClimbStep = { plugboard: string[]; score: number; text: string };
  */
 export function climbHistory(text: string, settings: Settings, language: Language): ClimbStep[] {
   const ciphertext = toNumbers(text);
-  const key: Key = { rotors: settings.rotors, rings: settings.rings, positions: settings.positions, reflector: settings.reflector };
+  const key: Key = {
+    rotors: settings.rotors,
+    rings: settings.rings,
+    positions: settings.positions,
+    reflector: settings.reflector,
+  };
   const table = scramblers(key, ciphertext.length);
   const out = new Uint8Array(ciphertext.length);
   const steps: ClimbStep[] = [];
-  climbPlugs(ciphertext, table, NO_PLUGS, (t) => bigramScore(t, language), (plugs, score) =>
-    steps.push({ plugboard: pairs(plugs), score, text: toText(decipher(ciphertext, table, plugs, out)) }),
+  climbPlugs(
+    ciphertext,
+    table,
+    NO_PLUGS,
+    (t) => bigramScore(t, language),
+    (plugs, score) =>
+      steps.push({
+        plugboard: pairs(plugs),
+        score,
+        text: toText(decipher(ciphertext, table, plugs, out)),
+      }),
   );
   return steps;
 }

@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+
 import { duration, keyspace, plugboardWays, roughly } from "@/lib/keyspace";
 
 describe("the key space", () => {

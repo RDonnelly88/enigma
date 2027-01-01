@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+
 import { hunt, sector } from "../lib/story/asdic";
 
 test.beforeEach(async ({ page }) => {
@@ -8,19 +9,31 @@ test.beforeEach(async ({ page }) => {
 
 test("tells the story chapter by chapter", async ({ page }) => {
   await expect(page.getByRole("heading", { level: 1, name: "The U-boat war" })).toBeVisible();
-  for (const title of ["The lifeline", "The navy’s Enigma", "Pinches", "The blackout", "U-559", "The fourth wheel", "The tide turns"]) {
+  for (const title of [
+    "The lifeline",
+    "The navy’s Enigma",
+    "Pinches",
+    "The blackout",
+    "U-559",
+    "The fourth wheel",
+    "The tide turns",
+  ]) {
     await expect(page.getByRole("heading", { level: 2, name: title })).toBeAttached();
   }
 });
 
-test("the four-rotor machine matches the three-rotor one only with its fourth wheel at A", async ({ page }) => {
+test("the four-rotor machine matches the three-rotor one only with its fourth wheel at A", async ({
+  page,
+}) => {
   const wheel = page.getByLabel("Fourth wheel at");
   const verdict = page.getByTestId("twin-verdict");
   await expect(verdict).toContainText("agree, by chance");
   await wheel.focus();
   await wheel.press("Home");
   await expect(verdict).toContainText("Identical, letter for letter");
-  await expect(page.getByTestId("m4-out")).toHaveText((await page.getByTestId("m3-out").textContent())!);
+  await expect(page.getByTestId("m4-out")).toHaveText(
+    (await page.getByTestId("m3-out").textContent())!,
+  );
   await wheel.press("ArrowRight");
   await expect(verdict).toContainText("agree, by chance");
 });
@@ -31,8 +44,12 @@ test("Ultra shows the packs in 1941 and hides them in 1942", async ({ page }) =>
   await expect(router.locator('[data-testid^="pack-"]')).toHaveCount(1);
 
   // Steer round the pack Ultra shows, and the convoy gets through
-  const pack = (await router.locator('[data-testid^="pack-"]').getAttribute("data-testid"))!.replace("pack-", "");
-  const clear = { north: "Central route", centre: "Southern route", south: "Northern route" }[pack]!;
+  const pack = (await router
+    .locator('[data-testid^="pack-"]')
+    .getAttribute("data-testid"))!.replace("pack-", "");
+  const clear = { north: "Central route", centre: "Southern route", south: "Northern route" }[
+    pack
+  ]!;
   await router.getByRole("button", { name: clear }).click();
   await expect(router.getByTestId("convoy-outcome")).toContainText("Through unseen");
   await expect(router.getByTestId("convoy-tally")).toContainText("1 of 1 convoy through unseen");
@@ -46,7 +63,9 @@ test("Ultra shows the packs in 1941 and hides them in 1942", async ({ page }) =>
   await expect(router.getByTestId("convoy-outcome")).toBeVisible();
 });
 
-test("ASDIC finds the U-boat only on its bearing, and the depth charges need a contact", async ({ page }) => {
+test("ASDIC finds the U-boat only on its bearing, and the depth charges need a contact", async ({
+  page,
+}) => {
   const game = page.getByRole("figure").filter({ hasText: "Hunt the U-boat" });
   const { bearing } = hunt(1);
   await expect(game.getByTestId("asdic-hint")).toContainText(`a U-boat to the ${sector(bearing)}`);

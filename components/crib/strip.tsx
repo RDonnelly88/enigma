@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useRef } from "react";
 import { motion, useReducedMotion } from "motion/react";
+import { useEffect, useRef } from "react";
+
 import { cn } from "@/lib/cn";
 
 const TILE = 30;
@@ -47,7 +48,9 @@ export function Strip({ ciphertext, crib, offset, clashes, onOffset }: Props) {
             return (
               <div key={i} className="relative" style={{ width: TILE }}>
                 {i % 5 === 0 && (
-                  <span className="absolute -top-5 left-1 text-[10px] text-paper-muted tabular-nums">{i + 1}</span>
+                  <span className="absolute -top-5 left-1 text-[10px] text-paper-muted tabular-nums">
+                    {i + 1}
+                  </span>
                 )}
                 <div
                   data-clash={clash.has(under) || undefined}
@@ -86,13 +89,20 @@ export function Strip({ ciphertext, crib, offset, clashes, onOffset }: Props) {
           }}
           onPointerMove={(e) => {
             if (!drag.current) return;
-            const next = clamp(drag.current.offset + Math.round((e.clientX - drag.current.x) / TILE));
+            const next = clamp(
+              drag.current.offset + Math.round((e.clientX - drag.current.x) / TILE),
+            );
             if (next !== offset) onOffset(next);
           }}
           onPointerUp={() => (drag.current = null)}
           onPointerCancel={() => (drag.current = null)}
           onKeyDown={(e) => {
-            const moves: Record<string, number> = { ArrowLeft: -1, ArrowRight: 1, Home: -Infinity, End: Infinity };
+            const moves: Record<string, number> = {
+              ArrowLeft: -1,
+              ArrowRight: 1,
+              Home: -Infinity,
+              End: Infinity,
+            };
             if (!(e.key in moves)) return;
             e.preventDefault();
             onOffset(clamp(offset + moves[e.key]));

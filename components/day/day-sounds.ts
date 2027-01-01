@@ -1,8 +1,18 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+
 import { useSound } from "@/hooks/use-preference";
-import { playAircraft, playBirdsong, playMotorcycle, playStamp, playStatic, playStrikes, playTeleprinter, startBombe } from "@/lib/sound";
+import {
+  playAircraft,
+  playBirdsong,
+  playMotorcycle,
+  playStamp,
+  playStatic,
+  playStrikes,
+  playTeleprinter,
+  startBombe,
+} from "@/lib/sound";
 import { DAY_EVENTS } from "@/lib/story/day-events";
 
 /** What each moment of the day sounds like as the clock reaches it. Each returns how to cut it short. */

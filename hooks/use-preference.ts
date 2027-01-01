@@ -1,4 +1,5 @@
 import { useSyncExternalStore } from "react";
+
 import { PREFERENCES, type Reading, type Theme } from "@/lib/preferences";
 
 const DARK = "(prefers-color-scheme: dark)";
@@ -36,7 +37,10 @@ export function useTheme(): Theme {
 export function useReading(): Reading {
   return useSyncExternalStore(
     watchReading,
-    () => (document.documentElement.getAttribute(PREFERENCES.read.attribute) === "short" ? "short" : "detail"),
+    () =>
+      document.documentElement.getAttribute(PREFERENCES.read.attribute) === "short"
+        ? "short"
+        : "detail",
     () => "detail",
   );
 }

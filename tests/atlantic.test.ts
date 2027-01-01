@@ -1,6 +1,16 @@
 import { describe, expect, it } from "vitest";
+
 import { encipher } from "@/lib/enigma";
-import { ROUTES, WEATHER_REPORT, YEARS, fourRotor, packsFor, sail, twin, type Year } from "@/lib/story/atlantic";
+import {
+  ROUTES,
+  WEATHER_REPORT,
+  YEARS,
+  fourRotor,
+  packsFor,
+  sail,
+  twin,
+  type Year,
+} from "@/lib/story/atlantic";
 
 describe("the four-rotor machine", () => {
   it("enciphers exactly like the three-rotor one with its fourth wheel at A", () => {

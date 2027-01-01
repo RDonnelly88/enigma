@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+
 import { DEFAULT_SETTINGS } from "@/lib/enigma";
 import { initialState, reducer } from "@/lib/machine-state";
 

@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+
 import { encipher } from "@/lib/enigma";
 import { CERTIFICATE_KEY, enciphered, PASS_MARK, QUESTIONS, rank, score } from "@/lib/quiz";
 

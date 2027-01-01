@@ -45,7 +45,13 @@ export function MenuGraph({
     letters.map((letter, i) => {
       const angle = (i / letters.length) * Math.PI * 2 - Math.PI / 2;
       // Rounded so the server's markup matches the browser's to the last digit
-      return [letter, { x: Math.round((SIZE / 2 + RADIUS * Math.cos(angle)) * 100) / 100, y: Math.round((SIZE / 2 + RADIUS * Math.sin(angle)) * 100) / 100 }];
+      return [
+        letter,
+        {
+          x: Math.round((SIZE / 2 + RADIUS * Math.cos(angle)) * 100) / 100,
+          y: Math.round((SIZE / 2 + RADIUS * Math.sin(angle)) * 100) / 100,
+        },
+      ];
     }),
   );
   const count = loops(links);
@@ -80,7 +86,16 @@ export function MenuGraph({
                 stroke={looped ? "var(--signal-turn)" : "var(--paper-muted)"}
                 strokeWidth={looped ? 2.5 : 1.5}
               />
-              <text x={mid.x} y={mid.y} dy={-3} textAnchor="middle" className="fill-paper-ink text-[10px] tabular-nums" paintOrder="stroke" stroke="var(--paper)" strokeWidth={3}>
+              <text
+                x={mid.x}
+                y={mid.y}
+                dy={-3}
+                textAnchor="middle"
+                className="fill-paper-ink text-[10px] tabular-nums"
+                paintOrder="stroke"
+                stroke="var(--paper)"
+                strokeWidth={3}
+              >
                 {group.map((l) => l.step + 1).join(",")}
               </text>
             </g>
@@ -94,7 +109,8 @@ export function MenuGraph({
               tabIndex: 0,
               "aria-label": `Letter ${letter}`,
               "aria-pressed": picked === letter,
-              className: "cursor-pointer outline-none [&:focus-visible>circle]:stroke-brass [&:focus-visible>circle]:stroke-[3]",
+              className:
+                "cursor-pointer outline-none [&:focus-visible>circle]:stroke-brass [&:focus-visible>circle]:stroke-[3]",
               onClick: () => onPick(letter),
               onKeyDown: (e: React.KeyboardEvent) => {
                 if (e.key === "Enter" || e.key === " ") {
@@ -104,8 +120,18 @@ export function MenuGraph({
               },
             })}
           >
-            <circle cx={at[letter].x} cy={at[letter].y} r={13} fill={picked === letter ? "var(--brass)" : "var(--case)"} />
-            <text x={at[letter].x} y={at[letter].y + 5} textAnchor="middle" className="fill-case-ink font-stencil text-[14px] font-bold">
+            <circle
+              cx={at[letter].x}
+              cy={at[letter].y}
+              r={13}
+              fill={picked === letter ? "var(--brass)" : "var(--case)"}
+            />
+            <text
+              x={at[letter].x}
+              y={at[letter].y + 5}
+              textAnchor="middle"
+              className="fill-case-ink font-stencil text-[14px] font-bold"
+            >
               {letter}
             </text>
           </g>

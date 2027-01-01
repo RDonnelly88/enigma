@@ -1,11 +1,15 @@
 "use client";
 
 import { cn } from "@/lib/cn";
+
 import { ROWS } from "./layout";
 
 export function Lampboard({ lit }: { lit: string | null }) {
   return (
-    <output className="flex flex-col items-center gap-1.5 sm:gap-2.5" aria-label={lit ? `Lamp ${lit} lit` : "Lampboard, no lamp lit"}>
+    <output
+      className="flex flex-col items-center gap-1.5 sm:gap-2.5"
+      aria-label={lit ? `Lamp ${lit} lit` : "Lampboard, no lamp lit"}
+    >
       {ROWS.map((row) => (
         <div key={row} className="flex gap-1.5 sm:gap-2.5">
           {row.split("").map((letter) => {

@@ -11,8 +11,10 @@ import type { Order, Stop } from "./bombe-run";
  */
 
 export const CHALLENGE = {
-  plain: "NRXSIEBENXANXKAMPFGESCHWADERXZWEIXANGRIFFXAUFXGELEITZUGXIMXQUADRATXACHTXDREIXUMXSIEBZEHNXUHRXJAGDSCHUTZXDURCHXJAGDGESCHWADERXDREI",
-  english: "Number seven. To Bomber Wing 2: attack the convoy in square eight three at 17:00. Fighter escort from Fighter Wing 3.",
+  plain:
+    "NRXSIEBENXANXKAMPFGESCHWADERXZWEIXANGRIFFXAUFXGELEITZUGXIMXQUADRATXACHTXDREIXUMXSIEBZEHNXUHRXJAGDSCHUTZXDURCHXJAGDGESCHWADERXDREI",
+  english:
+    "Number seven. To Bomber Wing 2: attack the convoy in square eight three at 17:00. Fighter escort from Fighter Wing 3.",
   crib: "ANXKAMPFGESCHWADERXZWEI",
   /** Where the crib really sits: after the serial number, NR SIEBEN. */
   cribAt: 10,
@@ -31,20 +33,24 @@ export const CHALLENGE = {
 
 export const CIPHERTEXT = encipher(CHALLENGE.key, CHALLENGE.plain).text;
 
-export const cribPlacements = () => placements(CIPHERTEXT, CHALLENGE.crib).slice(0, CHALLENGE.window);
+export const cribPlacements = () =>
+  placements(CIPHERTEXT, CHALLENGE.crib).slice(0, CHALLENGE.window);
 
-export const menuAt = (offset: number) => menu(CIPHERTEXT, CHALLENGE.crib.slice(0, CHALLENGE.menuLength), offset);
+export const menuAt = (offset: number) =>
+  menu(CIPHERTEXT, CHALLENGE.crib.slice(0, CHALLENGE.menuLength), offset);
 
 /** The message read on a checking machine set to a stop, with whatever cables are plugged. */
 export function checkStop(order: Order, start: Stop["start"], plugboard: string[]) {
-  return encipher({ ...DEFAULT_SETTINGS, rotors: order, positions: start, plugboard }, CIPHERTEXT).text;
+  return encipher({ ...DEFAULT_SETTINGS, rotors: order, positions: start, plugboard }, CIPHERTEXT)
+    .text;
 }
 
 const sameCable = (a: string, b: string) => a === b || a === b[1] + b[0];
 
 /** True once the reader's cables are exactly the key's. */
 export const solved = (plugboard: string[]) =>
-  plugboard.length === CHALLENGE.key.plugboard.length && CHALLENGE.key.plugboard.every((p) => plugboard.some((q) => sameCable(p, q)));
+  plugboard.length === CHALLENGE.key.plugboard.length &&
+  CHALLENGE.key.plugboard.every((p) => plugboard.some((q) => sameCable(p, q)));
 
 /**
  * A nudge towards one cable still missing: a word it garbles, and the letter

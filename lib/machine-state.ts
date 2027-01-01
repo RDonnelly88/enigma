@@ -1,4 +1,11 @@
-import { ALPHABET, DEFAULT_SETTINGS, press, validate, type Keypress, type Settings } from "./enigma";
+import {
+  ALPHABET,
+  DEFAULT_SETTINGS,
+  press,
+  validate,
+  type Keypress,
+  type Settings,
+} from "./enigma";
 import { LESSONS } from "./lessons";
 
 /**
@@ -89,15 +96,28 @@ function act(state: State, action: Action): State {
         doubleSteps: 0,
       };
     case "clear":
-      return { ...state, start: state.settings.positions, input: "", output: "", held: null, last: null, previous: null, doubleSteps: 0 };
+      return {
+        ...state,
+        start: state.settings.positions,
+        input: "",
+        output: "",
+        held: null,
+        last: null,
+        previous: null,
+        doubleSteps: 0,
+      };
     case "transmitted":
       return { ...state, transmitted: true };
     case "shared":
       return { ...state, shared: true };
     case "reset":
-      return action.lessons ? initialState(DEFAULT_SETTINGS) : { ...initialState(DEFAULT_SETTINGS), completed: state.completed };
+      return action.lessons
+        ? initialState(DEFAULT_SETTINGS)
+        : { ...initialState(DEFAULT_SETTINGS), completed: state.completed };
     case "restore": {
-      const known = action.completed.filter((id) => LESSONS.some((l) => l.id === id) && !state.completed.includes(id));
+      const known = action.completed.filter(
+        (id) => LESSONS.some((l) => l.id === id) && !state.completed.includes(id),
+      );
       return known.length ? { ...state, completed: [...known, ...state.completed] } : state;
     }
   }
@@ -106,10 +126,13 @@ function act(state: State, action: Action): State {
 /** Acts, then marks any lesson the new state satisfies; a finished lesson stays finished. */
 export function reducer(state: State, action: Action): State {
   const next = act(state, action);
-  const newly = LESSONS.filter((l) => !next.completed.includes(l.id) && l.done(next)).map((l) => l.id);
-  return newly.length ? { ...next, completed: [...next.completed, ...newly], justCompleted: newly.at(-1)! } : next;
+  const newly = LESSONS.filter((l) => !next.completed.includes(l.id) && l.done(next)).map(
+    (l) => l.id,
+  );
+  return newly.length
+    ? { ...next, completed: [...next.completed, ...newly], justCompleted: newly.at(-1)! }
+    : next;
 }
-
 
 export function initialState(settings: Settings): State {
   return {
