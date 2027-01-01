@@ -214,7 +214,7 @@ export function press(settings: Settings, letter: string): Keypress {
     hop(w.stage, "in", throughWheel(w.spec, signal, w.position, w.ring, false));
   }
   hop("reflector", "turn", toIndex(REFLECTORS[settings.reflector][signal]));
-  for (const w of [...wheels].toReversed()) {
+  for (const w of wheels.toReversed()) {
     hop(w.stage, "out", throughWheel(w.spec, signal, w.position, w.ring, true));
   }
   hop("plugboard", "out", plugs[signal]);
