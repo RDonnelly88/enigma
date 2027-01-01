@@ -154,7 +154,7 @@ export function KeyCardForm({ onSet }: { onSet: (settings: Settings) => void }) 
     const pad = (t: string) =>
       t
         .toUpperCase()
-        .replace(/[^A-Z]/g, "")
+        .replaceAll(/[^A-Z]/g, "")
         .padEnd(wheels, "A");
     const fromCard = [
       reflector,

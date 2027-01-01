@@ -71,7 +71,6 @@ export function Strip({ ciphertext, crib, offset, clashes, onOffset }: Props) {
         </div>
         <motion.div
           // A range input can't carry the crib's letters or be dragged as a strip
-          // oxlint-disable-next-line jsx-a11y/prefer-tag-over-role
           role="slider"
           tabIndex={0}
           aria-label="Crib position"

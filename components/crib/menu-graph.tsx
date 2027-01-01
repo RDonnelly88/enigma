@@ -40,7 +40,7 @@ export function MenuGraph({
   onPick?: (letter: string) => void;
   picked?: string;
 }) {
-  const letters = [...new Set(links.flatMap((l) => [l.a, l.b]))].sort();
+  const letters = [...new Set(links.flatMap((l) => [l.a, l.b]))].toSorted();
   const at = Object.fromEntries(
     letters.map((letter, i) => {
       const angle = (i / letters.length) * Math.PI * 2 - Math.PI / 2;
@@ -59,7 +59,7 @@ export function MenuGraph({
   // Pairs joined more than once get their step labels together on one line
   const pairs = new Map<string, Link[]>();
   links.forEach((l) => {
-    const key = [l.a, l.b].sort().join("");
+    const key = [l.a, l.b].toSorted().join("");
     pairs.set(key, [...(pairs.get(key) ?? []), l]);
   });
 
@@ -68,7 +68,6 @@ export function MenuGraph({
       <svg
         viewBox={`0 0 ${SIZE} ${SIZE}`}
         className="mx-auto block w-full max-w-sm"
-        // oxlint-disable-next-line jsx-a11y/prefer-tag-over-role
         role={onPick ? "group" : "img"}
         aria-label={`Menu of ${letters.length} letters and ${links.length} links with ${count} ${count === 1 ? "loop" : "loops"}`}
       >

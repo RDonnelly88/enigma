@@ -31,22 +31,24 @@ describe("routing a convoy", () => {
   const years = Object.keys(YEARS).map(Number) as Year[];
 
   it("meets the same packs for the same convoy, on different routes, as many as the year had", () => {
-    for (const year of years)
+    for (const year of years) {
       for (let convoy = 0; convoy < 20; convoy++) {
         const packs = packsFor(year, convoy);
         expect(packs).toEqual(packsFor(year, convoy));
         expect(new Set(packs).size).toBe(YEARS[year].packs);
         for (const p of packs) expect(ROUTES).toContain(p);
       }
+    }
   });
 
   it("always leaves a clear route, and loses ships only where a pack waits without the escorts of 1943", () => {
-    for (const year of years)
+    for (const year of years) {
       for (let convoy = 0; convoy < 20; convoy++) {
         const outcomes = ROUTES.map((r) => sail(year, convoy, r));
         expect(outcomes).toContain("clear");
         expect(outcomes).toContain(year === 1943 ? "fought-off" : "lost");
       }
+    }
   });
 
   it("moves the packs about from one convoy to the next", () => {

@@ -13,7 +13,8 @@ import { ALPHABET } from "@/lib/enigma";
 import { ANSWER, LOOP, POSITIONS, follow, letter, spread } from "@/lib/story/be-the-bombe";
 
 const GUESSES = Array.from({ length: 26 }, (_, g) => g);
-type Tried = Record<number, boolean>;
+/** Nothing for a guess not made yet. */
+type Tried = Partial<Record<number, boolean>>;
 
 /**
  * The Bombe's test played by hand on a three-letter loop: guess E's cable,
@@ -81,7 +82,6 @@ export function BeTheBombe() {
               options={POSITIONS.map((p, i) => ({ value: String(i), label: p.drums }))}
             />
           </div>
-          {/* oxlint-disable-next-line jsx-a11y/prefer-tag-over-role -- a row of buttons, labelled as one control */}
           <div className="flex flex-wrap gap-1" role="group" aria-label="Guess E's plug">
             {GUESSES.map((g) => (
               <button
@@ -92,7 +92,7 @@ export function BeTheBombe() {
                 aria-pressed={guess === g}
                 className={cn(
                   "grid size-8 place-items-center rounded font-type text-sm font-bold transition-colors",
-                  tried[g] === true && "bg-signal-in text-white",
+                  tried[g] && "bg-signal-in text-white",
                   tried[g] === false && "bg-signal-turn/25 text-room-ink line-through decoration-2",
                   tried[g] === undefined && "bg-room hover:bg-brass-soft",
                   guess === g && "ring-2 ring-brass",
@@ -113,11 +113,11 @@ export function BeTheBombe() {
             </button>
             <span className="text-sm text-room-muted" data-testid="bombe-tally">
               {count} of 26 guesses tried
-              {survivor !== undefined
-                ? `, and ${letter(survivor)} survives`
-                : count
+              {survivor === undefined
+                ? count
                   ? ", all contradicted"
-                  : ""}
+                  : ""
+                : `, and ${letter(survivor)} survives`}
             </span>
           </div>
           {allWrong && (
@@ -375,7 +375,6 @@ const NODE = { E: { x: 60, y: 18 }, Q: { x: 108, y: 100 }, T: { x: 12, y: 100 } 
 /** The three crib letters and the links between them, closing into a loop. */
 function LoopDiagram() {
   return (
-    // oxlint-disable-next-line jsx-a11y/prefer-tag-over-role -- an inline diagram, read out as one picture
     <svg
       viewBox="0 0 120 120"
       className="w-28 shrink-0"

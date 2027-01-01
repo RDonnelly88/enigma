@@ -53,7 +53,7 @@ export function useAutoType({
   const start = useCallback(
     (text: string) => {
       cancel();
-      const letters = text.toUpperCase().replace(/[^A-Z]/g, "");
+      const letters = text.toUpperCase().replaceAll(/[^A-Z]/g, "");
       // Read at the moment of typing: the setting can be needed before the first render has settled
       const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       if (reduce || letters.length < 2) {

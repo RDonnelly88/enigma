@@ -37,8 +37,8 @@ export function keySheet(days = 31, seed = 1938): DailyKey[] {
     const plugboard = Array.from({ length: 10 }, () => {
       const a = letters.splice(pick(letters.length), 1)[0];
       const b = letters.splice(pick(letters.length), 1)[0];
-      return [a, b].sort().join("");
-    }).sort();
+      return [a, b].toSorted().join("");
+    }).toSorted();
     return {
       day: i + 1,
       rotors,

@@ -115,8 +115,8 @@ describe("enciphering", () => {
   });
 
   it("refuses a key that isn't a letter", () => {
-    expect(() => press(DEFAULT_SETTINGS, "")).toThrow();
-    expect(() => press(DEFAULT_SETTINGS, "1")).toThrow();
+    expect(() => press(DEFAULT_SETTINGS, "")).toThrow("is not a key");
+    expect(() => press(DEFAULT_SETTINGS, "1")).toThrow("is not a key");
   });
 });
 

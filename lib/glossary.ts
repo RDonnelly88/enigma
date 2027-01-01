@@ -368,7 +368,7 @@ const ENTRIES: Term[] = [
 ];
 
 /** In alphabetical order, as the panel lists them. */
-export const TERMS = ENTRIES.sort((a, b) => a.term.localeCompare(b.term));
+export const TERMS = ENTRIES.toSorted((a, b) => a.term.localeCompare(b.term));
 
 export const findTerm = (id: string) => TERMS.find((t) => t.id === id);
 
@@ -384,7 +384,7 @@ export function searchTerms(query: string) {
         : t.says.toLowerCase().includes(q)
           ? 2
           : 3;
-  return TERMS.filter((t) => score(t) < 3).sort(
+  return TERMS.filter((t) => score(t) < 3).toSorted(
     (a, b) => score(a) - score(b) || a.term.localeCompare(b.term),
   );
 }
@@ -459,7 +459,7 @@ export function gloss(text: string, seen: Set<string>): Piece[] {
   const free = (start: number, end: number) => spans.every((s) => end <= s.start || start >= s.end);
   for (const [id, form] of FORMS) {
     if (seen.has(id) || spans.some((s) => s.id === id)) continue;
-    const re = new RegExp(form.source, form.flags.includes("g") ? form.flags : form.flags + "g");
+    const re = new RegExp(form.source, form.flags.includes("g") ? form.flags : `${form.flags}g`);
     for (const m of text.matchAll(re)) {
       if (free(m.index, m.index + m[0].length)) {
         spans.push({ start: m.index, end: m.index + m[0].length, id, text: m[0] });

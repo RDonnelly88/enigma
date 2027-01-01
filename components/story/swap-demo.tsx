@@ -77,7 +77,9 @@ export function SwapDemo() {
     <Demo title="Why a simple swap fails" prompt="Switch between the two">
       <div className="flex flex-col gap-8">
         <Step n={1} title="The message: a German weather report">
-          <p className="font-type text-sm leading-relaxed break-words">{TEXT.replace(/X/g, " ")}</p>
+          <p className="font-type text-sm leading-relaxed break-words">
+            {TEXT.replaceAll("X", " ")}
+          </p>
           <p className="font-serif text-[0.95rem] text-room-muted italic">{ENGLISH}</p>
           <p className="text-sm text-room-muted">
             Operators typed X for each space, because the machine had no space bar. E is by far the

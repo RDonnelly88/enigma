@@ -118,7 +118,7 @@ function Drawer({
   const list = useRef<HTMLDivElement>(null);
   const closeButton = useRef<HTMLButtonElement>(null);
   const found = searchTerms(query);
-  const initials = [...new Set(TERMS.map((t) => t.term[0].toUpperCase()))].sort();
+  const initials = [...new Set(TERMS.map((t) => t.term[0].toUpperCase()))].toSorted();
 
   // While open: Escape closes, the page behind stays still, and focus starts inside
   useEffect(() => {
@@ -154,7 +154,6 @@ function Drawer({
             aria-hidden
           />
           <motion.aside
-            // oxlint-disable-next-line jsx-a11y/prefer-tag-over-role -- a sliding panel animated as an aside; <dialog> brings its own top-layer behaviour
             role="dialog"
             aria-modal="true"
             aria-labelledby="glossary-title"

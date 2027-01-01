@@ -34,7 +34,7 @@ export function TypeOut({ text, typing }: { text: string; typing: boolean }) {
     };
   }, [typing, text]);
 
-  if (shown === null || shown >= text.length) return <>{text}</>;
+  if (shown === null || shown >= text.length) return text;
   return (
     <>
       {text.slice(0, shown)}

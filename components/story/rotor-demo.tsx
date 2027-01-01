@@ -44,7 +44,6 @@ export function RotorDemo() {
         <svg
           viewBox={`0 0 280 ${TOP + ROW * 26 + 8}`}
           className="mx-auto w-full max-w-xs"
-          // oxlint-disable-next-line jsx-a11y/prefer-tag-over-role -- an inline SVG is the image
           role="img"
           aria-label={`Rotor I turned to ${ALPHABET[position]}: ${ALPHABET[letter]} goes in and ${ALPHABET[out]} comes out`}
         >

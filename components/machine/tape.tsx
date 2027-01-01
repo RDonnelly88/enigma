@@ -89,7 +89,7 @@ export function Tape({
           onSubmit={(e) => {
             e.preventDefault();
             // Operators typed X where a space fell, since the machine had no space key
-            onMessage(draft.trim().replace(/\s+/g, "X"));
+            onMessage(draft.trim().replaceAll(/\s+/g, "X"));
             setDraft("");
           }}
         >

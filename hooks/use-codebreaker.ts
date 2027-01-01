@@ -43,7 +43,7 @@ export function useCodebreaker() {
     });
     worker.current = w;
     setRun({ ...IDLE, status: "running", startedAt: performance.now() });
-    w.onmessage = (event: MessageEvent<Progress>) => {
+    w.addEventListener("message", (event: MessageEvent<Progress>) => {
       const p = event.data;
       setRun((r) => {
         switch (p.stage) {
@@ -74,7 +74,7 @@ export function useCodebreaker() {
             };
         }
       });
-    };
+    });
     w.postMessage({ ciphertext, options });
   }, []);
 

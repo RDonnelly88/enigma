@@ -24,7 +24,6 @@ export function Segmented<T extends string>({
         <button
           key={o.value}
           type="button"
-          // oxlint-disable-next-line jsx-a11y/prefer-tag-over-role -- a styled pill group; native radios can't look like this
           role="radio"
           aria-checked={value === o.value}
           onClick={() => onChange(o.value)}

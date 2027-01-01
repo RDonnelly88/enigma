@@ -283,7 +283,6 @@ function Loop() {
               <button
                 key={String(w)}
                 type="button"
-                // oxlint-disable-next-line jsx-a11y/prefer-tag-over-role -- styled choice pills
                 role="radio"
                 aria-checked={wrong === w}
                 onClick={() => (setWrong(w), reset())}

@@ -14,7 +14,7 @@ export function Transmitter({ text, onTransmit }: { text: string; onTransmit: ()
   const sound = useSound();
   const [wpm, setWpm] = useState(15);
   const { playing, play, stop } = useMorse();
-  const letters = text.replace(/[^A-Z]/g, "");
+  const letters = text.replaceAll(/[^A-Z]/g, "");
   const groups = letters.match(/.{1,5}/g) ?? [];
 
   return (

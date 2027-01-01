@@ -668,7 +668,7 @@ export function BreakIntercept({ onCertificate }: { onCertificate: () => void })
   return (
     <Panel title="Warn the convoy">
       {header}
-      <p className="font-type text-lg leading-relaxed">{CHALLENGE.plain.replace(/X/g, " ")}</p>
+      <p className="font-type text-lg leading-relaxed">{CHALLENGE.plain.replaceAll("X", " ")}</p>
       <div className="rounded-lg bg-room p-4 text-sm">
         <p className="font-semibold">A translator&rsquo;s notes</p>
         <p className="mt-1 leading-relaxed text-room-muted">
@@ -682,7 +682,6 @@ export function BreakIntercept({ onCertificate }: { onCertificate: () => void })
           <button
             key={a}
             type="button"
-            // oxlint-disable-next-line jsx-a11y/prefer-tag-over-role -- answer cards; native radios can't look like this
             role="radio"
             aria-checked={false}
             onClick={() =>

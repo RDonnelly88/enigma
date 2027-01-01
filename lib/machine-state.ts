@@ -62,7 +62,7 @@ function act(state: State, action: Action): State {
         output: state.output + result.output,
         held: result,
         last: result,
-        doubleSteps: state.doubleSteps + (result.positions[0] !== result.before[0] ? 1 : 0),
+        doubleSteps: state.doubleSteps + (result.positions[0] === result.before[0] ? 0 : 1),
       };
     }
     case "message": {

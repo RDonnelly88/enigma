@@ -67,7 +67,7 @@ export function ClimbDemo() {
             The message so far
           </p>
           <p className="mt-2 font-type text-lg leading-snug break-all" data-testid="climb-text">
-            {step.text.replace(/X/g, " ")}
+            {step.text.replaceAll("X", " ")}
           </p>
         </div>
       </div>

@@ -45,7 +45,7 @@ and, like the method itself, fails on the ten-cable traffic of 1939 onwards.
 ```bash
 npm install
 npm run dev       # http://localhost:3000
-npm run check     # typecheck, lint, dead code, unit tests
+npm run check     # types, lint, formatting, dead code, unit tests
 npm run e2e       # Playwright, desktop and phone
 ```
 

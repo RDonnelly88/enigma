@@ -35,6 +35,8 @@ const tickValues = (max: number, log: boolean) => {
   return Array.from({ length: Math.floor(max / nice) + 1 }, (_, i) => i * nice);
 };
 
+const NO_LABELS = {};
+const grouped = (n: number) => n.toLocaleString("en-GB");
 const compact = (n: number) =>
   n >= 1e3
     ? new Intl.NumberFormat("en-GB", { notation: "compact", maximumFractionDigits: 0 }).format(n)
@@ -50,8 +52,8 @@ export function ColumnChart({
   data,
   highlight,
   log = false,
-  format = (v) => v.toLocaleString("en-GB"),
-  labels = {},
+  format = grouped,
+  labels = NO_LABELS,
   onPick,
   valueHeading = "Value",
   height = 200,
@@ -195,5 +197,5 @@ export function ColumnChart({
 
 const SUPERSCRIPT = "⁰¹²³⁴⁵⁶⁷⁸⁹";
 function toSuperscript(digits: string) {
-  return digits.replace(/\d/g, (d) => SUPERSCRIPT[Number(d)]);
+  return digits.replaceAll(/\d/g, (d) => SUPERSCRIPT[Number(d)]);
 }

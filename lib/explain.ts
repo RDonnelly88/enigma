@@ -56,10 +56,7 @@ function stepping(settings: Settings, press: Keypress): Step {
     );
   }
   if (!middleMoved && !leftMoved) {
-    const next = rightNotch
-      .split("")
-      .map((n) => `${n}`)
-      .join(" or ");
+    const next = rightNotch.split("").join(" or ");
     lines.push(`The middle rotor stays put until rotor ${rightRotor} shows ${next}.`);
   }
   return { title: "The rotors step", body: lines.join(" ") };

@@ -21,8 +21,9 @@ export function ReadingSwitch({ current }: { current?: string }) {
   const pick = (value: Reading) => {
     if (value === reading) return;
     choose("read", value);
-    if (current && window.scrollY > 0)
-      document.getElementById(current)?.scrollIntoView({ block: "start" });
+    if (current && window.scrollY > 0) {
+      document.querySelector(`#${current}`)?.scrollIntoView({ block: "start" });
+    }
   };
   return (
     <div className="no-print pointer-events-none fixed inset-x-0 bottom-4 z-30 flex justify-center px-4">
@@ -35,7 +36,6 @@ export function ReadingSwitch({ current }: { current?: string }) {
           <button
             key={value}
             type="button"
-            // oxlint-disable-next-line jsx-a11y/prefer-tag-over-role -- a styled pill group; native radios can't look like this
             role="radio"
             aria-checked={reading === value}
             onClick={() => pick(value)}

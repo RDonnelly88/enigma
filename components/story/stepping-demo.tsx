@@ -28,13 +28,13 @@ export function SteppingDemo() {
   const leftTurns = moves.filter((m) => m.left);
   const x = (press: number) => `${(press / MAX) * 100}%`;
 
-  const happened = !now
-    ? "Every rotor at A, before any key is pressed."
-    : now.left
+  const happened = now
+    ? now.left
       ? `Double step. The middle rotor was showing ${ROTORS[middle].notches}, its own notch, so it moved again and carried the left rotor with it.`
       : now.middle
         ? `Rotor ${right} passed its notch at ${ROTORS[right].notches}, so it carried the middle rotor on one.`
-        : `Only the right rotor moved, as it does on every key press.`;
+        : `Only the right rotor moved, as it does on every key press.`
+    : "Every rotor at A, before any key is pressed.";
 
   return (
     <Demo title="Three rotors, stepping" prompt="Drag through the key presses">

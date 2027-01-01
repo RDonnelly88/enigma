@@ -103,9 +103,12 @@ describe("the statistics, step by step", async () => {
       "german",
     );
     expect(steps[0].plugboard).toEqual([]);
-    expect([...steps.at(-1)!.plugboard].sort()).toEqual([...SIX_CABLE_KEY.plugboard].sort());
-    for (let i = 1; i < steps.length; i++)
+    expect([...steps.at(-1)!.plugboard].toSorted()).toEqual(
+      [...SIX_CABLE_KEY.plugboard].toSorted(),
+    );
+    for (let i = 1; i < steps.length; i++) {
       expect(steps[i].score).toBeGreaterThan(steps[i - 1].score);
+    }
     expect(steps.at(-1)!.text.startsWith("ANXDASXOBERKOMMANDO")).toBe(true);
   });
 

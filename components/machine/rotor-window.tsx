@@ -79,7 +79,6 @@ export function RotorWindow({ label, position, onTurn }: Props) {
             </button>
             {/* A range input can't be dragged vertically or styled as a knurled wheel */}
             <div
-              // oxlint-disable-next-line jsx-a11y/prefer-tag-over-role
               role="slider"
               tabIndex={0}
               aria-label={`${label} thumbwheel`}

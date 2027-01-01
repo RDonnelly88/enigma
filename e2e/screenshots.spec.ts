@@ -135,11 +135,13 @@ test("break an intercept", async ({ page }, { project }) => {
   await page.getByRole("tab", { name: /Break an intercept/ }).click();
   await shot("brief");
   await page.getByRole("button", { name: "Start the clock" }).click();
-  for (let i = 0; i < 3; i++)
+  for (let i = 0; i < 3; i++) {
     await page.getByRole("button", { name: "Move the crib right" }).click();
+  }
   await shot("crib");
-  for (let i = 3; i < CHALLENGE.cribAt; i++)
+  for (let i = 3; i < CHALLENGE.cribAt; i++) {
     await page.getByRole("button", { name: "Move the crib right" }).click();
+  }
   await page.getByRole("button", { name: "Lock it in" }).click();
   await shot("menu");
   await page
@@ -181,7 +183,7 @@ test("glossary", async ({ page }, { project }) => {
   for (let i = 0; i < 3; i++) await open.getByRole("button", { name: "Press a key" }).click();
   await page.screenshot({ path: `e2e/screenshots/${project.name}-glossary.png` });
   await page.keyboard.press("Escape");
-  await page.evaluate(() => document.documentElement.setAttribute("data-theme", "dark"));
+  await page.evaluate(() => (document.documentElement.dataset.theme = "dark"));
   await page.getByRole("button", { name: "Open the glossary" }).click();
   await page
     .getByRole("dialog")

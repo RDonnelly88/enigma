@@ -199,7 +199,7 @@ export default function CribsAndTheBombe() {
               .join(" ")}{" "}
             …
           </p>
-          <p className="mt-3 font-type text-xl">{PRACTICE_PLAINTEXT.replace(/X/g, " ")}</p>
+          <p className="mt-3 font-type text-xl">{PRACTICE_PLAINTEXT.replaceAll("X", " ")}</p>
           <p className="mt-3 font-serif text-xl italic">{PRACTICE_ENGLISH}</p>
           <p className="mt-4 text-sm text-room-muted">
             From an intercepted jumble to a readable message, with a guessed word, a loop, a machine

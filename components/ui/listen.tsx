@@ -23,7 +23,7 @@ export function Listen({
   className?: string;
   tone?: "room" | "paper";
 }) {
-  const letters = text.toUpperCase().replace(/[^A-Z]/g, "");
+  const letters = text.toUpperCase().replaceAll(/[^A-Z]/g, "");
   const { playing, play, stop } = useMorse();
   const sound = useSound();
   if (!letters) return null;

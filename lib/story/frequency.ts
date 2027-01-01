@@ -14,13 +14,13 @@ export function letterCounts(text: string) {
 export function profile(text: string) {
   return letterCounts(text)
     .map((count, i) => ({ letter: ALPHABET[i], count }))
-    .sort((a, b) => b.count - a.count || a.letter.localeCompare(b.letter));
+    .toSorted((a, b) => b.count - a.count || a.letter.localeCompare(b.letter));
 }
 
 /** A fixed one-for-one swap of the alphabet, the kind of cipher Enigma replaced. */
 export function substitute(text: string, key: string) {
   return text
     .toUpperCase()
-    .replace(/[^A-Z]/g, "")
-    .replace(/[A-Z]/g, (ch) => key[ALPHABET.indexOf(ch)]);
+    .replaceAll(/[^A-Z]/g, "")
+    .replaceAll(/[A-Z]/g, (ch) => key[ALPHABET.indexOf(ch)]);
 }

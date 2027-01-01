@@ -26,7 +26,7 @@ const FORWARD = Object.fromEntries(
 ) as Record<RotorName, number[]>;
 const BACKWARD = Object.fromEntries(
   Object.entries(FORWARD).map(([name, f]) => {
-    const b = Array<number>(26);
+    const b = new Array<number>(26);
     f.forEach((to, from) => (b[to] = from));
     return [name, b];
   }),
@@ -96,7 +96,7 @@ export function testLetter(links: Link[]) {
     degree.set(a, (degree.get(a) ?? 0) + 1);
     degree.set(b, (degree.get(b) ?? 0) + 1);
   }
-  return [...degree.entries()].sort((x, y) => y[1] - x[1] || x[0].localeCompare(y[0]))[0][0];
+  return [...degree.entries()].toSorted((x, y) => y[1] - x[1] || x[0].localeCompare(y[0]))[0][0];
 }
 
 /** Every guess for the test letter that survives the whole menu at this start, with what each implies. */
@@ -109,8 +109,9 @@ export function testStart(
   const longest = Math.max(...links.map((l) => l.step)) + 1;
   const positions = positionsFor(order, start, longest);
   const tables = new Map<number, (x: number) => number>();
-  for (const l of links)
+  for (const l of links) {
     if (!tables.has(l.step)) tables.set(l.step, scrambler(order, positions[l.step]));
+  }
 
   const neighbours: { other: number; table: (x: number) => number }[][] = Array.from(
     { length: 26 },

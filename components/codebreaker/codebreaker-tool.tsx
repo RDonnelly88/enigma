@@ -34,7 +34,7 @@ export function CodebreakerTool({ initialCiphertext }: { initialCiphertext?: str
     return () => clearInterval(tick);
   }, [run.status]);
 
-  const letters = ciphertext.toUpperCase().replace(/[^A-Z]/g, "");
+  const letters = ciphertext.toUpperCase().replaceAll(/[^A-Z]/g, "");
   const running = run.status === "running";
   const seconds = ((run.status === "running" ? now : run.finishedAt) - run.startedAt) / 1000;
   const result = run.result;

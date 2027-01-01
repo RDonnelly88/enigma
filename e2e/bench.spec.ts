@@ -62,7 +62,7 @@ test("a secret travels by link and key card, and reads back at the other end", a
   await tab(page, "Messages");
   await page.getByRole("button", { name: "Pick a secret key" }).click();
   await typeAll(page, "MEET AT DAWN");
-  const sent = (await page.getByTestId("tape-output").textContent())!.replace(/\s/g, "");
+  const sent = (await page.getByTestId("tape-output").textContent())!.replaceAll(/\s/g, "");
   await page.getByLabel("From", { exact: true }).fill("Ada");
   await page.getByLabel("To", { exact: true }).fill("Alan");
   await expect(page.getByTestId("key-card")).toContainText("For Alan · from Ada");
@@ -80,8 +80,9 @@ test("a secret travels by link and key card, and reads back at the other end", a
   // Copied off the card a line at a time, the way the operator at the other end did
   const card = friend.getByRole("form", { name: "Key card" });
   await card.getByLabel("Reflector").selectOption(reflector);
-  for (const [i, slot] of ["left", "middle", "right"].entries())
+  for (const [i, slot] of ["left", "middle", "right"].entries()) {
     await card.getByLabel(`Rotor ${slot}`).selectOption(rotors.split(" ")[i]);
+  }
   await card.getByLabel("Rings").fill(rings);
   await card.getByLabel("Start").fill(start);
   await card.getByLabel("Cables").fill("AB AC");
@@ -183,11 +184,11 @@ test("a whole message types itself in key by key, and can be finished at once", 
   await expect
     .poll(
       async () =>
-        ((await page.getByTestId("tape-input").textContent()) ?? "").replace(/\s/g, "").length,
+        ((await page.getByTestId("tape-input").textContent()) ?? "").replaceAll(/\s/g, "").length,
     )
     .toBeGreaterThan(1);
   expect(
-    ((await page.getByTestId("tape-input").textContent()) ?? "").replace(/\s/g, "").length,
+    ((await page.getByTestId("tape-input").textContent()) ?? "").replaceAll(/\s/g, "").length,
   ).toBeLessThan(21);
   await page.getByRole("button", { name: "Finish now" }).click();
   await expect(page.getByTestId("tape-input")).toHaveText("THEXW EATHE RXTOD AYXIS XFINE");

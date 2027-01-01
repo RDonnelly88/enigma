@@ -46,7 +46,7 @@ export const unit = (wpm: number) => 1200 / wpm;
 /** Every tone of the message in order, and how long the whole transmission lasts. */
 export function timeline(text: string, wpm: number, group = 5) {
   const u = unit(wpm);
-  const letters = text.toUpperCase().replace(/[^A-Z]/g, "");
+  const letters = text.toUpperCase().replaceAll(/[^A-Z]/g, "");
   const tones: Tone[] = [];
   let t = 0;
   [...letters].forEach((ch, i) => {

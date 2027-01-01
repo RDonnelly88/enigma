@@ -36,7 +36,7 @@ test("Shift and the arrow keys don't type anything", async ({ page }, { project 
 test("rewinding and retyping the ciphertext gives back the message", async ({ page }) => {
   await page.getByLabel("Type or paste a message").fill("Attack at dawn");
   await page.getByRole("button", { name: "Type it" }).click();
-  const ciphertext = (await page.getByTestId("tape-output").textContent())!.replace(/\s/g, "");
+  const ciphertext = (await page.getByTestId("tape-output").textContent())!.replaceAll(/\s/g, "");
   expect(ciphertext).toHaveLength(14);
   await page.getByRole("button", { name: "Rewind" }).click();
   await page.getByLabel("Type or paste a message").fill(ciphertext);

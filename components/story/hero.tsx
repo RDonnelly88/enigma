@@ -82,7 +82,7 @@ export function Hero() {
             <dt className="w-16 shrink-0 font-sans text-[11px] font-semibold tracking-widest text-room-muted uppercase">
               Typed
             </dt>
-            <dd>{MESSAGE.slice(0, count).replace(/X/g, " ") || " "}</dd>
+            <dd>{MESSAGE.slice(0, count).replaceAll("X", " ") || " "}</dd>
           </div>
           <div className="flex gap-3">
             <dt className="w-16 shrink-0 font-sans text-[11px] font-semibold tracking-widest text-room-muted uppercase">

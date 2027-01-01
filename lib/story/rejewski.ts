@@ -43,7 +43,7 @@ export function cycles(map: number[]) {
     }
     if (x === start) out.push(cycle);
   }
-  return out.sort((a, b) => b.length - a.length || a[0] - b[0]);
+  return out.toSorted((a, b) => b.length - a.length || a[0] - b[0]);
 }
 
 /** The cycle lengths, longest first: Rejewski's fingerprint for a rotor setting. */

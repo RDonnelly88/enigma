@@ -40,7 +40,7 @@ export function DayView() {
   const end = useRef<HTMLDivElement>(null);
   // After the slider moves the page, its own value stands until the reader scrolls
   const hold = useRef(0);
-  const current = [...DAY_EVENTS].reverse().find((e) => e.time <= time);
+  const current = [...DAY_EVENTS].toReversed().find((e) => e.time <= time);
   const next = DAY_EVENTS.find((e) => e.time > time);
   const fresh = useDaySounds(time);
 
@@ -149,8 +149,9 @@ export function DayView() {
               onClick={() => {
                 if (playing) return setPlaying(false);
                 // From the top of the page, or the end of the day, start the glide at midnight
-                if (time >= END || window.scrollY + readingLine() < (marks()[0]?.y ?? 0))
+                if (time >= END || window.scrollY + readingLine() < (marks()[0]?.y ?? 0)) {
                   scrollToTime(0, false);
+                }
                 setPlaying(true);
               }}
               className="inline-flex items-center gap-1.5 rounded-full bg-room-ink px-4 py-1.5 text-sm font-semibold text-room"

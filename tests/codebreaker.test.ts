@@ -41,7 +41,7 @@ describe("breaking a message with no key", () => {
     if (result.stage !== "done") return;
     expect(result.text).toBe(GERMAN);
     expect(result.settings.rotors).toEqual(["III", "I", "V"]);
-    expect([...result.settings.plugboard].sort()).toEqual(["AR", "BM", "GK", "HL", "OX", "TZ"]);
+    expect([...result.settings.plugboard].toSorted()).toEqual(["AR", "BM", "GK", "HL", "OX", "TZ"]);
     expect(looksReadable(result.score, "german")).toBe(true);
   });
 

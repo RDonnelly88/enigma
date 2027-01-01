@@ -18,6 +18,8 @@ const unit = (v: number) => Math.min(1, Math.max(0, v));
 const along = (p: number, a: number, b: number) => unit((p - a) / (b - a));
 const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
 type Point = [number, number];
+const curve = (...[from, a, b, to]: [Point, Point, Point, Point]) =>
+  `M${from.join(",")} C${a.join(",")} ${b.join(",")} ${to.join(",")}`;
 const mix = (a: Point, b: Point, t: number): Point => [lerp(a[0], b[0], t), lerp(a[1], b[1], t)];
 /** A point on a cubic Bézier curve. */
 function bezier(p0: Point, p1: Point, p2: Point, p3: Point, t: number): Point {
@@ -71,7 +73,7 @@ function MorseAcross({ p }: { p: number }) {
   const c1: Point = [440, 110];
   const c2: Point = [260, 30];
   // A train of dots and dashes strung along the radio path, travelling as the clock runs
-  const symbols = ".-- . - - . .-.".replace(/ /g, "").split("");
+  const symbols = ".-- . - - . .-.".replaceAll(" ", "").split("");
   return (
     <Plate
       viewBox="0 0 600 260"
@@ -80,7 +82,7 @@ function MorseAcross({ p }: { p: number }) {
     >
       <Channel>
         <path
-          d={`M${from} C${c1} ${c2} ${to}`}
+          d={curve(from, c1, c2, to)}
           fill="none"
           className="stroke-room-ink/25"
           strokeDasharray="3 5"
@@ -176,14 +178,14 @@ function DispatchRun({ p }: { p: number }) {
         </g>
       ))}
       <path
-        d={`M${road[0]} C${road[1]} ${road[2]} ${road[3]}`}
+        d={curve(...road)}
         fill="none"
         className="stroke-room-ink/70"
         strokeWidth={14}
         strokeLinecap="round"
       />
       <path
-        d={`M${road[0]} C${road[1]} ${road[2]} ${road[3]}`}
+        d={curve(...road)}
         fill="none"
         className="stroke-paper"
         strokeWidth={1.5}

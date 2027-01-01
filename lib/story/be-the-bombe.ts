@@ -41,7 +41,7 @@ function pairing(random: () => number) {
     const j = Math.floor(random() * (i + 1));
     [letters[i], letters[j]] = [letters[j], letters[i]];
   }
-  const card = Array<number>(26);
+  const card = new Array<number>(26);
   for (let i = 0; i < 26; i += 2) {
     card[letters[i]] = letters[i + 1];
     card[letters[i + 1]] = letters[i];
@@ -65,7 +65,7 @@ function cycles(cards: number[][]) {
     }
     lengths.push(n);
   }
-  return lengths.sort((a, b) => a - b);
+  return lengths.toSorted((a, b) => a - b);
 }
 
 function cardsFor(seed: number, right: boolean) {
