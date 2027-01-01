@@ -12,7 +12,7 @@ describe("the glossary", () => {
 
   it("is in alphabetical order", () => {
     const names = TERMS.map((t) => t.term.toLowerCase());
-    expect(names).toEqual([...names].toSorted());
+    expect(names).toEqual(names.toSorted());
   });
 
   it("finds a term by its other names as well as its own", () => {
