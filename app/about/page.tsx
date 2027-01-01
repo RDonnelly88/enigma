@@ -125,10 +125,11 @@ export default function About() {
         <Section title="Your privacy">
           <div className="space-y-4 font-serif text-[1.075rem] leading-relaxed text-room-ink/90">
             <p>
-              There are no accounts, no adverts, no analytics and no cookies. Nothing you type into
-              the machine leaves your device. Your choices (light or dark, sound, the short or long
-              reading), your lessons, your quiz result and your certificate are kept only in your
-              own browser, and clearing your browser’s data for this site removes them.
+              There are no accounts, no adverts and no cookies. Visits are counted, but not who made
+              them. Nothing you type into the machine leaves your device. Your choices (light or
+              dark, sound, the short or long reading), your lessons, your quiz result and your
+              certificate are kept only in your own browser, and clearing your browser’s data for
+              this site removes them.
             </p>
             <p>
               A secret you send to a friend travels in the link you share, and nowhere else. Like
