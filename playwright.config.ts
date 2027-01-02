@@ -12,7 +12,8 @@ export default defineConfig({
   reporter: process.env.CI ? [["github"], ["html", { open: "never" }]] : [["list"]],
   use: {
     baseURL: BASE_URL,
-    trace: "retain-on-failure",
+    // Recording every test would slow them all down, so in CI it's the second go at one that failed
+    trace: process.env.CI ? "on-first-retry" : "retain-on-failure",
     locale: "en-GB",
     // Anything that only works mid-animation fails here, which is the point
     contextOptions: { reducedMotion: "reduce" },
